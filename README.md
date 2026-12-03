@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Inside The Great Wave](demos/inside-the-great-wave/)
+
+[![A moonlit view inside Hokusai’s Great Wave](demos/inside-the-great-wave/preview.jpg)](demos/inside-the-great-wave/)
+
+Enter Hokusai’s print, glide between the boats, and see Mount Fuji at dawn or in moonlight. [Run the demo](demos/inside-the-great-wave/#quick-start) · [Read the prompt](demos/inside-the-great-wave/prompt.txt) · [Watch on X](https://x.com/dilemma017/status/2128602283344544043)
+
 ### [Dice Tower](demos/dice-tower/)
 
 [![Claude Opus 5.5 and GPT 6.2 Astra rolling dice side by side](demos/dice-tower/preview.jpg)](demos/dice-tower/)

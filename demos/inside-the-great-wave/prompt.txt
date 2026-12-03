@@ -1,0 +1,23 @@
+Build a single-file web page: "Inside The Great Wave" (three.js r170 via an import map from jsdelivr; everything else hand-written, no image files or textures loaded, everything procedural). It turns Katsushika Hokusai's woodblock print "Under the Wave off Kanagawa" (c. 1831, public domain) into a small 3D scene you fly into, rendered so it still looks like a woodblock print: flat Prussian-blue and indigo tones, cream paper sky, bold dark outlines, white claw-like foam, subtle paper grain. It will be screen-recorded for a short video, so the opening must be stunning.
+
+THE OPENING SHOT (the video moment, about 20 seconds)
+- First frame: the print hangs flat inside a thin dark wooden frame on a pale gallery wall, already slightly animated (foam tips trembling).
+- After 2 seconds the camera pushes into the frame, the print gains depth and becomes a 3D sea: the great wave rises and curls over three long boats with crouching rowers, small Mount Fuji with its snow cap in the distance.
+- The camera glides low between the boats, rises with the wave, and ends right under the curling crest, foam claws reaching over the lens, Fuji framed through the curl. Hold there, gently breathing.
+- Smooth, eased, cinematic. Press P to replay the opening at any time.
+
+THE SEA
+- Procedural ocean (Gerstner waves or similar) with a dominant hero wave that builds, curls and holds at its peak, plus smaller secondary waves with their own crests.
+- Foam drawn as stylized white fingers/claws along crests, and flecks of spray as instanced particles that look like printed dots.
+- Boats rise and fall with the swell; rowers bend in unison.
+
+AFTER THE OPENING
+- Free camera: drag to orbit within sensible limits, scroll to zoom. Clicking the sea sends a ripple outward and makes the nearest boat bob.
+- Controls (compact panel on the right): Sea state slider (calm ↔ storm), Time of day (Print original, Dawn, Moonlight; each stays in woodblock style), Wave freeze toggle (stops the wave at its peak like the print), Replay opening.
+- Calm editorial layout: italic serif title top left with a one-line caption mentioning Hokusai and the year, small readouts bottom left (wave height, sea state). Press H to hide all UI for a clean recording.
+
+QUALITY
+- 16:9 framing, the wave and Fuji never covered by the panel. Text must stay readable in every time-of-day mode.
+- No real people's faces, no logos. 60 fps on an ordinary laptop with adaptive quality, frame-rate independent timing, no console errors.
+- Before delivering, screenshot the first frame, the moment under the crest, and each time-of-day mode at 1600x900 and 1280x720, and fix anything that looks off.
+- Deliver the complete file in one artifact.
