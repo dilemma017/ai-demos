@@ -1,0 +1,9 @@
+Build a single self-contained HTML file with no external dependencies: no CDN, libraries, images, fonts or audio files. Plain HTML, CSS and JavaScript (WebGL or canvas) only. It must run offline when opened directly in a browser.
+
+Game: Dice Tower, a physical-feeling 3D dice game. Write your own rigid-body physics: three six-sided dice that tumble, bounce off the tray walls and each other, spin with believable angular momentum, slow down from friction and settle flat on a face. Render the dice in 3D with correct pips, lighting and soft shadows. Choose the style, palette and sound yourself.
+
+Rules: the player taps (or drags and releases) to throw. After each throw, show the total and a running score. The first and second throws land on ordinary results. On the third throw, the dice must always land on three sixes, so the same moment happens in every playthrough. The physics must still look completely natural, with no sudden snapping, rotation to a face or visible cheating. Make the result special with a clear celebration: camera push-in, slow motion on the last tumble, particles and a sound sting. After that, play continues with ordinary random throws.
+
+Requirements: works on a phone in portrait and landscape and on desktop; stable collisions with no dice sticking or passing through each other; sounds for each hit scaled by impact strength, made with the Web Audio API and started only after the first tap; time-based animation. Do not ask me questions.
+
+Before finishing, play through the first three throws several times and fix every problem you find. When you are done, give me the file path and one short sentence on how the third throw is forced without looking fake.
