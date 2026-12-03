@@ -1,0 +1,27 @@
+Build a single-file web page called "Rainbow Lab" (three.js r170 via an import map from jsdelivr, or plain WebGL/canvas if simpler; everything else hand-written, no other libraries). A calm, physically correct interactive explainer of why rainbows appear, in the same series style as "Sunset Lab". It will be screen-recorded for a short video, so the first seconds must look great.
+
+THE SCENE
+- A wide landscape at the end of a rain shower: dark rain curtain on one side, low sun behind the viewer, wet meadow, a small figure standing with their back to us.
+- A bright primary rainbow with correct colour order (red outside), a fainter secondary rainbow above it with reversed colours, and the darker band between them (Alexander's band) visibly darker than the sky.
+- On load, the rain is already falling and the rainbow is fading in, so the first frame is already beautiful.
+
+THE DROP (the core of the explainer)
+- An inset panel shows one giant raindrop. A white sunbeam enters, refracts, reflects once inside and exits split into colours (primary bow, about 42°); toggle "Two reflections" to show the path for the secondary bow (about 51°).
+- The rays are drawn with real angles computed from Snell's law with wavelength-dependent refractive index of water.
+- A small caption explains in one sentence why each colour leaves at a slightly different angle.
+
+INTERACTION
+- Drag the sun up and down: the rainbow sinks as the sun rises and disappears when the sun is above 42°; show this with a short caption.
+- Click anywhere in the rain to add a burst of drops that sparkle in colour.
+- Toggles: Secondary bow, Alexander's band highlight, Supernumerary bows (faint pastel fringes inside the primary), Slow motion.
+- Drop size slider (drizzle ↔ big drops): tiny drops make the bow paler and wider (fogbow at the smallest setting, with a caption).
+- Press H to hide all UI for a clean recording.
+
+LAYOUT
+- Calm editorial overlay: italic serif title top left with a one-line caption, compact controls on the right, readouts bottom left: sun elevation, rainbow angle, drop size, and a one-line plain-English explanation that changes with the situation.
+- 16:9 framing; the rainbow and the drop inset are never covered by the panel. All text readable on both light and dark sky.
+
+QUALITY
+- Correct physics in every caption and angle. Smooth 60 fps on an ordinary laptop, frame-rate independent timing, no console errors.
+- Before delivering, screenshot the first frame, sun low, sun above 42°, and fogbow at 1600x900 and 1280x720, and fix anything that looks off.
+- Deliver the complete file in one artifact.
