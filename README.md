@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Blueprint → Assembly → Ignition](demos/blueprint-assembly-ignition/)
+
+[![The assembled orange sports car in sunset light](demos/blueprint-assembly-ignition/preview.jpg)](demos/blueprint-assembly-ignition/)
+
+A blueprint unfolds into an exploded view, then the parts snap together and the car drives off. [Run the demo](demos/blueprint-assembly-ignition/#quick-start) · [Read the prompt](demos/blueprint-assembly-ignition/prompt.txt) · [Watch on X](https://x.com/dilemma017/status/2128895399477813725)
+
 ### [ASCII Jellyfish](demos/ascii-jellyfish/)
 
 [![A jellyfish drawn with six glowing characters](demos/ascii-jellyfish/preview.jpg)](demos/ascii-jellyfish/)

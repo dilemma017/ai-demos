@@ -1,0 +1,25 @@
+Create a short video: "Blueprint → Assembly → Ignition". A single car being built from code (three.js, no external models), suitable for screen recording / rendering.
+
+FORMAT
+- 16:9, 1920x1080, length: 35–40 seconds (never longer than 60 s)
+- Something visually striking must happen within the first 3 seconds (no empty opening frame)
+
+SCENES
+1. 0–6 s: dark blue blueprint background with a grid; the car's side-view outline draws itself as thin white/cyan linework with dimension annotations
+2. 6–12 s: camera rotates into 3D; the car floats in an exploded-view state: body, wheels, engine, seats, windows all separate and scattered
+3. 12–28 s: parts fly into place one by one (chassis → engine → wheels → seats → body → glass). Each impact gets a short camera shake and a spark/dust puff. The wireframe gradually turns into a solid, painted surface
+4. 28–35 s: finished car, slow camera orbit in setting-sun light, glossy paint, reflections
+5. 35–40 s: engine starts, headlights switch on, the car drives out of frame. A short end card: "Assembled in X seconds"
+
+STYLE
+- Clean, editorial look; max. 3 colors plus white/black; minimal text
+- Simple but recognizable sports-car shape (not a boxy car): rounded body, good proportions
+
+AUDIO (mandatory, not optional)
+- Web Audio synthesis or generated audio: quiet rhythmic electronic background music, part-impact clunks, ratchet/screwing sounds, engine start and idle
+- Well-leveled loudness: neither too quiet nor too loud; music stays in the background, engine and impact sounds dominate. Check the peak level (no clipping, peaks below about -3 dB)
+
+VERIFICATION AND COST
+- Verify with a single contact-sheet image of key frames, not separate screenshots
+- For later fixes, edit only the affected parts; do not rewrite the whole file
+- At the end, report: total build time, number of fix rounds, and which file I should open/record
