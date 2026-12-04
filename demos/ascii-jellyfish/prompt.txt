@@ -1,0 +1,41 @@
+Build a 14-second looping, wordless, landscape (1920x1080, 16:9) "ASCII jellyfish" animation as a single self-contained HTML file (Canvas 2D + Web Audio, no external assets or libraries). It must look and sound finished, ready to screen-record for X.
+
+CONCEPT
+Everything on screen is drawn with text characters only: a bioluminescent jellyfish is born from a single glowing dot in the dark, swims, then dissolves back into glowing particles. No other text, no UI, no captions on screen. Black background.
+
+HOW TO RENDER (important)
+- Render a procedural 3D jellyfish (pulsing bell as a surface of revolution with soft rim lighting, plus 12-20 trailing tentacle chains and a few oral arms) into a small offscreen buffer with real depth and shading, using a software z-buffer point/particle splat or an SDF raymarch, whichever you can make look best and stay fast.
+- Convert that buffer into a character grid (about 180x100 cells): the character comes from brightness using a SOFT glyph ramp " ·.:oO0"; the character's color comes from the shaded surface color. Dim cells stay empty.
+- For 60 fps, pre-render every glyph in every needed color level into an offscreen glyph atlas and draw cells with drawImage. Do not call fillText per cell per frame.
+- Subtle extras that sell it: a slow camera sway, depth-based dimming (far tentacles fade), and a faint drifting field of tiny plankton dots.
+
+BEATS
+0.0-1.5   A single small glowing dot in the center of the black frame (no motion needed, but a slight pulse).
+1.5-4.0   The dot swells and unfolds into the jellyfish: bell opens, tentacles unroll downward.
+4.0-11.0  The jellyfish swims in slow, graceful pulses, drifting gently upward and sideways with a soft camera sway; tentacles trail and ripple with physically believable lag.
+11.0-13.0 The pulses speed up slightly; the body starts to come apart into glowing particles that drift away and fade.
+13.0-14.0 Only a single dot remains and settles into exactly the same position, size and brightness as frame 0, so the loop is seamless.
+
+LOOK
+- Palette: deep cyan, electric blue and violet, with a few warm-white sparks. Cold, calm, hypnotic.
+- Everything must stay inside the frame with at least 5% margin on every edge.
+
+AUDIO (required, synthesized with Web Audio, no files)
+- A soft, wide ambient pad with a slow filter sweep that opens as the jellyfish appears and closes as it dissolves.
+- One gentle bubble/water "blip" in sync with every bell pulse, panned slightly with the jellyfish's horizontal position.
+- A shimmering particle sound as the body dissolves, and a soft low swell that fades out so the loop point is quiet.
+- Mix: no single element may dominate; keep it smooth and easy on the ears, never harsh.
+- LOUDNESS (must be measured, not guessed): render the full soundtrack with OfflineAudioContext, measure integrated loudness per ITU-R BS.1770 (K-weighting, gating) and the true peak (4x oversampled). Adjust the master gain so the result is -14 LUFS (±1) with the true peak at or below -1 dBTP. Put a gentle compressor and a final limiter on the master bus. Report the measured LUFS and true-peak values to me in your answer.
+- Add a "Download WAV" button that exports the exact same final, leveled soundtrack, so it can be laid under the screen recording.
+
+CONTROLS (for recording)
+- Click or Space: start with sound. R: restart from 0. H: hide all UI so only the film is visible.
+- Animation timing must follow the audio clock so picture and sound stay in sync.
+- Render internally at exactly 1920x1080 and scale to fit the window, keeping 16:9.
+
+QUALITY
+- 60 fps on an ordinary laptop, frame-rate independent, no console errors.
+- Verify with ONE contact-sheet image of the key frames (0.5s, 2.5s, 5s, 8s, 11.5s, 13.5s, 14s) instead of separate screenshots, and check the loop seam by comparing frame 0 and the last frame in code. Fix anything unfinished or clipped.
+- Track your build time: note when you start and when the final verified version is ready, and tell me the total time and the number of fix rounds at the end.
+- For any later fix, edit only the affected parts of the existing artifact with small targeted edits. Do not rewrite or re-output the whole file.
+- Deliver the complete file in one artifact.

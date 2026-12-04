@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [ASCII Jellyfish](demos/ascii-jellyfish/)
+
+[![A jellyfish drawn with six glowing characters](demos/ascii-jellyfish/preview.jpg)](demos/ascii-jellyfish/)
+
+A single dot unfolds into a swimming jellyfish and dissolves again. [Run the demo](demos/ascii-jellyfish/#quick-start) · [Read the prompt](demos/ascii-jellyfish/prompt.txt) · [Watch on X](https://x.com/dilemma017/status/2128705477684928872)
+
 ### [Inside The Great Wave](demos/inside-the-great-wave/)
 
 [![A moonlit view inside Hokusai’s Great Wave](demos/inside-the-great-wave/preview.jpg)](demos/inside-the-great-wave/)

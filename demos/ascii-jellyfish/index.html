@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASCII Jellyfish</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center;font:500 13px/1.2 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;color:#8fe6ff;user-select:none}
+canvas#c{display:block;background:#000}
+#ui{position:fixed;left:0;right:0;bottom:20px;display:flex;justify-content:center;gap:10px;pointer-events:none}
+.pill{pointer-events:auto;background:rgba(0,18,32,.62);border:1px solid rgba(70,200,255,.22);border-radius:999px;padding:9px 15px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+button.pill{color:#bdf3ff;font:inherit;cursor:pointer}
+button.pill:hover{border-color:rgba(120,220,255,.6)}
+button.pill:disabled{opacity:.45;cursor:default}
+#start{position:fixed;left:50%;top:calc(50% + 90px);transform:translateX(-50%);letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:#9feaff;opacity:.85;pointer-events:none;white-space:nowrap}
+body.noui #ui,body.noui #start{display:none}
+body.noui{cursor:none}
+body.running #start{display:none}
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="start">preparing sound…</div>
+<div id="ui">
+  <span class="pill" id="meter">measuring loudness…</span>
+  <span class="pill">click / space: play · R: restart · H: hide UI</span>
+  <button class="pill" id="dl" disabled>Download WAV</button>
+</div>
+<script>
+'use strict';
+(() => {
+// ───────────────────────── constants ─────────────────────────
+const W = 1920, H = 1080, COLS = 180, ROWS = 100, CW = W / COLS, CH = H / ROWS;
+const SS = 2, SW = COLS * SS, SH = ROWS * SS, LOOP = 14;
+const SC0 = 9, SC1 = 170, SR0 = 5, SR1 = 94;           // 5 % safe area in cells
+const D = 9, F = 1380;                                   // camera distance / focal length
+const TAU = Math.PI * 2, T0 = 0.065, KADD = 0.30;
+const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
+const lerp = (a, b, t) => a + (b - a) * t;
+const sstep = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+const sstep5 = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * x * (x * (x * 6 - 15) + 10); };
+function hash(i) { i |= 0; i = Math.imul(i ^ 0x9e3779b9, 0x85ebca6b); i ^= i >>> 13; i = Math.imul(i, 0xc2b2ae35); i ^= i >>> 16; return (i >>> 0) / 4294967296; }
+
+// ───────────────────────── timeline ─────────────────────────
+const PULSES = [[4.2, 1], [5.6, 1], [7.0, 1], [8.4, 1], [9.8, 1], [11.0, .78], [11.8, .72], [12.5, .66]];
+function contraction(t) {
+  let c = 0;
+  for (let k = 0; k < PULSES.length; k++) {
+    const p = PULSES[k], tau = t - p[0], r = .30 * p[1], f = .95 * p[1];
+    if (tau < 0 || tau > r + f) continue;
+    const s = tau < r ? Math.sin(Math.PI * .5 * tau / r) : Math.cos(Math.PI * .5 * (tau - r) / f);
+    if (s * s > c) c = s * s;
+  }
+  return c;
+}
+function posY(t) { let y = -0.05 + 1.05 * sstep5(1.5, 4.0, t); for (let k = 0; k < PULSES.length; k++) { const p = PULSES[k]; y += (p[1] < 1 ? .07 : .11) * sstep(p[0] + .06, p[0] + p[1], t); } return y + .05 * (1 - sstep(1.5, 2, t)); }
+function posX(t) { return .55 * Math.sin(Math.PI * (t - 3) / 7.5) * sstep(2.5, 5, t); }
+function posZ(t) { return .3 * Math.sin(TAU * (t - 4) / 9) * sstep(3, 5.5, t); }
+function bodyState(t, S) {
+  S.t = t; S.x = posX(t); S.y = posY(t); S.z = posZ(t);
+  const e = .04, vx = (posX(t + e) - posX(t - e)) / (2 * e), vz = (posZ(t + e) - posZ(t - e)) / (2 * e);
+  S.c = contraction(t);
+  const tz = -.55 * vx + .04 * Math.sin(t * 1.3), tx = .55 * vz + .03 * Math.sin(t * 1.7 + 1);
+  S.cz = Math.cos(tz); S.sz = Math.sin(tz); S.cx = Math.cos(tx); S.sx = Math.sin(tx);
+  const gr = sstep5(1.5, 3.6, t);
+  S.g = lerp(.03, 1, gr);
+  S.amax = lerp(.45, 1.75, sstep(1.6, 3.7, t));
+  return S;
+}
+// local → world (scratch outputs)
+let WX = 0, WY = 0, WZ = 0;
+function toWorld(S, lx, ly, lz) {
+  lx *= S.g; ly *= S.g; lz *= S.g;
+  const y1 = ly * S.cx - lz * S.sx, z1 = ly * S.sx + lz * S.cx;
+  WX = lx * S.cz - y1 * S.sz + S.x; WY = lx * S.sz + y1 * S.cz + S.y; WZ = z1 + S.z;
+}
+let NX = 0, NY = 0, NZ = 0;
+function rotLocalN(S, nx, ny, nz) {
+  const y1 = ny * S.cx - nz * S.sx, z1 = ny * S.sx + nz * S.cx;
+  NX = nx * S.cz - y1 * S.sz; NY = nx * S.sz + y1 * S.cz; NZ = z1;
+}
+// bell profile (local), u∈[0,1] apex→margin
+let BR = 0, BY = 0;
+function bellProfile(S, u, phi) {
+  const a = u * S.amax, sc = 1 - .27 * S.c * Math.pow(u, 1.4);
+  const wob = 1 + .035 * Math.sin(3 * phi + 1.3 * S.t) + .02 * Math.sin(5 * phi - 2.1 * S.t);
+  BR = Math.sin(a) * sc * wob;
+  BY = .45 + .9 * (Math.cos(a) - 1) * (1 + .32 * S.c);
+}
+function attach(S, kind, phi) {           // kind 0: bell margin, 1: oral-arm root
+  if (kind === 0) { bellProfile(S, 1, phi); toWorld(S, BR * Math.cos(phi), BY, BR * Math.sin(phi)); }
+  else toWorld(S, .13 * Math.cos(phi), -.12 - .05 * S.c, .13 * Math.sin(phi));
+}
+
+// ───────────────────────── camera ─────────────────────────
+let cyw = 1, syw = 0, cp = 1, sp = 0, cr = 1, sr = 0;
+function setCamera(t) {
+  const yaw = .30 * Math.sin(TAU * t / LOOP + .6), pitch = .24 + .05 * Math.sin(2 * TAU * t / LOOP), roll = .035 * Math.sin(TAU * t / LOOP + 1.9);
+  cyw = Math.cos(yaw); syw = Math.sin(yaw); cp = Math.cos(pitch); sp = Math.sin(pitch); cr = Math.cos(roll); sr = Math.sin(roll);
+}
+let PX = 0, PY = 0, PZ = 0, QX = 0, QY = 0;
+function proj(x, y, z) {
+  const X = x * cyw - z * syw, Z = x * syw + z * cyw;
+  const Y = y * cp - Z * sp, Z2 = y * sp + Z * cp;
+  QX = X * cr - Y * sr; QY = X * sr + Y * cr;
+  PZ = D - Z2; const k = F / PZ; PX = 960 + QX * k; PY = 540 - QY * k;
+}
+function rotCam(x, y, z) {
+  const X = x * cyw - z * syw, Z = x * syw + z * cyw;
+  const Y = y * cp - Z * sp, Z2 = y * sp + Z * cp;
+  NX = X * cr - Y * sr; NY = X * sr + Y * cr; NZ = Z2;
+}
+const Sx = {}, Sy = {};
+function jellyScreen(t) { setCamera(t); proj(posX(t), posY(t), posZ(t)); return [PX, PY]; }
+
+// ───────────────────────── buffers ─────────────────────────
+const NSUB = SW * SH, NCELL = COLS * ROWS;
+const zb = new Float32Array(NSUB), sB = new Float32Array(NSUB), sH = new Float32Array(NSUB), aB = new Float32Array(NSUB), aH = new Float32Array(NSUB);
+const cB = new Float32Array(NCELL), cHW = new Float32Array(NCELL);
+const KX = SW / W, KY = SH / H;
+function splatSolid(sx, sy, z, b, h) {
+  const ix = Math.floor(sx * KX - .5), iy = Math.floor(sy * KY - .5);
+  if (ix < 0 || iy < 0 || ix >= SW - 1 || iy >= SH - 1) return;
+  let k = iy * SW + ix;
+  if (z < zb[k]) { zb[k] = z; sB[k] = b; sH[k] = h; } k++;
+  if (z < zb[k]) { zb[k] = z; sB[k] = b; sH[k] = h; } k += SW;
+  if (z < zb[k]) { zb[k] = z; sB[k] = b; sH[k] = h; } k--;
+  if (z < zb[k]) { zb[k] = z; sB[k] = b; sH[k] = h; }
+}
+function addOne(k, v, z, h) { if (z > zb[k]) v *= .45; aB[k] += v; aH[k] += v * h; }
+function splatAdd(sx, sy, z, b, h) {
+  const bx = sx * KX - .5, by = sy * KY - .5, ix = Math.floor(bx), iy = Math.floor(by);
+  if (ix < 0 || iy < 0 || ix >= SW - 1 || iy >= SH - 1) return;
+  const fx = bx - ix, fy = by - iy, k = iy * SW + ix;
+  addOne(k, b * (1 - fx) * (1 - fy), z, h); addOne(k + 1, b * fx * (1 - fy), z, h);
+  addOne(k + SW, b * (1 - fx) * fy, z, h); addOne(k + SW + 1, b * fx * fy, z, h);
+}
+const fog = z => clamp(1 - (z - 8.2) * .30, .25, 1.1);
+
+// dissolve: returns brightness multiplier and sets offset DX,DY,DZ; hue shift via DH (−1 none)
+let DX = 0, DY = 0, DZ = 0, DH = -1, DETACHED = false;
+function dissolve(t, td, id, ox, oy, oz) {
+  DX = DY = DZ = 0; DH = -1; DETACHED = false;
+  if (t < td - .35) return 1;
+  if (t < td) return 1 + .25 * sstep(td - .35, td, t);
+  DETACHED = true;
+  const tau = t - td, h1 = hash(id * 3 + 1), h2 = hash(id * 3 + 2), h3 = hash(id * 3 + 3);
+  const ol = Math.hypot(ox, oy, oz) || 1;
+  const vx = (h1 - .5) * 1.1 + .55 * ox / ol, vy = (h2 - .5) * .7 + .10 + .3 * oy / ol, vz = (h3 - .5) * 1.1 + .55 * oz / ol;
+  const sw = .12 * tau;
+  DX = vx * tau + sw * Math.sin(3 * tau + h1 * 9); DY = vy * tau - .05 * tau * tau; DZ = vz * tau + sw * Math.cos(2.6 * tau + h2 * 9);
+  if (h3 > .90) DH = 1;                              // warm-white sparks
+  const keep = hash(id * 7 + 5) < .24 ? 1 : Math.exp(-tau * 10);
+  return keep * (1 + 1.3 * Math.exp(-tau * 9)) * Math.exp(-tau * 1.25);
+}
+
+// ───────────────────────── jellyfish geometry ─────────────────────────
+const NU = 60, NP = 190;
+const NT = 16, NTP = 120, LAG = .42, KLAG = 1.35;
+const TENT = [];
+for (let i = 0; i < NT; i++) TENT.push({ phi: i / NT * TAU + .09 * Math.sin(i * 7.3), L: 2.25 + .55 * hash(i + 100), p1: hash(i + 200) * TAU, p2: hash(i + 300) * TAU, sp: hash(i + 400) });
+const NA = 4, NAP = 56;
+const ARMS = [];
+for (let i = 0; i < NA; i++) ARMS.push({ phi: i / NA * TAU + .4, L: 1.35 + .25 * hash(i + 500), p1: hash(i + 600) * TAU });
+const S0 = {}, S1 = {};
+
+function drawBell(t, S, bright) {
+  const c = S.c;
+  for (let iu = 0; iu < NU; iu++) {
+    const u = iu / (NU - 1), np = Math.max(12, Math.round(NP * Math.min(1, .15 + u * 1.6)));
+    for (let ip = 0; ip < np; ip++) {
+      const phi = (ip + (iu & 1) * .5) / np * TAU, id = iu * 1000 + ip;
+      bellProfile(S, u, phi);
+      const cph = Math.cos(phi), sph = Math.sin(phi);
+      toWorld(S, BR * cph, BY, BR * sph);
+      let wx = WX, wy = WY, wz = WZ;
+      // normal
+      const a = u * S.amax, nr = .9 * Math.sin(a) * (1 + .32 * c), ny = Math.cos(a) * (1 - .27 * c * Math.pow(u, 1.4));
+      const nl = Math.hypot(nr, ny) || 1;
+      rotLocalN(S, nr / nl * cph, ny / nl, nr / nl * sph);
+      const wny = NY;
+      // dissolve
+      const td = 11.35 + 1.35 * (.55 * hash(id) + .45 * (1 - u));
+      const dm = dissolve(t, td, id + 1, wx - S.x, wy - S.y, wz - S.z);
+      wx += DX; wy += DY; wz += DZ;
+      proj(wx, wy, wz);
+      const vx = -QX, vy = -QY, vz = PZ, vl = Math.hypot(vx, vy, vz);
+      rotCam(NX, NY, NZ);
+      const ndv = Math.abs((NX * vx + NY * vy + NZ * vz) / vl);
+      const rim = (1 - ndv) * (1 - ndv);
+      const cn = Math.cos(4 * phi), canal = Math.pow(cn * cn, 24) * sstep(.12, .3, u) * .22;
+      const m = phi / (Math.PI / 2), dphi = (m - Math.floor(m) - .5) * Math.PI / 2;
+      const gq = dphi / .28, gu = (u - .42) / .11;
+      const gon = Math.exp(-gq * gq - gu * gu);
+      const mg = sstep(.86, 1, u);
+      let b = .035 + .80 * rim + .05 * Math.max(0, wny) + canal + .30 * gon + .35 * mg;
+      b *= 1 + .30 * c * (.5 + .5 * u);
+      b *= 1 + .06 * Math.sin(phi * 13 + t * 2.3 + u * 7);
+      let h = lerp(.40, .04, rim); h = lerp(h, .78, gon * .9); h = lerp(h, .02, mg * .7);
+      if (DH >= 0) h = DH;
+      b *= fog(PZ) * bright * dm;
+      if (b <= 0.004) continue;
+      if (DETACHED) splatAdd(PX, PY, PZ, b * 1.3, h); else splatSolid(PX, PY, PZ, b, h);
+    }
+  }
+}
+
+function drawChain(t, S, kind, P, idx, vis, curl) {
+  const L = P.L, n = kind === 0 ? NTP : NAP, ds = L / n, visLen = L * vis;
+  attach(S, kind, P.phi);
+  let px = WX, py = WY, pz = WZ, rx = WX, ry = WY, rz = WZ;
+  const cph = Math.cos(P.phi), sph = Math.sin(P.phi), kx = -sph, kz = cph;  // tangential axis
+  let th = 0;
+  for (let j = 1; j <= n; j++) {
+    const s = j * ds; if (s > visLen) break;
+    bodyState(t - LAG * s * (kind === 0 ? 1 : 1.2), S1);
+    attach(S1, kind, P.phi);
+    let tx = (WX - rx) / ds * KLAG, ty = (WY - ry) / ds * KLAG - 1, tz = (WZ - rz) / ds * KLAG;
+    rx = WX; ry = WY; rz = WZ;
+    const ramp = Math.min(1, s / .8), q = s / L;
+    tx += .26 * ramp * Math.sin(1.9 * t - 2.3 * s + P.p1) + (kind === 0 ? .16 * (1 - q) * cph : 0);
+    tz += .26 * ramp * Math.cos(1.4 * t - 1.9 * s + P.p1 * 1.7) + (kind === 0 ? .16 * (1 - q) * sph : 0);
+    if (curl > 0) {
+      th += curl * sstep(visLen - 1.1, visLen, s) * ds;
+      const ct = Math.cos(th), st = Math.sin(th), kd = kx * tx + kz * tz;
+      const cxv = -kz * ty, cyv = kz * tx - kx * tz, czv = kx * ty;      // k × v (k = (kx,0,kz))
+      tx = tx * ct + cxv * st + kx * kd * (1 - ct); ty = ty * ct + cyv * st; tz = tz * ct + czv * st + kz * kd * (1 - ct);
+    }
+    const tl = Math.hypot(tx, ty, tz) || 1, step = ds * S.g;
+    px += tx / tl * step; py += ty / tl * step; pz += tz / tl * step;
+    const id = 100000 + idx * 1000 + j;
+    if (kind === 0) {
+      const td = 11.0 + 1.5 * (.62 * (1 - q) + .38 * hash(id));
+      const dm = dissolve(t, td, id, px - S.x, py - S.y, pz - S.z);
+      proj(px + DX, py + DY, pz + DZ);
+      let b = (.55 - .28 * q) * fog(PZ) * dm, h = .10 + .62 * q;
+      const spr = s * 1.7 - t * .35 + P.sp, spk = spr - Math.floor(spr);
+      if (spk < .022) { b += .55 * fog(PZ) * dm; h = 1; }
+      if (DH >= 0) h = DH;
+      if (b > .004) splatAdd(PX, PY, PZ, b * S.bright, h);
+    } else {
+      const td = 11.2 + 1.4 * (.6 * (1 - q) + .4 * hash(id));
+      const dm = dissolve(t, td, id, px - S.x, 0, pz - S.z);
+      const w = (.11 * (1 - q) + .035) * S.g, tw = s * 4 + t * .8 + P.p1;
+      const d1x = Math.cos(P.phi + tw), d1z = Math.sin(P.phi + tw), d2x = -d1z, d2z = d1x;
+      const ruf = Math.sin(s * 14 - t * 2.2 + P.p1) * w * .6;
+      for (let mm = -2; mm <= 2; mm++) {
+        const f = mm / 2, rr = ruf * f * f;
+        proj(px + d1x * w * f + d2x * rr + DX, py + DY + Math.abs(f) * .02, pz + d1z * w * f + d2z * rr + DZ);
+        const b = .17 * (1 - .45 * q) * fog(PZ) * dm * S.bright;
+        if (b > .004) splatAdd(PX, PY, PZ, b, DH >= 0 ? DH : .72 + .1 * q);
+      }
+    }
+  }
+}
+
+// ───────────────────────── plankton ─────────────────────────
+const NPL = 170, PL = [];
+for (let i = 0; i < NPL; i++) PL.push({ x: 115 + hash(i * 5 + 11) * 1690, y: 75 + hash(i * 5 + 12) * 930, k1: 1 + (hash(i * 5 + 13) * 2 | 0), p1: hash(i * 5 + 14) * TAU, k2: 1 + (hash(i * 5 + 15) * 2 | 0), p2: hash(i + 900) * TAU, k3: 3 + (hash(i + 901) * 8 | 0), d: .3 + hash(i + 902) * .7, b: .05 + .09 * hash(i + 903), h: .2 + .45 * hash(i + 904) });
+
+// ───────────────────────── dot ─────────────────────────
+function dotState(t) {
+  const pulse = 1 + .12 * Math.sin(TAU * 10 * t / LOOP);
+  if (t <= 1.5 || t >= 13.6) return [960, 540, pulse, .8];
+  if (t < 2.7) {
+    const k = (t - 1.5) / 1.2, p = jellyScreen(t);
+    return [p[0], p[1], lerp(1, 1.25, sstep(0, .35, k)) * (1 - sstep(.35, 1, k)) * pulse, lerp(.8, 1.8, sstep(0, 1, k))];
+  }
+  if (t > 12.1) {
+    const k = (t - 12.1) / 1.5, p = jellyScreen(t), e = sstep5(0, 1, k);
+    return [lerp(p[0], 960, e), lerp(p[1], 540, e), sstep(0, .45, k) * pulse, lerp(1.6, .8, sstep(0, 1, k))];
+  }
+  return [960, 540, 0, .8];
+}
+
+// ───────────────────────── glyph atlas ─────────────────────────
+const GLY = ['·', '.', ':', 'o', 'O', '0'], NG = 6, NL = 8, NH = 40, TS = 28;
+const STOPS = [[0, .10, .95, 1], [.30, .10, .58, 1], [.50, .22, .36, 1], [.75, .55, .30, 1], [.90, .72, .42, 1], [1, 1, .9, .75]];
+function grad(h) {
+  for (let i = 1; i < STOPS.length; i++) if (h <= STOPS[i][0]) {
+    const a = STOPS[i - 1], b = STOPS[i], k = (h - a[0]) / (b[0] - a[0]);
+    return [lerp(a[1], b[1], k), lerp(a[2], b[2], k), lerp(a[3], b[3], k)];
+  }
+  return STOPS[STOPS.length - 1].slice(1);
+}
+const atlas = document.createElement('canvas');
+atlas.width = NG * NL * TS; atlas.height = NH * TS;
+{
+  const a = atlas.getContext('2d');
+  a.textAlign = 'center'; a.textBaseline = 'middle';
+  a.font = 'bold 15px ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace';
+  for (let hi = 0; hi < NH; hi++) {
+    const col = grad(hi / (NH - 1));
+    for (let li = 0; li < NL; li++) {
+      const k = .26 + .74 * Math.pow((li + 1) / NL, 1.15), wh = li >= 6 ? .22 * (li - 5) : 0;
+      const r = Math.round(255 * Math.min(1, lerp(col[0], 1, wh) * k)), g = Math.round(255 * Math.min(1, lerp(col[1], 1, wh) * k)), bl = Math.round(255 * Math.min(1, lerp(col[2], 1, wh) * k));
+      for (let gi = 0; gi < NG; gi++) {
+        const x = (gi * NL + li) * TS + TS / 2, y = hi * TS + TS / 2 + 1;
+        a.shadowColor = `rgba(${r},${g},${bl},.9)`; a.shadowBlur = 7; a.fillStyle = `rgb(${r},${g},${bl})`;
+        a.fillText(GLY[gi], x, y);
+        a.shadowBlur = 0; a.fillText(GLY[gi], x, y);
+      }
+    }
+  }
+}
+
+// ───────────────────────── frame renderer ─────────────────────────
+const cv = document.getElementById('c'), ctx = cv.getContext('2d', { alpha: false });
+const bl1 = document.createElement('canvas'); bl1.width = 480; bl1.height = 270; const b1 = bl1.getContext('2d');
+const bl2 = document.createElement('canvas'); bl2.width = 160; bl2.height = 90; const b2 = bl2.getContext('2d');
+const stats = { bbox: null, lit: 0 };
+function render(t) {
+  const tStart = performance.now();
+  setCamera(t);
+  zb.fill(Infinity); sB.fill(0); sH.fill(0); aB.fill(0); aH.fill(0); cB.fill(0); cHW.fill(0);
+  const bright = sstep(1.5, 2.4, t) * (1 - sstep(12.5, 13.3, t));
+  if (bright > 0) {
+    const S = bodyState(t, S0); S.bright = bright;
+    drawBell(t, S, bright);
+    const vis = sstep(1.9, 4.0, t), curl = (1 - vis) * 5.5;
+    for (let i = 0; i < NT; i++) drawChain(t, S, 0, TENT[i], i, vis, curl);
+    const avis = sstep(1.8, 3.6, t);
+    for (let i = 0; i < NA; i++) drawChain(t, S, 1, ARMS[i], 50 + i, avis, (1 - avis) * 3);
+  }
+  // downsample sub-buffer → cells
+  let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1;
+  for (let cy = 0; cy < ROWS; cy++) for (let cx = 0; cx < COLS; cx++) {
+    const k = cy * 2 * SW + cx * 2, ks = [k, k + 1, k + SW, k + SW + 1];
+    let sb = 0, sh = 0, ab = 0, ah = 0;
+    for (let q = 0; q < 4; q++) { const kk = ks[q]; sb += sB[kk]; sh += sB[kk] * sH[kk]; ab += aB[kk]; ah += aH[kk]; }
+    const i = cy * COLS + cx, B = sb * .25 + ab * KADD;
+    cB[i] = B; cHW[i] = sh * .25 + ah * KADD;
+    if (B >= T0) { if (cx < x0) x0 = cx; if (cx > x1) x1 = cx; if (cy < y0) y0 = cy; if (cy > y1) y1 = cy; }
+  }
+  stats.bbox = x1 >= 0 ? [x0, y0, x1, y1] : null;
+  // dot
+  const ds = dotState(t);
+  if (ds[2] > 0) {
+    const gx = ds[0] / CW - .5, gy = ds[1] / CH - .5, s2 = 2 * ds[3] * ds[3], R = Math.ceil(ds[3] * 3);
+    for (let yy = Math.floor(gy) - R; yy <= Math.ceil(gy) + R; yy++) for (let xx = Math.floor(gx) - R; xx <= Math.ceil(gx) + R; xx++) {
+      if (xx < 0 || yy < 0 || xx >= COLS || yy >= ROWS) continue;
+      const d2 = (xx - gx) ** 2 + (yy - gy) ** 2, v = ds[2] * Math.exp(-d2 / s2);
+      const hd = lerp(.05, .97, Math.exp(-d2 / .55)), id = yy * COLS + xx;
+      cB[id] += v; cHW[id] += v * hd;
+    }
+  }
+  // plankton
+  const pres = sstep(2.0, 3.8, t) * (1 - sstep(12.0, 13.4, t));
+  if (pres > 0) {
+    const sway = Math.sin(TAU * t / LOOP + .6);
+    for (let i = 0; i < NPL; i++) {
+      const p = PL[i];
+      const x = p.x + 24 * Math.sin(TAU * p.k1 * t / LOOP + p.p1) - 34 * p.d * sway, y = p.y + 18 * Math.sin(TAU * p.k2 * t / LOOP + p.p2);
+      const v = p.b * (.6 + .4 * Math.sin(TAU * p.k3 * t / LOOP + p.p2)) * pres * (.5 + .5 * p.d);
+      const cx = Math.floor(x / CW), cy = Math.floor(y / CH);
+      if (cx < 0 || cy < 0 || cx >= COLS || cy >= ROWS) continue;
+      const ic = cy * COLS + cx; cB[ic] += v; cHW[ic] += v * p.h;
+    }
+  }
+  stats.jsMs = performance.now() - tStart;
+  // draw
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'lighter';
+  let lit = 0;
+  for (let cy = SR0; cy <= SR1; cy++) {
+    const fy = sstep(SR0 - .5, SR0 + 4, cy) * sstep(SR1 + .5, SR1 - 4, cy);
+    for (let cx = SC0; cx <= SC1; cx++) {
+      const i = cy * COLS + cx;
+      const b = cB[i] * fy * sstep(SC0 - .5, SC0 + 5, cx) * sstep(SC1 + .5, SC1 - 5, cx);
+      if (b < T0) continue;
+      const h = clamp(cHW[i] / cB[i], 0, 1);
+      const gi = b < .12 ? 0 : b < .2 ? 1 : b < .3 ? 2 : b < .45 ? 3 : b < .66 ? 4 : 5;
+      const li = Math.min(NL - 1, Math.floor(b * 8)), hi = Math.round(h * (NH - 1));
+      ctx.drawImage(atlas, (gi * NL + li) * TS, hi * TS, TS, TS, cx * CW + CW / 2 - TS / 2, cy * CH + CH / 2 - TS / 2, TS, TS);
+      lit++;
+    }
+  }
+  stats.lit = lit;
+  // bloom
+  ctx.globalCompositeOperation = 'source-over';
+  b1.globalCompositeOperation = 'copy'; b1.drawImage(cv, 0, 0, 480, 270);
+  b2.globalCompositeOperation = 'copy'; b2.drawImage(bl1, 0, 0, 160, 90);
+  ctx.globalCompositeOperation = 'lighter'; ctx.imageSmoothingEnabled = true;
+  ctx.globalAlpha = .45; ctx.drawImage(bl1, 0, 0, W, H);
+  ctx.globalAlpha = .35; ctx.drawImage(bl2, 0, 0, W, H);
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+}
+
+// ───────────────────────── audio: synthesis ─────────────────────────
+const SR = 48000, LOOPN = LOOP * SR;
+const qf = f => Math.max(1, Math.round(f * LOOP)) / LOOP;     // loop-periodic frequency
+function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function envPoints(param, pts, cycles, exp) {
+  param.setValueAtTime(pts[0][1], 0);
+  for (let c = 0; c < cycles; c++) for (let i = 1; i < pts.length; i++) {
+    const tt = c * LOOP + pts[i][0];
+    exp ? param.exponentialRampToValueAtTime(pts[i][1], tt) : param.linearRampToValueAtTime(pts[i][1], tt);
+  }
+}
+async function synth() {
+  const CYC = 2, ac = new OfflineAudioContext(2, LOOPN * CYC, SR), rnd = mulberry32(20261127);
+  const comp = ac.createDynamicsCompressor();
+  comp.threshold.value = -20; comp.knee.value = 12; comp.ratio.value = 2.2; comp.attack.value = .03; comp.release.value = .35;
+  comp.connect(ac.destination);
+  const bus = ac.createGain(); bus.connect(comp);
+  // reverb
+  const irLen = Math.round(3.6 * SR), ir = ac.createBuffer(2, irLen, SR);
+  for (let ch = 0; ch < 2; ch++) {
+    const d = ir.getChannelData(ch); let lp = 0;
+    for (let i = 0; i < irLen; i++) {
+      const tt = i / SR, a = lerp(.55, .08, Math.min(1, tt / 3));
+      lp += a * ((rnd() * 2 - 1) - lp);
+      d[i] = lp * Math.exp(-tt / .62) * Math.min(1, tt / .012) * (tt < .018 ? 0 : 1);
+    }
+  }
+  const conv = ac.createConvolver(); conv.buffer = ir;
+  const send = ac.createGain(); send.gain.value = 1; send.connect(conv);
+  const wet = ac.createGain(); wet.gain.value = .55; conv.connect(wet); wet.connect(bus);
+  const END = LOOP * CYC;
+  const osc = (type, f, t0 = 0, t1 = END) => { const o = ac.createOscillator(); o.type = type; o.frequency.value = f; o.start(t0); o.stop(t1); return o; };
+
+  // 1) ambient pad — continuous, loop-periodic frequencies, periodic envelope
+  const padF1 = ac.createBiquadFilter(), padF2 = ac.createBiquadFilter(); padF1.type = padF2.type = 'lowpass'; padF1.Q.value = .6; padF2.Q.value = .5;
+  const cutPts = [[0, 260], [1.5, 300], [5.0, 2300], [9.0, 1750], [11.0, 1500], [13.4, 280], [14, 260]];
+  envPoints(padF1.frequency, cutPts, CYC, true); envPoints(padF2.frequency, cutPts.map(p => [p[0], p[1] * 1.4]), CYC, true);
+  const padEnv = ac.createGain(); envPoints(padEnv.gain, [[0, .2], [1.5, .24], [4.5, 1], [10.8, 1], [12.6, .5], [14, .2]], CYC, false);
+  padF1.connect(padF2); padF2.connect(padEnv); padEnv.connect(bus);
+  const padSend = ac.createGain(); padSend.gain.value = .35; padEnv.connect(padSend); padSend.connect(send);
+  const notes = [[73.42, 'sine', .30, .1], [110, 'triangle', .20, .25], [164.81, 'sawtooth', .085, .45], [220, 'triangle', .13, .5], [329.63, 'sawtooth', .05, .6], [369.99, 'triangle', .065, .65], [493.88, 'sine', .04, .7]];
+  notes.forEach((n, vi) => {
+    for (let side = -1; side <= 1; side += 2) {
+      const o = osc(n[1], qf(n[0] * Math.pow(2, side * 5 / 1200)));
+      const g = ac.createGain(); g.gain.value = n[2] * .75;
+      const lfo = osc('sine', (1 + (vi + (side > 0 ? 2 : 0)) % 3) / LOOP), ld = ac.createGain(); ld.gain.value = n[2] * .25; lfo.connect(ld); ld.connect(g.gain);
+      const pan = ac.createStereoPanner(); pan.pan.value = side * n[3];
+      o.connect(g); g.connect(pan); pan.connect(padF1);
+    }
+  });
+  // 2) dot glow tone, tremolo matches the dot's pulse (10 cycles / loop)
+  const dotEnv = ac.createGain(); envPoints(dotEnv.gain, [[0, .9], [1.4, 1], [2.6, 0], [12.6, 0], [13.5, .9], [14, .9]], CYC, false);
+  const trem = ac.createGain(); trem.gain.value = .75; const tl = osc('sine', 10 / LOOP), td = ac.createGain(); td.gain.value = .25; tl.connect(td); td.connect(trem.gain);
+  const dg1 = ac.createGain(); dg1.gain.value = .045; osc('sine', qf(587.33)).connect(dg1);
+  const dg2 = ac.createGain(); dg2.gain.value = .022; osc('sine', qf(880)).connect(dg2);
+  dg1.connect(trem); dg2.connect(trem); trem.connect(dotEnv); dotEnv.connect(bus);
+  const dotSend = ac.createGain(); dotSend.gain.value = .5; dotEnv.connect(dotSend); dotSend.connect(send);
+  // 5) low swell (dissolve) — continuous oscillators, gated by a periodic curve
+  const swF = ac.createBiquadFilter(); swF.type = 'lowpass'; swF.frequency.value = 170;
+  const sw1 = ac.createGain(); sw1.gain.value = .55; osc('sine', qf(55)).connect(sw1); sw1.connect(swF);
+  const sw2 = ac.createGain(); sw2.gain.value = .25; osc('triangle', qf(82.41)).connect(sw2); sw2.connect(swF);
+  const swEnv = ac.createGain(); swEnv.gain.value = 0; swF.connect(swEnv); swEnv.connect(bus);
+  const curve = new Float32Array(256); for (let i = 0; i < 256; i++) { const x = i / 255; curve[i] = .5 * Math.pow(Math.sin(Math.PI * Math.pow(x, .75)), 2); }
+  const swSend = ac.createGain(); swSend.gain.value = .3; swEnv.connect(swSend); swSend.connect(send);
+  // noise buffer for fizz
+  const nb = ac.createBuffer(1, SR * 3, SR); { const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = rnd() * 2 - 1; }
+  const shimHP = ac.createBiquadFilter(); shimHP.type = 'highpass'; shimHP.frequency.value = 600;
+  const shimBus = ac.createGain(); shimBus.gain.value = .8; shimHP.connect(shimBus); shimBus.connect(bus);
+  const shimSend = ac.createGain(); shimSend.gain.value = .9; shimBus.connect(shimSend); shimSend.connect(send);
+  const blipBus = ac.createGain(); blipBus.gain.value = 1; blipBus.connect(bus);
+  const blipSend = ac.createGain(); blipSend.gain.value = .5; blipBus.connect(blipSend); blipSend.connect(send);
+  const PENTA = [1174.66, 1318.51, 1479.98, 1760, 1975.53, 2349.32, 2637.02];
+
+  for (let c = 0; c < CYC; c++) {
+    const cs = c * LOOP, r2 = mulberry32(777);          // identical events every cycle
+    swEnv.gain.setValueCurveAtTime(curve, cs + 11.0, 2.95);
+    // 3) bubble blip on every bell pulse, panned with the jellyfish
+    PULSES.forEach((p, k) => {
+      const T = cs + p[0] + .06, fast = p[1] < 1;
+      const pan = clamp((jellyScreen(p[0] + .06)[0] - 960) / 960 * 1.6, -.6, .6);
+      const pn = ac.createStereoPanner(); pn.pan.value = pan;
+      const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2800; lp.connect(pn); pn.connect(blipBus);
+      const f0 = 330 * (1 + .1 * (r2() - .5)) * (fast ? 1.15 : 1);
+      const bub = (at, f, peak, dur) => {
+        const o = osc('sine', f, at, at + dur + .05), g = ac.createGain();
+        o.frequency.setValueAtTime(f, at); o.frequency.exponentialRampToValueAtTime(f * 2.6, at + .09);
+        g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(peak, at + .006); g.gain.exponentialRampToValueAtTime(.0005, at + dur);
+        o.connect(g); g.connect(lp);
+      };
+      bub(T, f0, .26, .28); bub(T + .11, f0 * 1.6, .07, .16); bub(T + .19, f0 * 2.1, .045, .12);
+      const o2 = osc('sine', 150, T, T + .5), g2 = ac.createGain();
+      o2.frequency.setValueAtTime(150, T); o2.frequency.exponentialRampToValueAtTime(92, T + .18);
+      g2.gain.setValueAtTime(0, T); g2.gain.linearRampToValueAtTime(.2, T + .012); g2.gain.exponentialRampToValueAtTime(.0005, T + .42);
+      o2.connect(g2); g2.connect(lp);
+    });
+    // 4) shimmer grains + fizz during dissolve
+    for (let i = 0; i < 80; i++) {
+      const tg = cs + 10.9 + (r2() + r2()) / 2 * 2.5, f = PENTA[(r2() * PENTA.length) | 0] * (1 + (r2() - .5) * .006);
+      const o = osc('sine', f, tg, tg + .8), g = ac.createGain(), pn = ac.createStereoPanner();
+      pn.pan.value = r2() * 1.6 - .8;
+      const pk = .022 + .022 * r2(), dur = .35 + .35 * r2();
+      g.gain.setValueAtTime(0, tg); g.gain.linearRampToValueAtTime(pk, tg + .008); g.gain.exponentialRampToValueAtTime(.0003, tg + dur);
+      o.connect(g); g.connect(pn); pn.connect(shimHP);
+    }
+    const ns = ac.createBufferSource(); ns.buffer = nb; ns.start(cs + 10.95); ns.stop(cs + 13.4);
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 6500; bp.Q.value = .7;
+    const ng = ac.createGain(); ng.gain.setValueAtTime(0, cs + 11.0); ng.gain.linearRampToValueAtTime(.018, cs + 12.0); ng.gain.linearRampToValueAtTime(0, cs + 13.3);
+    ns.connect(bp); bp.connect(ng); ng.connect(shimHP);
+  }
+  const buf = await ac.startRendering();
+  return [buf.getChannelData(0).slice(LOOPN, 2 * LOOPN), buf.getChannelData(1).slice(LOOPN, 2 * LOOPN)];
+}
+
+// ───────────────────────── audio: BS.1770 measurement & leveling ─────────────────────────
+function biquad(x, b, a) {
+  const y = new Float64Array(x.length); let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  for (let i = 0; i < x.length; i++) { const v = x[i], o = b[0] * v + b[1] * x1 + b[2] * x2 - a[1] * y1 - a[2] * y2; x2 = x1; x1 = v; y2 = y1; y1 = o; y[i] = o; }
+  return y;
+}
+const KB1 = [1.53512485958697, -2.69169618940638, 1.19839281085285], KA1 = [1, -1.69065929318241, .73248077421585];
+const KB2 = [1, -2, 1], KA2 = [1, -1.99004745483398, .99007225036621];
+function lufs(chs) {                     // ITU-R BS.1770-4 integrated loudness, 48 kHz
+  const n = chs[0].length, blk = Math.round(.4 * SR), hop = Math.round(.1 * SR);
+  const ps = chs.map(c => { const k = biquad(biquad(c, KB1, KA1), KB2, KA2), p = new Float64Array(n + 1); for (let i = 0; i < n; i++) p[i + 1] = p[i] + k[i] * k[i]; return p; });
+  const z = []; for (let s = 0; s + blk <= n; s += hop) { let sum = 0; for (const p of ps) sum += (p[s + blk] - p[s]) / blk; z.push(sum); }
+  const LK = v => -.691 + 10 * Math.log10(v), mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+  const absG = z.filter(v => LK(v) > -70); if (!absG.length) return -Infinity;
+  const rel = LK(mean(absG)) - 10, g = absG.filter(v => LK(v) > rel);
+  return LK(mean(g));
+}
+// 4× oversampling interpolator (49-tap windowed sinc, polyphase)
+const TP_H = (() => { const h = []; for (let n = 0; n < 49; n++) { const x = (n - 24) / 4, s = x === 0 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x), w = .42 - .5 * Math.cos(TAU * n / 48) + .08 * Math.cos(2 * TAU * n / 48); h.push(s * w); }
+  const ph = [0, 1, 2, 3].map(p => { const t = []; for (let k = 0; p + 4 * k < 49; k++) t.push(h[p + 4 * k]); const s = t.reduce((a, b) => a + b, 0); return t.map(v => v / s); }); return ph; })();
+function tpEnvelope(chs) {               // per-sample true-peak magnitude (linked), aligned to input time
+  const n = chs[0].length, env = new Float32Array(n);
+  for (const x of chs) for (let i = 0; i < n; i++) {
+    let m = 0;
+    for (let p = 0; p < 4; p++) { const h = TP_H[p]; let y = 0; for (let k = 0; k < h.length; k++) { const j = i - k; if (j >= 0) y += x[j] * h[k]; } const a = Math.abs(y); if (a > m) m = a; }
+    const idx = i - 6; if (idx >= 0 && m > env[idx]) env[idx] = m;
+    const a0 = Math.abs(x[i]); if (a0 > env[i]) env[i] = a0;
+  }
+  return env;
+}
+function truePeakDb(chs) { const e = tpEnvelope(chs); let m = 0; for (let i = 0; i < e.length; i++) if (e[i] > m) m = e[i]; return 20 * Math.log10(m); }
+function limit(chs, ceil) {              // linked look-ahead true-peak limiter, circular (loop-aware)
+  const n = chs[0].length, env = tpEnvelope(chs), Wn = 240, mn = new Float32Array(n).fill(1);
+  let any = false;
+  for (let i = 0; i < n; i++) if (env[i] > ceil) { any = true; const g = ceil / env[i]; for (let j = i - Wn; j <= i + Wn; j++) { const jj = (j + n) % n; if (g < mn[jj]) mn[jj] = g; } }
+  if (!any) return chs.map(c => Float32Array.from(c));
+  const ps = new Float64Array(2 * n + 1); for (let i = 0; i < 2 * n; i++) ps[i + 1] = ps[i] + mn[i % n];
+  const g = new Float32Array(n);
+  for (let i = 0; i < n; i++) { const a = i - Wn + n, b = i + Wn + 1 + n; g[i] = (ps[Math.min(b, 2 * n)] - ps[Math.max(a, 0)]) / (Math.min(b, 2 * n) - Math.max(a, 0)); }
+  const rel = 1 - Math.exp(-1 / (.08 * SR)); let gp = g[n - 1];
+  for (let pass = 0; pass < 2; pass++) for (let i = 0; i < n; i++) { const up = gp + (1 - gp) * rel; gp = Math.min(g[i], up); g[i] = gp; }
+  return chs.map(c => { const o = new Float32Array(n); for (let i = 0; i < n; i++) o[i] = c[i] * g[i]; return o; });
+}
+async function buildSoundtrack() {
+  const raw = await synth();
+  const L0 = lufs(raw);
+  let G = Math.pow(10, (-14 - L0) / 20), ceil = Math.pow(10, -1.3 / 20), out, L, TP;
+  for (let it = 0; it < 8; it++) {
+    out = limit(raw.map(c => c.map(v => v * G)), ceil);
+    L = lufs(out); TP = truePeakDb(out);
+    if (Math.abs(L + 14) <= .1 && TP <= -1.0) break;
+    if (TP > -1.0) ceil *= Math.pow(10, -.2 / 20);
+    G *= Math.pow(10, (-14 - L) / 20);
+  }
+  return { chs: out, lufs: L, tp: TP, gainDb: 20 * Math.log10(G), rawLufs: L0 };
+}
+function wav24(chs) {
+  const n = chs[0].length, nc = chs.length, bytes = n * nc * 3, buf = new ArrayBuffer(44 + bytes), dv = new DataView(buf);
+  const ws = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+  ws(0, 'RIFF'); dv.setUint32(4, 36 + bytes, true); ws(8, 'WAVE'); ws(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, nc, true);
+  dv.setUint32(24, SR, true); dv.setUint32(28, SR * nc * 3, true); dv.setUint16(32, nc * 3, true); dv.setUint16(34, 24, true); ws(36, 'data'); dv.setUint32(40, bytes, true);
+  let o = 44;
+  for (let i = 0; i < n; i++) for (let c = 0; c < nc; c++) { let v = Math.round(clamp(chs[c][i], -1, 1) * 8388607); if (v < 0) v += 16777216; dv.setUint8(o, v & 255); dv.setUint8(o + 1, (v >> 8) & 255); dv.setUint8(o + 2, (v >> 16) & 255); o += 3; }
+  return new Blob([buf], { type: 'audio/wav' });
+}
+
+// ───────────────────────── playback, sync, controls ─────────────────────────
+let track = null, actx = null, src = null, t0 = 0, started = false, wavUrl = null;
+const meter = document.getElementById('meter'), dl = document.getElementById('dl'), startEl = document.getElementById('start');
+const ready = buildSoundtrack().then(r => {
+  track = r;
+  meter.textContent = `${r.lufs.toFixed(1)} LUFS · ${r.tp.toFixed(1)} dBTP`;
+  wavUrl = URL.createObjectURL(wav24(r.chs));
+  dl.disabled = false; startEl.textContent = 'click or press space';
+  return r;
+}).catch(e => { console.warn(e); startEl.textContent = 'audio unavailable'; });
+// inside the claude.ai viewer downloads go through its `downloads` capability (.wav is not on its
+// list, so the identical WAV is wrapped in an uncompressed .zip); a local copy downloads the .wav directly
+const WAVNAME = 'ascii-jellyfish-soundtrack.wav';
+let dlCap = null;
+if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { dlCap = d; }).catch(() => { });
+function crc32(u) { let c, crc = -1; for (let i = 0; i < u.length; i++) { c = (crc ^ u[i]) & 255; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xEDB88320 : c >>> 1; crc = (crc >>> 8) ^ c; } return (crc ^ -1) >>> 0; }
+async function zipStore(name, blob) {
+  const data = new Uint8Array(await blob.arrayBuffer()), nm = new TextEncoder().encode(name), crc = crc32(data), sz = data.length;
+  const lh = new DataView(new ArrayBuffer(30)); [[0, 0x04034b50, 4], [4, 20, 2], [8, 0, 2], [14, crc, 4], [18, sz, 4], [22, sz, 4], [26, nm.length, 2]].forEach(([o, v, n]) => n === 4 ? lh.setUint32(o, v, true) : lh.setUint16(o, v, true));
+  const ch = new DataView(new ArrayBuffer(46)); [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [16, crc, 4], [20, sz, 4], [24, sz, 4], [28, nm.length, 2], [42, 0, 4]].forEach(([o, v, n]) => n === 4 ? ch.setUint32(o, v, true) : ch.setUint16(o, v, true));
+  const cdOff = 30 + nm.length + sz, cdSize = 46 + nm.length;
+  const end = new DataView(new ArrayBuffer(22)); [[0, 0x06054b50, 4], [8, 1, 2], [10, 1, 2], [12, cdSize, 4], [16, cdOff, 4]].forEach(([o, v, n]) => n === 4 ? end.setUint32(o, v, true) : end.setUint16(o, v, true));
+  return new Blob([lh, nm, data, ch, nm, end]);
+}
+dl.addEventListener('click', async e => {
+  e.stopPropagation(); if (!wavUrl) return;
+  if (dlCap) {
+    try { await dlCap.save({ filename: 'ascii-jellyfish-soundtrack.zip', data: await zipStore(WAVNAME, wav24(track.chs)) }); }
+    catch (err) { if (err && err.code !== 'declined') dl.textContent = 'download unavailable here'; }
+    return;
+  }
+  const a = document.createElement('a'); a.href = wavUrl; a.download = WAVNAME; document.body.appendChild(a); a.click(); a.remove();
+});
+function playFromZero() {
+  if (src) { try { src.stop(); } catch (e) { } src.disconnect(); }
+  const ab = actx.createBuffer(2, track.chs[0].length, SR); ab.copyToChannel(track.chs[0], 0); ab.copyToChannel(track.chs[1], 1);
+  src = actx.createBufferSource(); src.buffer = ab; src.loop = true; src.connect(actx.destination);
+  t0 = actx.currentTime + .06; src.start(t0);
+}
+async function start() {
+  if (!track) return;
+  if (!actx) actx = new AudioContext({ latencyHint: 'interactive' });
+  if (actx.state === 'suspended') await actx.resume();
+  playFromZero(); started = true; document.body.classList.add('running');
+}
+function toggle() { if (!started) return start(); if (actx.state === 'running') actx.suspend(); else actx.resume(); }
+cv.addEventListener('click', toggle);
+document.getElementById('start').addEventListener('click', toggle);
+addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); toggle(); }
+  else if (e.code === 'KeyR') { if (!started) start(); else { if (actx.state !== 'running') actx.resume(); playFromZero(); } }
+  else if (e.code === 'KeyH') document.body.classList.toggle('noui');
+});
+function audioTime() {                    // audible time (latency-compensated, smooth)
+  if (!started) return 0;
+  let at = actx.currentTime;
+  if (actx.getOutputTimestamp && actx.state === 'running') { const ts = actx.getOutputTimestamp(); if (ts.contextTime > 0) at = ts.contextTime + (performance.now() - ts.performanceTime) / 1000; }
+  else at -= actx.outputLatency || 0;
+  const t = at - t0;
+  return t <= 0 ? 0 : t % LOOP;
+}
+function fit() { const s = Math.min(innerWidth / W, innerHeight / H); cv.style.width = (W * s) + 'px'; cv.style.height = (H * s) + 'px'; }
+addEventListener('resize', fit); fit();
+function frame() { render(audioTime()); requestAnimationFrame(frame); }
+requestAnimationFrame(frame);
+
+// test hooks (no effect on playback)
+window.__jelly = { render, stats, ready, lufs, truePeakDb, wav: () => track && wav24(track.chs), zip: () => zipStore(WAVNAME, wav24(track.chs)), track: () => track, jellyScreen, LOOP };
+})();
+</script>
+</body>
+</html>
