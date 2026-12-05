@@ -1,0 +1,29 @@
+Create a short video: "Engine Assembly". A V8 engine built piece by piece from code (three.js, no external models), suitable for screen recording / rendering.
+
+FORMAT
+- 16:9, 1920x1080, length: 35–40 seconds (never longer than 60 s)
+- Something visually striking must happen within the first 3 seconds (no empty opening frame)
+
+SCENES
+1. 0–5 s: dark blue blueprint background with a grid; a V8 engine cross-section draws itself as thin cyan/white linework with dimension annotations
+2. 5–11 s: camera moves into 3D; the engine floats in an exploded-view state: block, crankshaft, 8 pistons with connecting rods, cylinder heads, camshafts, intake manifold, oil pan, all separate and slowly rotating
+3. 11–28 s: parts fly into place in a logical order (block → crankshaft → connecting rods + pistons → oil pan → cylinder heads → camshafts → intake manifold → spark plugs/wires). Each part clicks in with a short camera shake and a small spark/metal glint. The wireframe gradually turns into solid brushed-metal surfaces with a few colored accents (e.g. red valve covers)
+4. 28–34 s: finished engine on a dark studio stand, slow camera orbit, glossy reflections, soft rim light
+5. 34–40 s: ignition: the engine cranks, fires up, and idles. Pistons visibly move (cutaway/transparent block section), a subtle vibration on the whole engine, then it revs up once and settles. Fade to black with the engine sound fading out. No text, no end card, no timing or cost information anywhere in the video.
+
+STYLE
+- Clean, editorial look; max. 3 colors plus white/black; minimal text
+- Mechanically plausible V8 (V-angle ~90°, firing order visible in the piston motion), good proportions
+
+AUDIO (mandatory, not optional)
+- Web Audio synthesis or generated audio: quiet rhythmic electronic background music, metal clunks/clicks for each part, ratchet/wrench sounds, starter motor crank, engine firing up, V8 idle burble and one rev
+- Well-leveled loudness: neither too quiet nor too loud; music stays in the background, engine and part sounds dominate. Check the peak level (no clipping, peaks below about -3 dB)
+
+VERIFICATION AND COST
+- Verify with a single contact-sheet image of key frames, not separate screenshots
+- For later fixes, edit only the affected parts; do not rewrite the whole file
+- At the end, in the chat only (never inside the video), report:
+ 1. Total build time (from the first step to the final file)
+ 2. Number of fix rounds
+ 3. Token usage (input/output) and the estimated API price in USD, with the pricing you assumed. If you cannot see the exact numbers, say so and give a clearly labeled estimate.
+ 4. Which file I should open/record

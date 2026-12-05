@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Engine Assembly](demos/engine-assembly/)
+
+[![A cutaway V8 with red valve covers and a cylinder firing](demos/engine-assembly/preview.jpg)](demos/engine-assembly/)
+
+A V8 comes together piece by piece. At ignition the block turns transparent, revealing the moving pistons. [Run the demo](demos/engine-assembly/#quick-start) · [Read the prompt](demos/engine-assembly/prompt.txt) · [Download the video](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/engine-assembly/engine-assembly.mp4)
+
 ### [Pop-up Book](demos/pop-up-book/)
 
 [![A paper fox and an owl in a forest unfolding from an open book](demos/pop-up-book/preview.jpg)](demos/pop-up-book/)
