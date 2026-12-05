@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Pop-up Book](demos/pop-up-book/)
+
+[![A paper fox and an owl in a forest unfolding from an open book](demos/pop-up-book/preview.jpg)](demos/pop-up-book/)
+
+Turn the page and a paper forest folds away to reveal a city at night. The last spread opens onto outer space. [Run the demo](demos/pop-up-book/#quick-start) · [Read the prompt](demos/pop-up-book/prompt.txt) · [Watch on X](https://x.com/dilemma017/status/2129253198024024224)
+
 ### [Slingshot Castle](demos/slingshot-castle/)
 
 [![Two castles taking their first slingshot hits](demos/slingshot-castle/preview.jpg)](demos/slingshot-castle/)
