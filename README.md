@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Slingshot Castle](demos/slingshot-castle/)
+
+[![Two castles taking their first slingshot hits](demos/slingshot-castle/preview.jpg)](demos/slingshot-castle/)
+
+Sonnet and Opus each built a castle. Which one falls more convincingly on the first shot? [Try both games](demos/slingshot-castle/#quick-start) · [Read the prompt](demos/slingshot-castle/prompt.txt) · [Watch on X](https://x.com/dilemma017/status/2129037731875496192)
+
 ### [Blueprint → Assembly → Ignition](demos/blueprint-assembly-ignition/)
 
 [![The assembled orange sports car in sunset light](demos/blueprint-assembly-ignition/preview.jpg)](demos/blueprint-assembly-ignition/)

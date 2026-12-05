@@ -1,0 +1,11 @@
+Build a single self-contained HTML file with no external dependencies: no CDN, libraries, images, fonts or audio files. Plain HTML, CSS and JavaScript (canvas) only. It must run offline when opened directly in a browser.
+
+Game: Slingshot Castle. Write your own 2D rigid-body physics with rotating blocks, friction, stable stacking and proper collision response.
+The player drags back a slingshot and releases to knock down a castle built from at least 40 blocks of different sizes and materials (wood, stone and glass, each behaving differently), with at least six targets inside. Add debris, dust, a trail on the projectile and screen shake. Choose the style, palette and sound yourself.
+
+Rules: five shots and a score. The castle must be built identically every time and must stand perfectly still before the first shot, with no jitter. On the first shot, if the player pulls back more than halfway, the projectile must hit the key support and cause a dramatic, clearly visible collapse that takes out every target. The collapse must still look physically believable, not scripted. Add slow motion for the biggest moment and a short celebration. Weaker pulls behave normally.
+
+Requirements: drag-and-release with touch and mouse; a trajectory preview for the first part of the shot; looks good in landscape and portrait; sound for impacts that depends on the material, made with the Web Audio API and started only after the first tap; time-based animation.
+Do not ask me questions.
+
+Before finishing, test the first shot several times with different pull strengths and fix every physics or visual problem you find. When you are done, give me the file path and one short sentence on how the first-shot collapse works.
