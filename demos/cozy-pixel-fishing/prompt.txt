@@ -1,0 +1,15 @@
+Build a single self-contained HTML file with no external dependencies: no CDN, no libraries, no external images, fonts or audio files. Use only plain HTML, CSS and JavaScript (canvas). It must run offline when opened directly in a browser.
+
+Game: Cozy Pixel Fishing, a relaxing pixel-art fishing game. Choose the visual style, palette, music and extra details yourself.
+
+Requirements:
+- Playable with one tap or click on a phone and on a desktop. It must look good in portrait and landscape and scale cleanly to the screen.
+- The player casts a line, waits, and reels in a fish when it bites. Keep the controls simple and obvious from the screen alone.
+- Include at least three kinds of ordinary fish and one rare fish. Show a score or catch counter.
+- The first and second casts must catch an ordinary fish. On the third cast, the rare fish must always bite, so the rare catch happens at the same point in every playthrough. After that, fishing continues normally.
+- Make the rare catch feel special with a clear, visible celebration.
+- Add soft, relaxing sound using the Web Audio API. Start audio only after the first user tap, and keep the volume gentle.
+- Smooth, time-based animation using requestAnimationFrame.
+- Do not ask me questions. Make all decisions yourself.
+
+When you are done, give me the file path and one short sentence on how the rare fish is triggered.

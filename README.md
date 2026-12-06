@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Cozy Pixel Fishing](demos/cozy-pixel-fishing/)
+
+[![Two pixel-art fishing games on sunset lakes](demos/cozy-pixel-fishing/preview.jpg)](demos/cozy-pixel-fishing/)
+
+On the third cast, both games give you a rare koi. Can you tell which model made which lake? [Try both games](demos/cozy-pixel-fishing/#quick-start) · [Read the prompt](demos/cozy-pixel-fishing/prompt.txt)
+
 ### [Engine Assembly](demos/engine-assembly/)
 
 [![A cutaway V8 with red valve covers and a cylinder firing](demos/engine-assembly/preview.jpg)](demos/engine-assembly/)

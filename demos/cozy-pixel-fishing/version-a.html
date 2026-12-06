@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142726">
+<title>Cozy Pixel Fishing</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --ink: #172c29;
+    --paper: #f6e8c8;
+    --muted: #b5c2ac;
+    --gold: #ffce83;
+    --edge: #4b6255;
+    --mono: "Lucida Console", "Courier New", monospace;
+    --serif: Georgia, "Palatino Linotype", serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    color: var(--paper);
+    font-family: var(--serif);
+    background: radial-gradient(ellipse at 50% -15%, #34483c, transparent 68%),
+      radial-gradient(#53675a66 1px, transparent 1px) 0 0 / 12px 12px, #142726;
+    display: grid;
+    align-items: center;
+  }
+  button { color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  button:focus-visible { outline: 2px dashed var(--gold); outline-offset: 4px; }
+  canvas { display: block; image-rendering: pixelated; }
+  .shell { width: min(1120px, 100%); margin: auto; padding: 22px clamp(14px, 3vw, 34px); }
+  .masthead { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  .eyebrow, .sound, .tag, .catch-label, .entry-meta, .foot {
+    font: 700 11px/1.25 var(--mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .eyebrow { display: flex; align-items: center; gap: 9px; color: var(--gold); margin: 0 0 7px; }
+  .diamond { display: inline-block; width: 7px; height: 7px; flex: 0 0 auto; transform: rotate(45deg); background: currentColor; }
+  h1 { font-size: clamp(34px, 5.2vw, 62px); line-height: .97; margin: 0; letter-spacing: -.055em; }
+  h1 em { font-weight: 400; color: var(--gold); }
+  .sound {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #1f352e; border: 1px solid #647766; padding: 0 11px;
+    min-height: 44px; box-shadow: inset 0 0 0 2px #192e29;
+  }
+  .sound:hover { background: #2a4438; }
+  .sound canvas { width: 22px; height: 22px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 235px); gap: 14px; }
+  .game, .journal {
+    border: 1px solid var(--edge);
+    box-shadow: 0 5px 0 #0b1c1a, 0 12px 26px #0b1c1a55;
+    min-width: 0;
+  }
+  .game { background: #294037; padding: 5px; }
+  .scene {
+    position: relative; height: clamp(270px, calc(100svh - 252px), 490px);
+    overflow: hidden; background: #bf8877; border: 1px solid #112824;
+    cursor: pointer; touch-action: manipulation;
+  }
+  #lake { width: 100%; height: 100%; }
+  .tag {
+    position: absolute; top: 12px; padding: 6px 8px;
+    pointer-events: none; color: #fff1c9; background: #182e29ed;
+    border: 1px solid #d9be86a6; box-shadow: 2px 2px #14272665;
+  }
+  .location { left: 12px; }
+  .time { right: 12px; color: #ffdda4; }
+  .reward {
+    position: absolute; pointer-events: none; z-index: 1; top: 47%; left: 50%;
+    transform: translate(-50%, -50%); width: min(88%, 294px);
+    text-align: center; background: #223b34f5; color: #fff1c9;
+    border: 2px solid #e7a35e; padding: 11px 12px 13px;
+    box-shadow: 0 0 0 4px #282f26, 0 0 0 5px #ffd291, 0 0 38px #ffb85b91;
+    animation: reveal .42s cubic-bezier(.2,.8,.3,1) both;
+  }
+  .reward .eyebrow { justify-content: center; margin: 0; }
+  .reward canvas { width: 104px; height: 56px; margin: 0 auto; }
+  .reward strong { display: block; font-size: clamp(25px, 5vw, 34px); line-height: .97; }
+  .reward p { margin: 6px 0 0; font-size: 13px; color: #e8dcbc; }
+  @keyframes reveal {
+    from { opacity: 0; transform: translate(-50%, calc(-50% + 12px)) scale(.94); }
+  }
+  .controls {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 8px 6px 10px; min-height: 74px;
+  }
+  .cue { min-width: 0; }
+  .cue .eyebrow { font-size: 10px; margin-bottom: 4px; }
+  .cue p:last-child { margin: 0; font-size: clamp(13px, 1.6vw, 16px); line-height: 1.2; color: #f5e8cf; }
+  .action {
+    display: flex; align-items: center; justify-content: center; gap: 8px; flex: 0 0 auto;
+    min-width: 156px; min-height: 44px; padding: 8px 14px; margin-bottom: 3px;
+    border: 1px solid #291f1a; background: #ffc983; color: #29271e;
+    box-shadow: inset 0 0 0 2px #ffe3ae, 0 3px #855638;
+    font: 700 18px/1 var(--serif);
+  }
+  .action canvas { width: 24px; height: 24px; }
+  .action:not([aria-disabled="true"]):hover { background: #ffdda3; }
+  .action:not([aria-disabled="true"]):active { transform: translateY(2px); box-shadow: inset 0 0 0 2px #ffe3ae, 0 1px #855638; }
+  .action[aria-disabled="true"] { color: #e5ead6; background: #435a4e; box-shadow: inset 0 0 0 2px #657a66, 0 3px #172e29; cursor: default; }
+  .action[data-phase="bite"] { background: #ffe39e; box-shadow: inset 0 0 0 2px #fff1c6, 0 3px #9a653a, 0 0 18px #ffd68755; }
+  .journal {
+    color-scheme: light; color: #253831;
+    background: repeating-linear-gradient(0deg, #8065360a 0 1px, transparent 1px 5px), #f1e2bc;
+    border: 1px solid #a89069;
+    padding: 17px 13px 12px;
+    display: flex; flex-direction: column;
+  }
+  .journal-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; border-bottom: 1px solid #b5a27f; padding-bottom: 11px; }
+  .journal .eyebrow { color: #5b5943; margin: 0 0 4px; font-size: 9px; }
+  .journal h2 { margin: 0; font-size: clamp(21px, 2.5vw, 31px); letter-spacing: -.05em; line-height: 1; }
+  .tally {
+    min-width: 52px; padding: 4px 5px;
+    text-align: center; background: #273f36; color: #fff1cb;
+    border: 1px solid #273f36; box-shadow: inset 0 0 0 2px #577061;
+  }
+  #count { display: block; font-size: 23px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .catch-label { display: block; font-size: 8px; letter-spacing: .07em; margin: 3px 0 1px; }
+  .entries { margin: 6px 0 0; padding: 0; list-style: none; }
+  .entries li {
+    display: grid; grid-template-columns: 34px minmax(0, 1fr) auto;
+    gap: 6px; align-items: center; min-height: 52px;
+    border-bottom: 1px solid #a998744f;
+  }
+  .entries canvas { width: 34px; height: auto; background: #e6d3a8; box-shadow: inset 0 0 0 1px #b6a078; }
+  .entries b { display: block; font-size: 14px; line-height: 1.05; overflow-wrap: anywhere; }
+  .entry-meta { display: block; font-size: 8px; letter-spacing: .07em; margin-top: 4px; color: #605940; }
+  .entries .qty { color: #4e523d; font: 700 11px var(--mono); }
+  .entries .discovered { color: #6e3e21; }
+  .journal-tail {
+    display: grid; place-items: center; align-content: end; gap: 5px; flex: 1;
+    text-align: center; color: #5e5840; padding: 16px 0 3px;
+  }
+  .journal-tail canvas { width: 62px; height: 36px; }
+  .journal-tail p { font-size: 13px; font-style: italic; margin: 0; }
+  .foot { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); margin: 15px 0 0; font-size: 9px; }
+  @media (max-width: 690px) {
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+    .shell { padding-block: 16px; }
+    .masthead { margin-bottom: 12px; }
+    .scene { height: clamp(232px, min(90vw, 45svh), 400px); }
+    .journal { padding: 10px 11px 8px; }
+    .journal-head { padding-bottom: 7px; }
+    .entries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; margin-top: 1px; }
+    .entries li { min-height: 43px; }
+    .journal-tail { display: none; }
+    .foot { margin-top: 12px; }
+  }
+  @media (max-width: 430px) {
+    .masthead { align-items: center; }
+    .eyebrow { font-size: 9px; }
+    .sound { padding: 0 8px; gap: 2px; font-size: 0; }
+    .sound canvas { width: 24px; height: 24px; }
+    .controls { padding: 8px 4px 4px; min-height: 66px; gap: 6px; }
+    .action { min-width: 116px; padding: 7px 8px; gap: 4px; font-size: 16px; }
+    .action canvas { width: 21px; height: 21px; }
+    .tag { top: 8px; font-size: 9px; }
+    .location { left: 8px; }
+    .time { right: 8px; }
+    .entries li { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 4px; }
+    .entries canvas { width: 28px; }
+    .entries b { font-size: 12px; }
+  }
+  @media (orientation: landscape) and (max-height: 560px) {
+    .shell { padding: 7px 11px; }
+    .masthead { margin-bottom: 7px; align-items: center; }
+    .masthead .eyebrow { margin-bottom: 3px; font-size: 9px; }
+    h1 { font-size: clamp(29px, 6.3vh, 39px); }
+    .layout { grid-template-columns: minmax(0, 1fr) minmax(135px, 23%); gap: 8px; }
+    .scene { height: clamp(154px, calc(100svh - 136px), 380px); }
+    .controls { padding-block: 5px 1px; min-height: 56px; }
+    .journal { padding: 7px 8px; }
+    .journal-head { padding-bottom: 5px; }
+    .entries { display: block; margin-top: 1px; }
+    .entries li { min-height: 35px; grid-template-columns: 27px minmax(0, 1fr) auto; }
+    .entries canvas { width: 26px; }
+    .entries b { font-size: 12px; }
+    .entry-meta { margin-top: 2px; }
+    .journal-tail, .foot { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reward { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="masthead">
+    <div>
+      <p class="eyebrow"><span class="diamond" aria-hidden="true"></span> Lakeside sessions &middot; No. 01</p>
+      <h1>Cozy Pixel <em>Fishing</em></h1>
+    </div>
+    <button class="sound" id="sound" type="button" aria-label="Sound" aria-pressed="true" title="Toggle sound">
+      <canvas id="sound-icon" width="16" height="16" aria-hidden="true"></canvas><span id="sound-text">Sound on</span>
+    </button>
+  </header>
+  <div class="layout">
+    <section class="game" aria-label="Fishing game">
+      <div class="scene" id="scene">
+        <canvas id="lake" aria-label="A pixel-art angler on a dock at sunset" role="img"></canvas>
+        <div class="tag location">01 &middot; Willow Lake</div>
+        <div class="tag time">Golden hour</div>
+        <div class="reward" id="reward" hidden>
+          <p class="eyebrow"><span class="diamond" aria-hidden="true"></span> Rare catch <span class="diamond" aria-hidden="true"></span></p>
+          <canvas id="prize" width="52" height="28" aria-hidden="true"></canvas>
+          <strong>Sunspun Koi</strong>
+          <p>A little piece of sunset.</p>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="cue" role="status" aria-atomic="true">
+          <p class="eyebrow" id="signal">From the dock</p>
+          <p id="hint">Cast, then tap again when a fish bites.</p>
+        </div>
+        <button class="action" id="action" type="button" data-phase="idle">
+          <canvas id="action-icon" width="16" height="16" aria-hidden="true"></canvas><span id="action-text">Cast line</span>
+        </button>
+      </div>
+    </section>
+    <aside class="journal" aria-labelledby="journal-title">
+      <header class="journal-head">
+        <div>
+          <p class="eyebrow">Willow Lake / 01</p>
+          <h2 id="journal-title">Catch Log</h2>
+        </div>
+        <div class="tally"><span id="count">0</span><span class="catch-label">Caught</span></div>
+      </header>
+      <ul class="entries" id="entries"></ul>
+      <div class="journal-tail" aria-hidden="true">
+        <canvas id="stamp" width="31" height="18"></canvas>
+        <p>Notes from the water's edge.</p>
+      </div>
+    </aside>
+  </div>
+  <p class="foot"><span>Willow Lake &middot; Sundown trail</span><span>One tap at a time</span></p>
+</main>
+<script>
+(() => {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const scene = $("scene");
+  const lake = $("lake");
+  const ctx = lake.getContext("2d", { alpha: false });
+  const sky = document.createElement("canvas");
+  const ground = document.createElement("canvas");
+  const sc = sky.getContext("2d");
+  const gc = ground.getContext("2d");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const tau = Math.PI * 2;
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const mix = (a, b, t) => a + (b - a) * t;
+  const ease = (v) => 1 - (1 - v) ** 3;
+  function rng(seed) {
+    return () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+  }
+  function rect(c, x, y, w, h, fill) {
+    if (w <= 0 || h <= 0) return;
+    c.fillStyle = fill;
+    c.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h)));
+  }
+  // Scanline fills keep irregular silhouettes as sharp as the sprites.
+  function poly(c, points, fill) {
+    const ys = points.map((p) => p[1]);
+    for (let y = Math.floor(Math.min(...ys)); y < Math.ceil(Math.max(...ys)); y++) {
+      const cross = [];
+      for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
+        const [ax, ay] = points[j], [bx, by] = points[i];
+        if ((ay > y + .5) !== (by > y + .5)) cross.push(ax + (y + .5 - ay) * (bx - ax) / (by - ay));
+      }
+      cross.sort((a, b) => a - b);
+      for (let i = 0; i + 1 < cross.length; i += 2) {
+        const left = Math.round(cross[i]);
+        rect(c, left, y, Math.round(cross[i + 1]) - left, 1, fill);
+      }
+    }
+  }
+  function line(c, x, y, nx, ny, fill) {
+    x = Math.round(x); y = Math.round(y); nx = Math.round(nx); ny = Math.round(ny);
+    const dx = Math.abs(nx - x), dy = -Math.abs(ny - y);
+    const sx = x < nx ? 1 : -1, sy = y < ny ? 1 : -1;
+    let error = dx + dy;
+    for (;;) {
+      rect(c, x, y, 1, 1, fill);
+      if (x === nx && y === ny) break;
+      const d = 2 * error;
+      if (d >= dy) { error += dy; x += sx; }
+      if (d <= dx) { error += dx; y += sy; }
+    }
+  }
+  function disk(c, x, y, r, fill) {
+    for (let i = -r; i <= r; i++) {
+      const half = Math.floor(Math.sqrt(r * r - i * i));
+      rect(c, x - half, y + i, 2 * half + 1, 1, fill);
+    }
+  }
+  function star(c, x, y, size, fill) {
+    rect(c, x - size, y, 2 * size + 1, 1, fill);
+    rect(c, x, y - size, 1, 2 * size + 1, fill);
+  }
+
+  const fish = [
+    { name: "Rosy Perch", colors: ["#542e2b", "#b65b49", "#ee9470", "#ffcd9b"], shape: 0 },
+    { name: "Moss Bluegill", colors: ["#273c39", "#527d58", "#8eb575", "#d9d494"], shape: 1 },
+    { name: "Dusk Trout", colors: ["#34354a", "#686d96", "#aeb4d0", "#ddd0c5"], shape: 2 },
+    { name: "Sunspun Koi", colors: ["#633c33", "#d67a3f", "#ffb65c", "#fff0ab"], shape: 3 }
+  ];
+  function fishArt(c, x, y, id, scale = 1, flip = false) {
+    const { colors: [edge, shade, body, light], shape } = fish[id];
+    c.save();
+    c.translate(Math.round(x), Math.round(y));
+    c.scale(flip ? -scale : scale, scale);
+    const deep = shape === 1 || shape === 3;
+    const top = deep ? -5 : -4, base = deep ? 5 : 4;
+    poly(c, [[-7,0],[-13,-5],[-13,4],[-8,3],[-5,5],[-2,base+1],[5,base+1],[10,2],[11,-1],[7,top],[2,top-1],[-3,top],[-8,-2]], edge);
+    poly(c, [[-11,-3],[-7,0],[-3,top+1],[3,top],[7,top+1],[10,-1],[8,2],[4,base],[-2,base],[-7,2],[-11,3]], body);
+    poly(c, [[-11,2],[-7,0],[-3,2],[3,3],[8,1],[8,2],[4,base],[-2,base],[-7,2],[-11,3]], shade);
+    poly(c, [[-5,top+1],[-3,top-2],[1,top-3],[3,top],[0,top+1]], shade);
+    rect(c, 6, -2, 2, 2, edge);
+    rect(c, 6, -2, 1, 1, "#fff4d9");
+    rect(c, -2, top + 1, 5, 1, light);
+    if (shape === 0) {
+      rect(c, -4, -2, 2, 4, shade); rect(c, 0, -1, 1, 3, shade);
+    } else if (shape === 1) {
+      rect(c, 3, 1, 2, 2, "#dc9b61"); rect(c, -4, 0, 3, 1, light);
+    } else if (shape === 2) {
+      for (let i = -5; i < 5; i += 2) rect(c, i, i % 3, 1, 1, shade);
+      rect(c, -4, 1, 8, 1, "#db9691");
+    } else {
+      rect(c, -8, -1, 4, 3, light); rect(c, -5, -2, 3, 2, light);
+      rect(c, 1, 1, 5, 2, light); rect(c, 4, -1, 2, 3, light);
+      rect(c, 10, 0, 3, 1, light);
+    }
+    c.restore();
+  }
+
+  let W, H, shore, dock, angler, sun, rise, water, bankLeft, bankRight;
+  let glints = [], fireflies = [];
+  function pine(c, x, y, h, dark, light) {
+    const w = Math.max(2, Math.round(h * .24));
+    rect(c, x - 1, y - h * .41, 2, h * .43, dark);
+    for (let i = 0; i < 3; i++) {
+      const top = y - h + i * h * .2;
+      const tier = w * (.5 + i * .24);
+      poly(c, [[x,top],[x+tier,top+h*.49],[x+tier*.38,top+h*.45],[x-tier,top+h*.50]], dark);
+      if (light) poly(c, [[x,top+2],[x-1,top+h*.32],[x-tier*.73,top+h*.40]], light);
+    }
+  }
+  function range(c, points, color) {
+    poly(c, [[0,shore+4], ...points.map(([x, y]) => [x * W, shore - y * rise]), [W,shore+4]], color);
+  }
+  function reeds(c, x, y, h, side) {
+    line(c, x, y, x + side * 3, y - h, "#44614d");
+    line(c, x - side, y - 2, x - side * 5, y - h * .55, "#829066");
+    line(c, x + side, y - 2, x + side * 6, y - h * .45, "#59775a");
+    if (h > 11) {
+      rect(c, x + side * 3 - 1, y - h - 3, 3, 6, "#805942");
+      rect(c, x + side * 3 - 1, y - h - 3, 1, 3, "#c78e5d");
+    }
+  }
+  function buildScene() {
+    const { width, height } = lake.getBoundingClientRect();
+    if (!width || !height) return;
+    const unit = clamp(Math.max(width / 440, height / 264), 1.15, 3.5);
+    W = Math.round(width / unit);
+    H = Math.round(height / unit);
+    for (const c of [lake, sky, ground]) { c.width = W; c.height = H; }
+    ctx.imageSmoothingEnabled = false;
+    shore = Math.round(H * .51);
+    dock = Math.round(H * .79);
+    angler = Math.round(W * .23);
+    sun = Math.round(W * .68);
+    rise = Math.min(shore, 112);
+    water = Math.round(mix(shore, dock, .70));
+    bankLeft = Math.round(W * .105);
+    bankRight = Math.round(W * .87);
+    const rand = rng(12201);
+
+    const bands = ["#946d81","#a67886","#b78286","#c88d86","#d99a87","#e7a788","#efb68f","#f6c69a","#f8d2a2","#f8dda9"];
+    bands.forEach((color, i) => rect(sc, 0, Math.floor(i * shore / bands.length), W, Math.ceil(shore / bands.length) + 1, color));
+    sc.globalAlpha = .25;
+    const sunY = Math.round(shore - rise * .42);
+    const radius = Math.round(clamp(rise * .17, 9, 20));
+    disk(sc, sun, sunY, radius + 8, "#ffdca0");
+    sc.globalAlpha = 1;
+    disk(sc, sun, sunY, radius, "#ffe9ad");
+    const clouds = [[.05,.34,.19],[.24,.5,.14],[.41,.23,.15],[.73,.21,.19],[.85,.47,.19],[.14,.66,.24],[.58,.56,.22]];
+    for (const [x, y, w] of clouds) {
+      const a = Math.round(x * W), b = Math.round(y * shore), len = Math.round(w * W);
+      rect(sc, a, b, len, 2, "#edb297");
+      rect(sc, a + len * .17, b - 2, len * .62, 2, "#f1bd9d");
+      rect(sc, a + len * .31, b - 3, len * .31, 1, "#f4c7a6");
+      rect(sc, a + len * .44, b + 2, len * .41, 1, "#d99a91");
+    }
+    range(sc, [[0,.30],[.08,.35],[.16,.46],[.22,.40],[.30,.57],[.35,.49],[.40,.36],[.47,.30],[.56,.43],[.60,.35],[.68,.27],[.75,.35],[.82,.47],[.90,.64],[.94,.57],[1,.41]], "#a4808f");
+    range(sc, [[0,.15],[.09,.23],[.14,.29],[.20,.46],[.30,.57],[.28,.46],[.30,.46],[.23,.34],[.29,.35],[.20,.23],[.16,.13],[.10,.11],[0,.10]], "#c89a9c");
+    range(sc, [[.72,.25],[.82,.47],[.90,.64],[.875,.51],[.91,.52],[.85,.37],[.87,.37],[.80,.22]], "#c69a98");
+    range(sc, [[0,.47],[.04,.46],[.13,.27],[.20,.21],[.27,.24],[.35,.31],[.47,.11],[.57,.09],[.70,.15],[.77,.25],[.85,.32],[.94,.25],[1,.19]], "#777d80");
+    range(sc, [[0,.39],[.07,.32],[.14,.20],[.24,.12],[.38,.13],[.50,.05],[.63,.05],[.76,.12],[.86,.19],[.95,.15],[1,.13]], "#607778");
+    rect(sc, W * .30, shore - 4, W * .52, 1, "#b5a294");
+    for (let x = -2; x < W + 4; x += 2 + Math.floor(rand() * 4)) {
+      const u = x / W;
+      const side = Math.max(0, 1 - u * 2.65, (u - .71) * 2.8);
+      if (side > .11 || rand() > .65) {
+        const ht = 3 + (7 + rand() * 17) * side * Math.min(1, rise / 82);
+        pine(sc, x, shore + rand() * 3, ht, side > .2 ? "#455f61" : "#506a69");
+      }
+    }
+
+    for (let y = shore; y < H; y += 2) {
+      const f = (y - shore) / (H - shore);
+      const colors = ["#6a8983","#61847f","#557b78","#497273","#40696d","#386166","#33595f","#30545a","#2c4d54"];
+      rect(sc, 0, y, W, 2, colors[Math.min(colors.length - 1, Math.floor(f * colors.length))]);
+    }
+    for (let i = 0; i < 125; i++) {
+      const t = rand() ** 1.55;
+      const x = rand() * W, y = shore + t * (H - shore);
+      rect(sc, x, y, (5 + rand() * 14) * (.35 + t), (t > .54 && rand() > .62) ? 2 : 1,
+        rand() < .52 ? "#253f482e" : "#9ab0a028");
+    }
+    for (let i = 0; i < 11; i++) {
+      const y = shore + 1 + i;
+      rect(sc, i * 2, y, Math.max(0, bankLeft + 32 - i * 4), 1, "#334f5350");
+      rect(sc, W - bankLeft - 25 + i * 4, y, bankLeft + 26, 1, "#334f5350");
+    }
+    glints = Array.from({ length: Math.round(W * .47) }, () => ({
+      x: rand(), y: rand() ** 1.4, phase: rand() * tau, size: rand(), glint: rand() > .54
+    }));
+    fireflies = Array.from({ length: 11 }, () => ({
+      left: rand() > .43, x: rand(), y: rand(), phase: rand() * tau
+    }));
+
+    const left = [[0,dock-6],[bankLeft*.62,dock-4],[bankLeft,dock+2],[bankLeft+7,H-13],[bankLeft+25,H],[0,H]];
+    const right = [[W,H*.62],[W-10,H*.66],[bankRight+12,H*.78],[bankRight,H*.88],[bankRight-13,H-3],[bankRight-21,H],[W,H]];
+    poly(gc, left, "#203f3e");
+    poly(gc, right, "#203c3d");
+    poly(gc, [[0,H-19],[bankLeft+2,H-9],[bankLeft+20,H],[0,H]], "#2c4b43");
+    poly(gc, [[W,H*.68],[W-16,H*.75],[bankRight+9,H*.89],[bankRight-12,H],[W,H]], "#2c4942");
+    for (let i = 0; i < 44; i++) {
+      const y = rand() * (H - dock + 4) + dock - 2;
+      const x = i < 22 ? rand() * bankLeft * .85 : W - rand() * Math.max(8, (y / H - .64) * W * .36);
+      rect(gc, x, y, 2 + rand() * 6, rand() < .75 ? 1 : 2, rand() < .5 ? "#4f6952" : "#3e6052");
+    }
+    for (let i = 0; i < 18; i++) {
+      const rightBank = i > 6;
+      const x = rightBank ? mix(bankRight, W - 2, rand()) : 1 + rand() * bankLeft;
+      const y = rightBank ? mix(H - 2, H * .76, (x - bankRight) / (W - bankRight)) + rand() * 8 : H - 4 - rand() * 14;
+      reeds(gc, x, y, 6 + rand() * Math.min(21, H * .16), i % 2 ? -1 : 1);
+    }
+    const pineH = Math.min(H * .43, W * .235, 81);
+    pine(gc, W - 4, H * .75, pineH, "#213d3d", "#507065");
+    pine(gc, W - 15, H * .83, pineH * .70, "#294a48", "#537365");
+    if (W > 245) pine(gc, 2, dock + 1, pineH * .78, "#2b4545", "#566e60");
+
+    const dockEnd = angler + 25;
+    rect(gc, 0, dock + 3, dockEnd + 2, 13, "#28434550");
+    for (const x of [bankLeft + 3, dockEnd - 8]) {
+      rect(gc, x, dock - 5, 4, 24, "#473b37");
+      rect(gc, x, dock - 5, 2, 23, "#946c53");
+      rect(gc, x - 1, dock - 6, 6, 2, "#bb8b62");
+    }
+    poly(gc, [[0,dock-4],[dockEnd-5,dock-4],[dockEnd+2,dock+3],[0,dock+3]], "#af805c");
+    rect(gc, 0, dock + 3, dockEnd + 2, 3, "#59443a");
+    rect(gc, 0, dock + 2, dockEnd + 2, 1, "#c59a6d");
+    for (let x = 4; x < dockEnd - 2; x += 8) {
+      line(gc, x, dock - 4, x + 2, dock + 1, "#785641");
+      rect(gc, x + 3, dock + 1, 1, 1, "#523f38");
+    }
+    const pack = angler - 18;
+    rect(gc, pack - 6, dock - 6, 11, 7, "#483f37");
+    rect(gc, pack - 6, dock - 7, 11, 4, "#cb9b5f");
+    rect(gc, pack - 5, dock - 3, 9, 3, "#8e653f");
+    rect(gc, pack - 1, dock - 5, 2, 3, "#edd79a");
+    rect(gc, pack + 7, dock - 10, 3, 9, "#598279");
+    rect(gc, pack + 7, dock - 11, 3, 2, "#e8c991");
+  }
+
+  function drawWater(t) {
+    const span = H - shore;
+    for (let y = shore + 2; y < H; y += 2) {
+      const u = (y - shore) / span;
+      const wobble = Math.sin(y * .45 - t * 2.1) + Math.sin(y * .11 + t * 1.55);
+      const length = (4 + u * W * .16) * (.62 + .38 * Math.sin(y * .63 + t * 1.3) ** 2);
+      const x = sun + (7 * u + 2) * wobble * .5 - length * .53;
+      const sand = u < .32 ? "#f5c38b9e" : u < .63 ? "#e5a98284" : "#c68c7773";
+      if (Math.sin(y * 1.7 + t * 1.21) > -.53) rect(ctx, x, y, length, u > .43 ? 2 : 1, sand);
+      if (u > .09 && Math.sin(y * .7 - t * 1.85) > .15) rect(ctx, x + length + 3, y, length * .27, 1, sand);
+    }
+    for (const p of glints) {
+      const wave = Math.sin(p.phase + t * (.65 + p.size * .67));
+      if (wave < -.34) continue;
+      const x = p.x * W + wave * (3 + p.y * 4), y = shore + 2 + p.y * (span - 2);
+      const len = (1.3 + p.size * 14 * (.24 + p.y * .74)) * (.66 + wave * .30);
+      rect(ctx, x, y, len, p.y > .68 && p.size > .85 ? 2 : 1, p.glint ? "#b5c1a462" : "#273f4c58");
+    }
+    for (let i = 0; i < 2; i++) {
+      const x = W * (.05 + ((t * (.022 + i * .008) + i * .38) % .87));
+      const y = shore - Math.min(shore * .31, 26) + i * 5 + Math.sin(t * 1.4 + i) * 2;
+      const flap = Math.sin(t * 5 + i * 3) > 0 ? -2 : 1;
+      line(ctx, x - 3, y + flap, x, y, "#695866");
+      line(ctx, x, y, x + 3, y + flap, "#695866");
+    }
+  }
+  function drawAngler(t, pose) {
+    const x = angler, y = dock - 4;
+    const lean = pose === "pull" ? -2 : pose === "cast" ? 2 : 0;
+    const breath = Math.sin(t * 2.4) > .85 && !lean ? 1 : 0;
+    rect(ctx, x - 10, y - 1, 23, 3, "#664a3a55");
+    rect(ctx, x - 9, y - 12, 15, 4, "#483c39");
+    rect(ctx, x - 9, y - 8, 4, 8, "#544239");
+    rect(ctx, x + 3, y - 8, 3, 8, "#544239");
+    rect(ctx, x - 8, y - 11, 14, 2, "#c39667");
+    rect(ctx, x - 4, y - 11, 11, 6, "#344448");
+    rect(ctx, x + 4, y - 9, 5, 8, "#30393a");
+    rect(ctx, x + 5, y - 3, 9, 3, "#2a3836");
+    rect(ctx, x + 6, y - 3, 6, 1, "#98765b");
+    rect(ctx, x - 5 + lean, y - 24 + breath, 11, 13, "#253f3c");
+    rect(ctx, x - 6 + lean, y - 22 + breath, 10, 11, "#487260");
+    rect(ctx, x - 5 + lean, y - 21 + breath, 3, 8, "#6d8a69");
+    rect(ctx, x - 5 + lean, y - 13, 11, 3, "#34574a");
+    rect(ctx, x - 2 + lean, y - 26 + breath, 9, 4, "#eeb477");
+    rect(ctx, x + lean, y - 33 + breath, 11, 8, "#463e39");
+    rect(ctx, x + 3 + lean, y - 31 + breath, 7, 6, "#eec495");
+    rect(ctx, x + 9 + lean, y - 29 + breath, 3, 2, "#eec495");
+    rect(ctx, x + 8 + lean, y - 30 + breath, 1, 1, "#503e3c");
+    rect(ctx, x + 1 + lean, y - 34 + breath, 10, 4, "#b75c42");
+    rect(ctx, x + 2 + lean, y - 36 + breath, 7, 3, "#e5915a");
+    rect(ctx, x - 2 + lean, y - 33 + breath, 15, 2, "#edac6d");
+    rect(ctx, x + lean, y - 33 + breath, 9, 1, "#ffd28b");
+    const handX = x + 12 + lean, handY = y - (pose === "pull" ? 22 : 16);
+    line(ctx, x - 1 + lean, y - 20 + breath, handX, handY, "#254238");
+    line(ctx, x + lean, y - 19 + breath, handX, handY + 1, "#79956d");
+    const tipX = x + (pose === "pull" ? 23 : pose === "cast" ? 38 : 33);
+    const tipY = y - (pose === "pull" ? 47 : pose === "cast" ? 40 : 31);
+    line(ctx, handX, handY + 2, tipX, tipY + 1, "#302f2b");
+    line(ctx, handX, handY + 1, tipX, tipY, "#d8af76");
+    rect(ctx, handX - 1, handY - 1, 3, 3, "#f2c28d");
+    rect(ctx, handX + 1, handY + 2, 3, 3, "#423f3e");
+    rect(ctx, tipX, tipY, 1, 1, "#fff0b1");
+    return [tipX, tipY];
+  }
+
+  let phase = "idle", started = 0, wait = 0, casts = 0, active = 0, total = 0;
+  let bobX = .69, biteOffset = 0, landedAt = 0, sim = 0, previousFrame;
+  const castTime = .70, reelTime = .87;
+  const quantities = [0, 0, 0, 0];
+  const controls = {
+    idle: ["From the dock", "Cast, then tap again when a fish bites.", "Cast line"],
+    cast: ["Line in flight", "Watch for the bobber.", "Casting\u2026"],
+    wait: ["Line in the water", "Wait for a bite. There's no rush.", "Waiting\u2026"],
+    bite: ["A fish is biting!", "Tap to reel in your catch.", "Reel in!"],
+    reel: ["Reeling in", "Let's see what you hooked.", "Reeling\u2026"]
+  };
+  const action = $("action");
+  function setPhase(next, now) {
+    phase = next; started = now;
+    const [title, hint, label] = next === "landed"
+      ? [active === 3 ? "Rare catch!" : "Nice catch!", `${fish[active].name} added to your log.`, "Cast again"]
+      : controls[next];
+    $("signal").textContent = title;
+    $("hint").textContent = hint;
+    $("action-text").textContent = label;
+    action.dataset.phase = next;
+    action.setAttribute("aria-disabled", ["cast", "wait", "reel"].includes(next) ? "true" : "false");
+    const icon = $("action-icon").getContext("2d");
+    icon.clearRect(0, 0, 16, 16);
+    const ink = action.getAttribute("aria-disabled") === "true" ? "#e3e5cd" : "#433825";
+    if (next === "wait" || next === "cast") {
+      rect(icon, 7, 2, 2, 4, ink); rect(icon, 5, 6, 6, 5, ink); rect(icon, 6, 11, 4, 1, ink);
+      rect(icon, 2, 13, 4, 1, ink); rect(icon, 10, 13, 4, 1, ink);
+    } else {
+      line(icon, 4, 11, 12, 3, ink); rect(icon, 3, 11, 3, 2, ink);
+      line(icon, 12, 3, 12, 11, ink); rect(icon, 9, 11, 4, 2, ink); rect(icon, 9, 9, 1, 2, ink);
+    }
+  }
+  const entries = fish.map((_, id) => {
+    const item = document.createElement("li");
+    item.innerHTML = '<canvas width="30" height="20" aria-hidden="true"></canvas><span><b></b><span class="entry-meta"></span></span><span class="qty"></span>';
+    $("entries").append(item);
+    const badge = item.querySelector("canvas").getContext("2d");
+    const name = item.querySelector("b");
+    const rarity = item.querySelector(".entry-meta");
+    const qty = item.querySelector(".qty");
+    return () => {
+      const found = id !== 3 || quantities[id] > 0;
+      badge.clearRect(0, 0, 30, 20);
+      if (found) fishArt(badge, 16, 11, id);
+      else {
+        star(badge, 15, 10, 4, "#726342");
+        rect(badge, 14, 9, 3, 3, "#726342");
+        rect(badge, 21, 5, 1, 1, "#947a49");
+        rect(badge, 9, 14, 1, 1, "#947a49");
+      }
+      name.textContent = found ? fish[id].name : "Mystery fish";
+      rarity.textContent = id === 3 ? "Rare" : "Common";
+      item.classList.toggle("discovered", id === 3 && found);
+      qty.textContent = `\u00d7${quantities[id]}`;
+    };
+  });
+  entries.forEach((update) => update());
+  fishArt($("prize").getContext("2d"), 26, 15, 3, 2);
+  const stamp = $("stamp").getContext("2d");
+  disk(stamp, 15, 7, 5, "#c49156");
+  rect(stamp, 1, 9, 29, 9, "#f1e2bc");
+  rect(stamp, 4, 10, 23, 1, "#8b7655");
+  rect(stamp, 9, 13, 13, 1, "#8b7655");
+  rect(stamp, 13, 16, 5, 1, "#8b7655");
+  star(stamp, 24, 4, 2, "#9c7b49");
+  star(stamp, 6, 5, 1, "#9c7b49");
+
+  function ripple(x, y, age, color, wide = 1) {
+    if (age < 0 || age > 1) return;
+    const d = (2 + age * 17) * wide;
+    ctx.globalAlpha = (1 - age) * .74;
+    rect(ctx, x - d * .55, y - 2 - age, d * 1.1, 1, color);
+    rect(ctx, x - d, y, d * .35, 1, color);
+    rect(ctx, x + d * .66, y, d * .35, 1, color);
+    rect(ctx, x - d * .58, y + 2 + age, d * 1.16, 1, color);
+    ctx.globalAlpha = 1;
+  }
+  function drawFishing(t, now) {
+    const elapsed = now - started;
+    const pulling = phase === "reel";
+    const flying = phase === "cast";
+    const biting = phase === "bite";
+    const [tipX, tipY] = drawAngler(t, pulling ? "pull" : flying ? "cast" : "");
+    const targetX = bobX * W;
+    const targetY = water;
+    if (flying || phase === "wait" || biting || pulling) {
+      let bx = targetX, by = targetY;
+      if (flying) {
+        const p = clamp(elapsed / castTime, 0, 1);
+        bx = mix(tipX, targetX, p);
+        by = mix(tipY, targetY, p) - Math.sin(Math.PI * p) * Math.min(24, H * .15);
+      } else if (pulling) {
+        const p = clamp(elapsed / reelTime, 0, 1);
+        bx = mix(targetX, angler + 15, ease(p));
+        by = mix(targetY, dock - 27, p) - Math.sin(Math.PI * p) * Math.min(16, H * .10) + (1 - p) * biteOffset;
+      } else if (!motion.matches) {
+        by += biting ? Math.sin(elapsed * 13) * 2.6 : Math.sin(t * 3.4) * 1.25;
+      }
+      const middleX = mix(tipX, bx, .53);
+      const middleY = mix(tipY, by, .53) + (pulling ? 1 : 6);
+      line(ctx, tipX, tipY, middleX, middleY, "#f1d5b59c");
+      line(ctx, middleX, middleY, bx, by - 1, "#f1d5b59c");
+      if (phase === "wait" || biting) {
+        if (biting || !motion.matches) ripple(bx, targetY + 2, motion.matches ? .38 : (elapsed / (biting ? .69 : 1.8)) % 1, biting ? "#fff5c4" : "#e7d5a2", biting ? 1.23 : .76);
+        if (biting && !motion.matches) ripple(bx, targetY + 2, (elapsed / .69 + .53) % 1, "#f6d8a1");
+      }
+      rect(ctx, bx - 2, by - 2, 5, 4, "#534238");
+      rect(ctx, bx - 1, by - 3, 3, 3, "#fff0c1");
+      rect(ctx, bx - 2, by, 5, 1, "#f08c62");
+      if (pulling) fishArt(ctx, bx + 7, by + 7, active, .76, true);
+      if (biting) {
+        const y = targetY - 16 - (motion.matches ? 0 : Math.sin(elapsed * 5) * 2);
+        rect(ctx, bx - 6, y - 6, 13, 12, "#3a4436");
+        rect(ctx, bx - 5, y - 7, 11, 12, "#ffe4a0");
+        rect(ctx, bx - 2, y + 5, 5, 2, "#ffe4a0");
+        rect(ctx, bx, y - 5, 2, 5, "#69432b");
+        rect(ctx, bx, y + 1, 2, 2, "#69432b");
+      }
+    }
+    if (phase === "landed") {
+      const age = now - landedAt;
+      if (active !== 3 && age < 2.5) {
+        const y = dock - 50 - (motion.matches ? 0 : Math.sin(t * 3) * 2);
+        fishArt(ctx, angler + 18, y, active);
+        star(ctx, angler + 4, y - 5, 2, "#ffe4aa");
+        star(ctx, angler + 32, y - 3, 1, "#ffe4aa");
+      }
+      if (active === 3) {
+        for (let i = 0; i < 33; i++) {
+          const spin = i * 2.39996, p = (age * .24 + (i * .618) % 1) % 1;
+          const f = motion.matches ? .71 : ease(p);
+          const x = W * .5 + Math.cos(spin) * W * .52 * f;
+          const y = H * .47 + Math.sin(spin) * H * .52 * f;
+          ctx.globalAlpha = motion.matches ? .9 : Math.sin(p * Math.PI) * .86;
+          star(ctx, x, y, i % 3 ? 1 : 3, i % 4 ? "#ffe0a1" : "#fff6ce");
+        }
+        ctx.globalAlpha = 1;
+      }
+    }
+  }
+
+  let audio, master, soundOn = true, musicAt = 0, step = 0;
+  const soundButton = $("sound");
+  function soundIcon() {
+    soundButton.setAttribute("aria-pressed", String(soundOn));
+    $("sound-text").textContent = soundOn ? "Sound on" : "Sound off";
+    const c = $("sound-icon").getContext("2d");
+    c.clearRect(0, 0, 16, 16);
+    const ink = "#ffce83";
+    rect(c, 2, 6, 3, 4, ink); rect(c, 5, 5, 1, 6, ink); rect(c, 6, 4, 1, 8, ink);
+    if (soundOn) {
+      rect(c, 9, 6, 1, 4, ink); rect(c, 11, 5, 1, 6, ink); rect(c, 13, 4, 1, 8, ink);
+    } else {
+      line(c, 9, 6, 13, 10, ink); line(c, 13, 6, 9, 10, ink);
+    }
+  }
+  soundIcon();
+  function wakeAudio() {
+    if (!soundOn || document.hidden) return;
+    if (!audio) {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return;
+      try {
+        audio = new Audio();
+        master = audio.createGain();
+        master.gain.value = .16;
+        master.connect(audio.destination);
+      } catch (_) { return; }
+    }
+    if (audio.state !== "running") audio.resume().catch(() => {});
+  }
+  function tone(midi, at, duration, level, type = "sine", attack = .027) {
+    const osc = audio.createOscillator();
+    const envelope = audio.createGain();
+    osc.type = type;
+    osc.frequency.value = 440 * 2 ** ((midi - 69) / 12);
+    envelope.gain.setValueAtTime(.0001, at);
+    envelope.gain.exponentialRampToValueAtTime(level, at + attack);
+    envelope.gain.exponentialRampToValueAtTime(.0001, at + duration);
+    osc.connect(envelope).connect(master);
+    osc.start(at); osc.stop(at + duration + .02);
+  }
+  const chords = [[48,55,59,64],[45,52,55,60],[41,48,52,55],[43,50,57,62]];
+  const melody = [null, 2, 3, null, 1, null, 2, null];
+  function playMusic() {
+    if (!audio || audio.state !== "running" || !soundOn || document.hidden) return;
+    if (musicAt < audio.currentTime) musicAt = audio.currentTime + .04;
+    if (musicAt - audio.currentTime > .12) return;
+    const chord = chords[Math.floor(step / 8) % chords.length];
+    if (step % 8 === 0) chord.forEach((n, i) => tone(n, musicAt + i * .035, 3.8, i ? .034 : .06, "sine", .64));
+    const note = melody[step % 8];
+    if (note !== null) tone(chord[note] + 12, musicAt, 1.3, .07, "triangle");
+    musicAt += .53; step++;
+  }
+  function sfx(name) {
+    if (!audio || audio.state !== "running" || !soundOn || document.hidden) return;
+    const notes = { splash: [54, 51], bite: [74, 81], catch: [67, 72, 76], rare: [69, 74, 78, 81, 86] }[name];
+    const at = audio.currentTime + .01;
+    notes.forEach((n, i) => tone(n, at + i * .105, name === "rare" ? 1.4 : .44, name === "splash" ? .06 : .16, "sine"));
+  }
+  soundButton.addEventListener("click", () => {
+    soundOn = !soundOn;
+    if (soundOn) wakeAudio();
+    if (audio && master) {
+      master.gain.setTargetAtTime(soundOn && !document.hidden ? .16 : 0, audio.currentTime, .035);
+      musicAt = 0;
+    }
+    soundIcon();
+  });
+  document.addEventListener("visibilitychange", () => {
+    previousFrame = undefined;
+    if (audio && master) master.gain.setTargetAtTime(soundOn && !document.hidden ? .16 : 0, audio.currentTime, .035);
+    musicAt = 0;
+  });
+
+  function tap() {
+    wakeAudio();
+    if (phase === "idle" || phase === "landed") {
+      casts++;
+      // The opening three casts are a fixed sequence; only later casts use chance.
+      const roll = casts > 3 ? Math.random() : 0;
+      active = casts <= 3 ? [0, 1, 3][casts - 1] : roll < .08 ? 3 : Math.floor((roll - .08) / .92 * 3);
+      bobX = .66 + Math.random() * .095;
+      wait = 1.35 + Math.random() * 1.35;
+      $("reward").hidden = true;
+      setPhase("cast", sim);
+    } else if (phase === "bite") {
+      biteOffset = motion.matches ? 0 : Math.sin((sim - started) * 13) * 2.6;
+      setPhase("reel", sim);
+    }
+  }
+  action.addEventListener("click", tap);
+  scene.addEventListener("click", tap);
+  function frame(stamp) {
+    if (previousFrame !== undefined && !document.hidden) sim += Math.min((stamp - previousFrame) / 1000, .1);
+    previousFrame = stamp;
+    const age = sim - started;
+    if (phase === "cast" && age >= castTime) {
+      setPhase("wait", sim);
+      sfx("splash");
+    } else if (phase === "wait" && age >= wait) {
+      setPhase("bite", sim);
+      sfx("bite");
+    } else if (phase === "reel" && age >= reelTime) {
+      quantities[active]++;
+      $("count").textContent = ++total;
+      landedAt = sim;
+      entries[active]();
+      setPhase("landed", sim);
+      $("reward").hidden = active !== 3;
+      sfx(active === 3 ? "rare" : "catch");
+    }
+    if (W && H) {
+      const t = motion.matches ? 0 : sim;
+      ctx.drawImage(sky, 0, 0);
+      drawWater(t);
+      ctx.drawImage(ground, 0, 0);
+      for (const p of fireflies) {
+        const flicker = Math.sin(t * 1.55 + p.phase);
+        if (flicker < .12) continue;
+        const x = p.left ? p.x * W * .17 : W * (.83 + p.x * .15);
+        const y = H * (.75 + p.y * .21);
+        ctx.globalAlpha = flicker * .75;
+        star(ctx, x + Math.sin(t * .6 + p.phase) * 5, y + Math.cos(t * .84 + p.phase) * 5, flicker > .86 ? 1 : 0, "#ffdf8e");
+      }
+      ctx.globalAlpha = 1;
+      drawFishing(t, sim);
+    }
+    playMusic();
+    requestAnimationFrame(frame);
+  }
+  buildScene();
+  if ("ResizeObserver" in window) new ResizeObserver(buildScene).observe(lake);
+  else window.addEventListener("resize", buildScene);
+  setPhase("idle", 0);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
