@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Claude Opus 5.6 · Fan Trailer](demos/opus-5-6-fan-trailer/)
+
+[![Claude Opus 5.6 above a globe lit from the horizon](demos/opus-5-6-fan-trailer/preview.jpg)](demos/opus-5-6-fan-trailer/)
+
+A sunrise, a constellation and a night-side Earth, drawn frame by frame in Python. [Watch the silent film](https://github.com/dilemma017/ai-demos/releases/download/opus-5-6-fan-trailer/opus-5-6-fan-trailer.mp4) · [Read the prompt](demos/opus-5-6-fan-trailer/prompt.txt)
+
 ### [Checkmate in 30 Seconds](demos/checkmate-in-30-seconds/)
 
 [![Two views of Morphy's Opera Game with the bishops in play](demos/checkmate-in-30-seconds/preview.jpg)](demos/checkmate-in-30-seconds/)

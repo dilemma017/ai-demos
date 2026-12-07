@@ -1,0 +1,54 @@
+Make a 26.75-second cinematic "AI edit" video: a fan-made concept for "Claude Opus 5.6". This model is unreleased and only rumored; don't make it look like an official announcement, but put NO disclaimer or label on screen — I'll say it's fan-made in the post. The only on-screen mark is my handle (see HANDLE). Cut tightly to music. 16:9, 1920×1080, 30 fps. If you have a video-making skill, follow it.
+
+AUDIO (source of truth for all timing)
+- Track: "All I Need" – Clams Casino, the TikTok sound clip (60.0 s long). Use ONLY its first 26.750 s: start at clip time 0.000 (the same start point as on TikTok), end at 26.750, with a 60 ms fade-out at the very end only to avoid a click. No other trim, loop, time-stretch or fades. Video length = 26.75 s (±1 frame).
+- If the attached file is the full song (longer than 60 s), find the point where the TikTok clip starts: the beat grid and the near-silent gap at 13.50–13.90 below must match. Use 26.750 s from there and tell me the start offset. If more than one point matches, ask me.
+- Measured beat map (re-detect beats from the file with librosa or aubio and confirm it matches within ±40 ms; if it clearly doesn't, stop and tell me):
+  - 70.0 BPM, beat = 0.857 s, first beat at 0.240 s → beat_k = 0.240 + 0.857·k (k = 0…30 inside this video; the next beat at 26.81 is deliberately left out)
+  - Bars (4 beats) start at: 0.24, 3.67, 7.10, 10.52, 13.95, 17.38, 20.81, 24.23
+  - Beats 1 and 3 of each bar hit hardest.
+  - Near-silent gap at 13.50–13.90, then the big re-entry hit at 13.95 = the drop.
+- No audio file attached → build the picture on this grid anyway; I'll add the sound in TikTok, which starts it at the same point.
+
+LOOK
+Warm editorial "masterpiece in the making": cream paper #F0EEE6, coral #D97757, ink #141413, deep space navy #0B1020, small sage accents. One open-licensed editorial serif for all text (e.g. Newsreader or Source Serif 4 from @fontsource on npm; fallback DejaVu Serif), lowercase, generous tracking. Every shot moves (slow push-in, drift or parallax); never a static frame. Film grain 3–4 %, soft vignette, chromatic aberration only on hits. Hard cuts on beats; the only transitions are a 1–2-frame cream flash on big hits and a zoom-blur punch at section changes.
+Recurring motif: a curved planet horizon in the lower third, a thin line along it and a small coral dot riding the line; kinetic serif text sits on the arc.
+All visuals are generated in code (shaders, canvas/three.js, procedural geometry). No stock footage, no downloaded images.
+
+HANDLE
+A small, subtle "@dilemma017" in the bottom-right corner for the whole video: same serif as the rest of the text, about 26 px font size at 1080p, 48 px from the right and bottom edges, cream #F0EEE6 at ~40 % opacity with a faint dark shadow so it stays readable on both dark and cream shots. No animation, never overlapping titles or words; it fades out together with the picture in the final fade. On the contact sheet, check it on one dark and one cream frame.
+
+STRUCTURE (seconds)
+0.00–7.10 Opening (bars 1–2): a new cinematic shot every 2 beats, one phrase per shot.
+ - 0.24 dawn breaking over a planet limb seen from orbit — "every era"
+ - 1.95 golden dunes at low sun, long shadows — "leaves behind"
+ - 3.67 slowly rotating starfield, constellation lines drawing — "one great work."
+ - 5.38 cream paper, a coral dot slides onto a hand-drawn horizon line — "its magnum opus."
+7.10–13.50 Horizon swaps (bars 3–4): the planet-horizon composition stays fixed while its surface texture changes on every beat (halftone dots, circuit traces, code glyph rain, crystal lattice, ocean waves, wheat field, paper fibre, topographic lines…; never the same texture twice). Text on the arc: 7.10 "the next one" · 8.81 "is almost" · 10.52 "here?" (hold). From 12.24 the textures swap every half beat as a build-up.
+13.50–13.90 Pure black, nothing on screen except the handle (the gap).
+13.95–17.38 Title drop: cream flash on 13.95, then "Claude Opus 5.6" assembles from scattered particles onto the horizon arc, locks exactly at 15.67 and holds with a slow push-in.
+17.38–24.23 "The work" montage: one cut per beat, plus quick 1/4-beat (0.214 s) inserts on the last beat of each bar, with punch-in zooms and RGB split on those inserts. Shot pool (never the same shot twice in a row): architecture blueprint lines drawing a building; a node graph of many agents lighting up in sequence; code compiling into a rotating 3D structure; an isometric city whose blocks are made of code; a long project timeline filling bar by bar; a research-paper page scrolling while lines get highlighted; a scatter plot drawing itself with coral squares; chip blueprint traces drawing; a particle neural network pulsing. One big centered word every 2 beats: 17.38 "think." · 19.09 "plan." · 20.81 "build." · 22.52 "finish."
+24.23–26.75 Outro: hard cut at 24.23 to the view from a spacecraft window onto Earth's day/night line, slow push-in, "Claude Opus 5.6" centered; a small line "coming soon?" at 25.09. The picture fades to black 26.45–26.75.
+Every cut, word and flash lands on its listed time, at most 1 frame off.
+
+SOUND
+Music as above. Add a few subtle sound effects synthesized in code (no downloads): soft reverse swell 12.50–13.50 into the gap; sub boom + paper snap at 13.95; light paper ticks on each text word; low whoosh at 24.23. Keep the SFX 8–12 dB under the music peaks; they must never mask the music. Final mix: -14 LUFS integrated, true peak ≤ -1.0 dBTP (two-pass loudnorm), so it's neither too quiet nor too loud. Report the measured values.
+
+CONTENT RULES
+- Opus 5.6 is not released: no benchmark numbers, prices, dates, "available now" or feature claims.
+- Don't draw or trace official Claude/Anthropic logos or wordmarks, and don't imitate Anthropic's ad footage or taglines. Model names appear only as plain typed text.
+- All on-screen text is spelled exactly as written here.
+
+OUTPUT
+- opus56_all-i-need_1920x1080.mp4 (H.264 yuv420p, CRF 18, AAC 320 kbps, +faststart)
+- opus56_all-i-need_silent.mp4 (same picture, no audio)
+
+CHECKS (keep them cheap)
+- Verify with ONE contact-sheet image of key frames (one frame per bar start + 13.70 + 15.67), not separate screenshots.
+- Print a short sync table: planned event times vs. nearest detected beat, with the max error.
+- Confirm duration = 26.75 s ±1 frame, 1920×1080, 30 fps, and that the audio starts at clip time 0.000.
+- For later fixes, edit only the affected parts instead of rewriting the whole file.
+
+REPORT AT THE END (in this chat, never in the video)
+- Total build time from first build to last fix, in minutes, and the number of fix rounds.
+- Total estimated API cost in USD only if this run's cost estimate or real token usage is visible, using the exact model's current prices including cache write/read; one line on how you got the sum; if only part of the work has data, name which part; never guess the missing amount.
