@@ -1,0 +1,9 @@
+Make a 30-second, 1080p, 30 fps MP4 video of Morphy's Opera Game, played in full: 1.e4 e5 2.Nf3 d6 3.d4 Bg4 4.dxe5 Bxf3 5.Qxf3 dxe5 6.Bc4 Nf6 7.Qb3 Qe7 8.Nc3 c6 9.Bg5 b5 10.Nxb5 cxb5 11.Bxb5+ Nbd7 12.O-O-O Rd8 13.Rxd7 Rxd7 14.Rd1 Qe6 15.Bxd7+ Nxd7 16.Qb8+ Nxb8 17.Rd8#. Create everything yourself with code: no stock footage, no downloaded assets, no AI image generation. Use any tools already installed on this computer. Choose the style, palette, camera and soundtrack yourself.
+
+Show a 3D chessboard and fully modeled pieces with believable materials and lighting. Play all 33 half-moves with physical motion: pieces lift and glide, captured pieces are removed from the board, castling moves both king and rook, and checks are made clear with a subtle visual cue. Use a dynamic camera that follows the action and keeps every move readable. The pace should speed up and slow down with the drama: calm in the opening, tense at the sacrifices.
+
+The final move, Rd8#, must land at exactly 25 seconds. After it, the losing king reacts and tips over, and the camera finishes on the final position. The ending must resolve cleanly.
+
+Sound: soft piece sounds with different weights for moves, captures and checks, and tasteful music that builds toward the checkmate. No on-screen text.
+
+Work on your own and do not ask me questions. Verify every move is legal and matches the list above, check your own video by viewing frames across the whole timeline, judge it honestly as a critic would, and keep revising until the biggest flaws are gone. When you are done, give me the MP4 file path and one short sentence on the hardest part.

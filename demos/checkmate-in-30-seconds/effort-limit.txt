@@ -1,0 +1,1 @@
+Effort limit: do exactly one build pass and then stop. Do not do a review pass, do not revise, and do not test beyond one quick check that the result runs or the file exists. Deliver the first working version you get. A simple working result is better than an ambitious unfinished one.

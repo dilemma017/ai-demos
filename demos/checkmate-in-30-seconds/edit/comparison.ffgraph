@@ -1,0 +1,6 @@
+color=c=0x21403A:s=1080x1420:r=30:d=30[base];
+[0:v]fps=30,scale=1080:608:force_original_aspect_ratio=increase,crop=1080:608,setsar=1[v0];
+[1:v]fps=30,scale=1080:608:force_original_aspect_ratio=increase,crop=1080:608,setsar=1[v1];
+[base][v0]overlay=0:102:shortest=1[tmp];
+[tmp][v1]overlay=0:812:shortest=1,ass=chess.ass,format=yuv420p[out];
+[0:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.90546,volume='0.65+0.28*cos(2*PI*t/10)':eval=frame[a0];[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.72444,volume='0.65-0.28*cos(2*PI*t/10)':eval=frame[a1];[a0][a1]amix=inputs=2:normalize=0,afade=t=in:d=0.12,afade=t=out:st=29.68:d=0.32,volume=-5.70dB,alimiter=limit=0.44:level=false:latency=true[a]

@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Checkmate in 30 Seconds](demos/checkmate-in-30-seconds/)
+
+[![Two views of Morphy's Opera Game with the bishops in play](demos/checkmate-in-30-seconds/preview.jpg)](demos/checkmate-in-30-seconds/)
+
+Can you spot Morphy's last move before the rook lands? GPT 6.2 Sol and Claude Sonnet 5.5 animate the same game on two different boards. [Watch the comparison](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/checkmate-in-30-seconds/comparison.mp4) · [Read the prompt](demos/checkmate-in-30-seconds/prompt.txt)
+
 ### [Fold a Paper Crane](demos/fold-a-paper-crane/)
 
 [![Two origami cranes lifting off beside windows](demos/fold-a-paper-crane/preview.jpg)](demos/fold-a-paper-crane/)
