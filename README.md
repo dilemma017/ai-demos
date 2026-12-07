@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Fold a Paper Crane](demos/fold-a-paper-crane/)
+
+[![Two origami cranes lifting off beside windows](demos/fold-a-paper-crane/preview.jpg)](demos/fold-a-paper-crane/)
+
+Two models fold a square of paper and send the crane flying. Can you tell which model made A before the names appear? [Watch the comparison](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/fold-a-paper-crane/comparison.mp4) · [Read the prompt](demos/fold-a-paper-crane/prompt.txt)
+
 ### [Cozy Pixel Fishing](demos/cozy-pixel-fishing/)
 
 [![Two pixel-art fishing games on sunset lakes](demos/cozy-pixel-fishing/preview.jpg)](demos/cozy-pixel-fishing/)

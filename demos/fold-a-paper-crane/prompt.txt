@@ -1,0 +1,9 @@
+Make a 20-second, 1080p, 30 fps MP4 video of a paper crane being folded and then flying away. Create everything yourself with code: no stock footage, no downloaded assets, no AI image generation. Use any tools already installed on this computer. Choose the style, palette, camera and soundtrack yourself.
+
+Show a flat square sheet of paper on a table, then at least eight distinct folds in the correct order for a traditional crane (including the preliminary base, the petal folds, the neck and tail folds and the wing fold). Fold with the paper bending through intermediate shapes, never popping between states. Show visible creases, paper thickness, fibre texture, paper translucency where the light passes through, and soft contact shadows. Use a slow, cinematic camera with a shallow depth of field.
+
+At exactly 10 seconds, the finished crane must lift off the table, and from then on flap its wings with believable motion. It then flies out through a window into a soft evening sky. The ending must resolve cleanly, with no jump at the final frame.
+
+Sound: soft paper-fold sounds timed to each fold, and gentle music. No on-screen text.
+
+Work on your own and do not ask me questions. Check your own video by viewing frames across the whole timeline, judge it honestly as a critic would, and keep revising until the biggest flaws are gone. When you are done, give me the MP4 file path and one short sentence on the hardest part.
