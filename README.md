@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Marble Machine](demos/marble-machine/)
+
+[![The full marble track with its glowing ramps, funnel and gears](demos/marble-machine/preview.jpg)](demos/marble-machine/)
+
+How many notes before you recognize the tune? One marble plays a melody across 62 hits. [Run the demo](demos/marble-machine/#quick-start) · [Watch the video](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/marble-machine/marble-machine.mp4) · [Read the prompt](demos/marble-machine/prompt.txt)
+
 ### [Claude Opus 5.6 · Fan Trailer](demos/opus-5-6-fan-trailer/)
 
 [![Claude Opus 5.6 above a globe lit from the horizon](demos/opus-5-6-fan-trailer/preview.jpg)](demos/opus-5-6-fan-trailer/)
