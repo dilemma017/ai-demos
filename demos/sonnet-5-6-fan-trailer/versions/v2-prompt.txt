@@ -1,0 +1,7 @@
+Polish pass on the existing file. Make targeted edits only; never rewrite the whole file.
+1) Add short bold captions (min 64 px) under the four builds: "A UI.", "A city.", "A 3D object.", "A game, playing itself." so it works muted.
+2) Limit white flashes to at most 3 per second, especially in 21.0-22.0s; lower their peak opacity.
+3) Raise all small text (label, footnote) to at least 28 px.
+4) Run the offline audio check and report peak and RMS per section.
+Keep the question mark in the name, the FAN-MADE CONCEPT · UNOFFICIAL label, no logos, no invented claims.
+Verify with ONE contact sheet of key frames. Report in chat only: revision time in minutes and number of fix rounds; API cost in USD only if real usage or a cost estimate is visible, otherwise say unavailable.

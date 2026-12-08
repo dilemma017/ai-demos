@@ -1,0 +1,8 @@
+Build a single self-contained HTML file: a 30-second fan-made concept trailer for "Claude Sonnet 5.6?", 1920x1080 (16:9). No external assets or libraries; draw and synthesize everything in code.
+CONCEPT: speed and precision. One glowing line moves at high speed and builds things as it goes: a UI, a city, a 3D object, a tiny playable game. Each is finished before the viewer expects it. You have full creative freedom beyond this; surprise me and show the most impressive work you can do.
+STRUCTURE: 0-3s a hook that stops the scroll; 3-22s fast escalating showcase cut to the beat; 22-26s one second of silence, then the biggest moment; 26-30s title card.
+HONESTY (mandatory): a small, readable label "FAN-MADE CONCEPT · UNOFFICIAL" stays on screen for the whole video. Always write the name with the question mark. No Anthropic logo or brand assets, no benchmarks, prices, release dates or invented quotes.
+SOUND: synthesized WebAudio music and effects synced to the cuts, well leveled, no clipping.
+CONTROLS: start on click, restart with Space.
+QUALITY: verify with ONE contact-sheet image of key frames, not separate screenshots. For later fixes, edit only the affected parts, never rewrite the whole file.
+REPORT (in chat only, never in the video): total time from first build to last fix in minutes, and number of fix rounds. Give total API cost in USD only if real token usage or a cost estimate is visible to you and this model has a known price; add one line on how you derived it. Otherwise say it is unavailable. Never guess.

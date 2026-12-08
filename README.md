@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Claude Sonnet 5.6? · Fan Trailer](demos/sonnet-5-6-fan-trailer/)
+
+[![The trailer’s neon title card, Claude Sonnet 5.6?](demos/sonnet-5-6-fan-trailer/preview.jpg)](demos/sonnet-5-6-fan-trailer/)
+
+A glowing line draws a neon city, spins into a 3D knot and builds a game that plays itself. [Run the trailer](demos/sonnet-5-6-fan-trailer/#quick-start) · [Watch the video](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/sonnet-5-6-fan-trailer/sonnet-5-6-fan-trailer.mp4) · [Read the prompt](demos/sonnet-5-6-fan-trailer/prompt.txt)
+
 ### [Marble Machine](demos/marble-machine/)
 
 [![The full marble track with its glowing ramps, funnel and gears](demos/marble-machine/preview.jpg)](demos/marble-machine/)
