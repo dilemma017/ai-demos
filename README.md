@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [A Storm Over the City](demos/a-storm-over-the-city/)
+
+[![Two rain-soaked rooftops above different skylines](demos/a-storm-over-the-city/preview.jpg)](demos/a-storm-over-the-city/)
+
+Same rooftop thunderstorm prompt, two very different skylines. [Run both demos](demos/a-storm-over-the-city/#quick-start) · [Watch the comparison](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/a-storm-over-the-city/comparison.mp4) · [Read the prompt](demos/a-storm-over-the-city/prompt.txt)
+
 ### [Claude Sonnet 5.6? · Fan Trailer](demos/sonnet-5-6-fan-trailer/)
 
 [![The trailer’s neon title card, Claude Sonnet 5.6?](demos/sonnet-5-6-fan-trailer/preview.jpg)](demos/sonnet-5-6-fan-trailer/)

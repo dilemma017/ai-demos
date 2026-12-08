@@ -1,0 +1,9 @@
+Build a single self-contained HTML file with no external dependencies: no CDN, libraries, images, fonts or audio files. Plain HTML, CSS and JavaScript (canvas, SVG or raw WebGL) only. It must run offline when opened directly in a browser.
+
+Scene: a dense city at night in a violent thunderstorm, seen from a rooftop. Build it with at least four parallax depth layers (foreground rooftop, mid buildings, distant skyline, storm clouds), procedural rain with wind and depth variation, wet surfaces with believable reflections, puddles with raindrop ripples, windows that are lit in varied patterns, and slow-moving volumetric-looking clouds. Choose the style and palette yourself, but aim for cinematic quality.
+
+Make it a seamless 20-second loop. At exactly 10 seconds, a large branching lightning bolt must strike. The bolt must be procedural, with forks and a brief afterglow. For a moment the whole scene is lit by it: raindrops catch the light, reflections flare, the buildings show their silhouettes and clouds are lit from inside. Thunder follows about one second later, with a low rumble that fades. Between flashes, there must be smaller distant flickers so the main strike stands out.
+
+Requirements: looks great on a phone in portrait and on desktop, and scales cleanly; time-based animation with requestAnimationFrame that holds a smooth frame rate on a mid-range phone; layered storm sound (rain, wind, thunder) built with the Web Audio API that starts only after the first tap; no text or UI. Do not ask me questions.
+
+Before finishing, open the result, check the strike moment frame by frame and fix every visual or timing problem you find. When you are done, give me the file path and one short sentence on the hardest part.

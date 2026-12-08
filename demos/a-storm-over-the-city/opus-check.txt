@@ -1,0 +1,1 @@
+Your storm-rooftop-20261129/storm-rooftop.html is already saved. Open it offline once and check whether the animation starts. Give me its full path and one sentence about the hardest part. If it fails to start, report the error. Keep this to the original single build pass.
