@@ -1,0 +1,27 @@
+Build a single self-contained HTML file (inline CSS and JS; the only external script allowed is Three.js r128 from cdnjs.cloudflare.com) called "Firefly Lake": an interactive, cinematic night scene of a calm forest lake, full of living motion.
+
+SCENE
+- Moonlit lake seen from a low 3/4 angle with a slow, gentle camera drift. Dark reeds and trees on the shore, a few lily pads, a small wooden dock, mist drifting over the water, a starry sky reflected in the water.
+- 150+ fireflies that glow, pulse and drift in loose swarms, with soft bloom and reflections on the water. They must never move in obvious loops.
+- Ambient life that keeps something moving in every corner of the frame: fish rising to make ripples, dragonflies, bats crossing the moon, reeds swaying, mist curling, an owl silhouette that turns its head now and then.
+
+INTERACTION
+- Click = throw a stone: splash, expanding ripples that visibly push the lily pads and the mist, fireflies scatter and slowly regather, nearby fish dart away.
+- Hold the mouse = a warm lantern light that attracts the fireflies into a swirling cluster.
+- Press D = start a 35-second automatic demo that performs a scripted sequence of clicks and holds (calm, then a burst of activity, then a calm ending). In demo mode hide the cursor and every UI element.
+- No visible UI except a tiny hint line ("click · hold · D = demo") that fades out after 5 seconds.
+
+AUDIO
+- Everything synthesized with the Web Audio API (no external files); start it on the first click or key press.
+- Crickets, soft night wind, water plops and splashes matching the interactions, a quiet ambient pad.
+- Master chain with a DynamicsCompressor and a master gain, so the loudest peak sits around -12 dB. Nothing may be too loud or too quiet.
+
+TECHNICAL
+- Canvas is 16:9, fitted to the window and letterboxed, designed for 1920x1080 screen recording. Target 60 fps. Handle window resize.
+- Keep the code clean and robust; no errors in the console.
+
+FAIRNESS RULES (important)
+- One build, then at most 2 fix rounds, and only for bugs, not for style. Do not ask me questions; make your own decisions.
+- If you can run code or a browser: verify with ONE contact-sheet image of key frames instead of separate screenshots, and for fixes edit only the affected parts instead of rewriting the whole file. If you cannot run code, skip this step.
+
+At the end, report a time-and-cost block: total time from first build to last fix in minutes; total estimated cost in USD only if your usage or cost data is visible to you (use the exact model's current prices including cache write/read); one line on how you derived the sum; if you only have data for part of the work, say which part. Never guess missing amounts.

@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Firefly Lake](demos/firefly-lake/)
+
+[![Two moonlit lakes with glowing fireflies and ripples](demos/firefly-lake/preview.jpg)](demos/firefly-lake/)
+
+Two models build a moonlit lake. Drop a stone and see how each one handles the ripples and fleeing fireflies. [Try both lakes](demos/firefly-lake/#quick-start) · [Watch the comparison](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/firefly-lake/comparison.mp4) · [Read the prompt](demos/firefly-lake/prompt.txt)
+
 ### [Inside a Mechanical Watch](demos/inside-a-mechanical-watch/)
 
 [![A close-up of both watch movements and their balance wheels](demos/inside-a-mechanical-watch/preview.jpg)](demos/inside-a-mechanical-watch/)
