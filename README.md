@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Inside a Mechanical Watch](demos/inside-a-mechanical-watch/)
+
+[![A close-up of both watch movements and their balance wheels](demos/inside-a-mechanical-watch/preview.jpg)](demos/inside-a-mechanical-watch/)
+
+Two models animate the ticking escapement, then pull back to reveal the watch. [Watch the comparison](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/inside-a-mechanical-watch/comparison.mp4) · [Explore both Blender scenes](demos/inside-a-mechanical-watch/#open-the-blender-scenes) · [Read the prompt](demos/inside-a-mechanical-watch/prompt.txt)
+
 ### [A Storm Over the City](demos/a-storm-over-the-city/)
 
 [![Two rain-soaked rooftops above different skylines](demos/a-storm-over-the-city/preview.jpg)](demos/a-storm-over-the-city/)

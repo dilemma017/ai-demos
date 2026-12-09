@@ -1,0 +1,16 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1420
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:20.00,Default,,0,0,0,,{\an8\pos(540,2)\fs52\1c&HFFFFFF&\b1}GPT 6.2 Astra
+Dialogue: 0,0:00:00.00,0:00:20.00,Default,,0,0,0,,{\an8\pos(540,58)\fs36\1c&HABED8D&\b1}≈ $2.49–3.60*{\1c&HD3DFD9&\b0}  ·  49m 14s
+Dialogue: 0,0:00:00.00,0:00:20.00,Default,,0,0,0,,{\an8\pos(540,712)\fs52\1c&HFFFFFF&\b1}Claude Opus 5.5
+Dialogue: 0,0:00:00.00,0:00:20.00,Default,,0,0,0,,{\an8\pos(540,768)\fs36\1c&HABED8D&\b1}≈ $3.04–3.46{\1c&HD3DFD9&\b0}  ·  37m 42s
+Dialogue: 0,0:00:17.00,0:00:20.00,Default,,0,0,0,,{\an8\pos(540,1369)\fs32\1c&HFFFFFF&\3c&H32271B&\bord3\shad0}*Partial token log. Time includes render recovery.

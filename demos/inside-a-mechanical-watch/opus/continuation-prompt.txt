@@ -1,0 +1,1 @@
+Continue your original mechanical watch video. Check your own mechanical-watch-20261129 work for a saved scene, script or running render and resume it if present. If only the empty frames folder exists, make one simple working version from the original prompt in a single build pass. Deliver a 20-second 1080p30 MP4 with sound, make one quick file check and give me the full path.

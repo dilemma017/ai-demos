@@ -1,0 +1,1 @@
+Please make one separate recovery attempt using your saved Nocturne.blend scene. Blender stopped at frame 113. Preserve the completed frames and Nocturne-stereo.wav, use stable render settings, and resume from the first missing frame. Assemble the final MP4 with sound and give me the path if successful. Record this as a recovery attempt after the original single-pass run.
