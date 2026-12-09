@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [One Gust, Two Paper Kites](demos/one-gust-two-paper-kites/)
+
+[![Two paper kites against different sunset skies](demos/one-gust-two-paper-kites/preview.jpg)](demos/one-gust-two-paper-kites/)
+
+A gust hits both kites ten seconds into the loop. Watch how the strings, tails and grass respond. [Watch the comparison](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/one-gust-two-paper-kites/comparison.mp4) · [Open both scenes](demos/one-gust-two-paper-kites/#quick-start) · [Read the prompt](demos/one-gust-two-paper-kites/prompt.txt)
+
 ### [Firefly Lake](demos/firefly-lake/)
 
 [![Two moonlit lakes with glowing fireflies and ripples](demos/firefly-lake/preview.jpg)](demos/firefly-lake/)

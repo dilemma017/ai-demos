@@ -1,0 +1,15 @@
+Build a single self-contained HTML file with no external dependencies: no CDN, no libraries, no external images, fonts or audio. Use only plain HTML, CSS and JavaScript (canvas or SVG). It must run offline when opened directly in a browser.
+
+Scene: a paper kite flying over a grassy hill at sunset. Include a kite on a visible string, a grassy hill, a sky with clouds, and a sunset. Choose the visual style, palette and extra details yourself.
+
+The scene must be a seamless 20-second loop that restarts without a visible jump.
+
+Wind: at exactly 10 seconds into the loop (the middle), a clearly visible gust of wind must hit the scene. Around that moment, the grass, the kite string and the kite must all visibly react. Between gusts, the wind should be gentle, so the gust is easy to spot.
+
+Requirements:
+- Looks good on a phone in portrait orientation and on a desktop. Fill the screen and scale cleanly.
+- Smooth animation using requestAnimationFrame. Make the animation time-based, so speed does not depend on screen refresh rate.
+- Show no text, buttons or UI. Only the scene.
+- Do not ask me questions. Make all decisions yourself.
+
+When you are done, give me the file path and one short sentence on how you handled the gust.
