@@ -1,0 +1,13 @@
+Your previous run was interrupted by a usage limit before it finished. Continue exactly where you stopped. Do not restart and do not rewrite parts that are already done.
+
+First inspect the current state of the saved file (open and read it). In 3 lines at most, say what is done and what is missing or broken.
+Then finish the missing work in this order, and save the file after each step so no progress is lost:
+a) The file must load and run with no console errors, and show a good-looking scene.
+b) The D demo (35 s scripted sequence, no cursor and no UI while it runs).
+c) The synthesized audio, well-leveled (peak about -12 dB).
+d) Polish and the acceptance tests from the original task.
+Edit only the affected parts; do not rewrite the whole file.
+
+All original requirements and fairness rules still apply. This continuation does not count as a fix round; from now on at most 2 fix rounds remain, bugs only. Do not ask me questions.
+
+At the very end, give the time-and-cost block again. Count only the work done in this continuation, and say separately what you know about the earlier part (never guess missing amounts).

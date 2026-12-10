@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Storm at Sea](demos/storm-at-sea/)
+
+[![Two night-time sailboats with lanterns and moonlit water](demos/storm-at-sea/preview.jpg)](demos/storm-at-sea/)
+
+Two models take a sailboat from calm water into a storm. The comparison shows the revised Sonnet scene alongside Gemini. [Try the scenes](demos/storm-at-sea/#quick-start) · [Watch the comparison](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/storm-at-sea/comparison.mp4) · [Read the prompt](demos/storm-at-sea/prompt.txt)
+
 ### [One Gust, Two Paper Kites](demos/one-gust-two-paper-kites/)
 
 [![Two paper kites against different sunset skies](demos/one-gust-two-paper-kites/preview.jpg)](demos/one-gust-two-paper-kites/)

@@ -1,0 +1,39 @@
+GENERAL REQUIREMENTS (apply to the whole task)
+- Deliver ONE self-contained HTML file (inline CSS and JS). No external assets: no images, fonts or audio files. The only external script allowed is Three.js r128 from cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js, and only if you really need it. Raw WebGL is also fine.
+- 16:9 canvas, fitted to the window and letterboxed, designed for 1920x1080 screen recording. Target 60 fps. Handle window resize. No console errors.
+- Press D = start a 35-second automatic demo that performs a scripted sequence by itself: calm opening (0-8 s), escalation (8-26 s), a memorable peak, then a calm ending. In demo mode hide the cursor and every UI element. Pressing D again or Esc stops it.
+- The only visible UI is a tiny hint line that fades out after 5 seconds.
+- Audio: fully synthesized with the Web Audio API (no files), started on the first click or key press. Well-leveled: DynamicsCompressor plus master gain so the loudest peak sits around -12 dB. Nothing too loud, nothing too quiet.
+- Visual quality is the top priority: cinematic lighting, bloom/vignette/subtle film grain where it helps, depth, and subtle motion in every part of the frame.
+
+FAIRNESS RULES
+- One build, then at most 2 fix rounds, only for bugs, never for style. Do not ask me questions; make your own decisions.
+- If you can create files, save the result; otherwise output the complete file as ONE fenced code block with nothing after it except the report below.
+- If you can run code in a browser: verify with ONE contact-sheet image of key frames instead of separate screenshots, and edit only the affected parts for fixes instead of rewriting the whole file. If you cannot run code, skip this.
+
+At the very end, report a time-and-cost block: total time from first build to last fix in minutes; total estimated cost in USD only if your usage or cost data is visible to you (exact model's current prices including cache write/read); one line on how you derived the sum; if you only have data for part of the work, say which part. Never guess missing amounts.
+
+Build "Storm at Sea": an interactive, cinematic scene of a small wooden sailing ship fighting a night storm on the open ocean.
+
+SCENE
+- Ocean with at least 5 summed Gerstner waves (real displaced geometry or an equivalent vertex displacement), foam on crests, a dark teal water shader with fresnel reflections of the stormy sky and the ship's lantern. The sea state grows from calm to violent over time, controlled by one "storm intensity" value.
+- Procedural ship: hull, deck, mast, boom, sails that billow and flap in the wind, rigging lines, a warm swinging lantern that lights the deck and the water around it.
+- Real buoyancy: sample the wave height at 4+ points of the hull every frame to get heave, pitch and roll. The ship must follow the water surface without floating above or clipping through it. Spray bursts when the bow plunges; a foamy wake behind the hull.
+- Sky: layered dark clouds that move, a moon glimpsed through gaps, fog on the horizon.
+- Rain as streaks that follow the wind, and drifting sea spray.
+- Lightning: procedural branching bolts that flash the whole scene. The flash must physically light the sea, sails, clouds and rain for a few frames, with a slight afterglow. Thunder arrives after a delay that depends on the bolt's distance.
+- Camera: a slow cinematic path (low and close to the water, then a wide shot, then a dramatic orbit), with gentle handheld-style motion.
+
+INTERACTION
+- Click = a lightning strike at that spot on the sea, with delayed thunder.
+- Hold the mouse = raise the storm intensity while held; it relaxes when released.
+
+AUDIO
+- Wind, rain, waves, creaking wood, the lantern chain, and thunder with distance delay. All synthesized.
+
+ACCEPTANCE TESTS (I will check these)
+1. The ship rides the waves correctly in every sea state.
+2. Lightning visibly illuminates the sea, sails and clouds.
+3. The storm visibly escalates during the 35-second demo.
+4. The camera moves cinematically; no static frames.
+Save as storm-at-sea.html.

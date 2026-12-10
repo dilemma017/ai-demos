@@ -1,0 +1,15 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1200
+PlayResY: 1528
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Segoe UI,46,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,8,0,0,0,1
+Style: Info,Segoe UI,30,&H00D3DFD9,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,8,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:02:00.00,Title,,0,0,0,,{\pos(600,1)}Claude Sonnet 5.5
+Dialogue: 0,0:00:00.00,0:02:00.00,Info,,0,0,0,,{\pos(600,49)}{\b1\c&HABED8D&}Est. API cost ≈ $5.22{\b0\c&HD3DFD9&}  ·  Build ≈ 22.6 min · v2
+Dialogue: 0,0:00:00.00,0:02:00.00,Title,,0,0,0,,{\pos(600,765)}Gemini 4 Neon High
+Dialogue: 0,0:00:00.00,0:02:00.00,Info,,0,0,0,,{\pos(600,813)}{\b1\c&HABED8D&}Est. API cost ≈ $2.62{\b0\c&HD3DFD9&}  ·  Build 18m 12s
