@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [GPT-6.3 Astra · Fan Teaser](demos/gpt-6-3-astra-fan-teaser/)
+
+[![The GPT-6.3 Astra title above a planet at sunrise](demos/gpt-6-3-astra-fan-teaser/preview.jpg)](demos/gpt-6-3-astra-fan-teaser/)
+
+A starfield types the name, a prompt bar types “build me a world.” and a planet rises into the title. [Watch the video](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/gpt-6-3-astra-fan-teaser/gpt-6-3-astra-fan-teaser.mp4) · [Read the prompt](demos/gpt-6-3-astra-fan-teaser/prompt.txt) · [Rebuild it](demos/gpt-6-3-astra-fan-teaser/#rebuild-locally)
+
 ### [Storm at Sea](demos/storm-at-sea/)
 
 [![Two night-time sailboats with lanterns and moonlit water](demos/storm-at-sea/preview.jpg)](demos/storm-at-sea/)

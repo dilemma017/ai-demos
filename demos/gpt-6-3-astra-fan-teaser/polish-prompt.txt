@@ -1,0 +1,55 @@
+Polish pass on the existing GPT-6.3 Astra teaser, now re-rendered at 60 fps. Do NOT rebuild the scenes from scratch. Keep the structure, the watermark, the prompt text and the SFX timing exactly as they are. Edit only the parts below. Render deterministically with renderFrame(t) at t = n/60. Work segment by segment: preview each change as a half-res (960x540) contact sheet of every 2nd frame first, then render the final 1080p frames for that segment only (shard across CPU cores if possible), and re-assemble. Never rewrite the whole file.
+
+FORMAT
+1920x1080, 60 fps CFR, exactly 660 frames = 11.000 s. All times below are in seconds; frame = round(t*60).
+
+HITS (time s / frame at 60 fps), keep one HITS constant at the top of the code:
+1.23/74 flash 1 · 1.78/107 tick · 2.09/125 BIG HIT · 2.37/142 and 2.60/156 soft pulses · 3.44/206 riser start · 3.80/228 BIG HIT · 4.94/296 tiny accent · 6.06/364 soft accent · 6.29/377 send hit · 7.98/479 sunrise hit · 8.41/505 and 8.51/511 light waves · 9.32/559 BIG HIT (title) · 9.44/566 tick · 10.55/633 loop fade start · 11.00/660 end.
+Flash lengths scale with the frame rate: the white flashes at 74, 125 and 559 last 4 frames each (same 67 ms as before; peak white at most 55% / 90% / 85%). The 3.80 bloom whiteout is 12 frames: 6 up, peak on frame 228, 6 down. Soft pulses stay at most +25% brightness. Full-frame flashes happen ONLY at 1.23, 2.09, 3.80 and 9.32.
+Motion blur: at 60 fps use at most 2 sub-frame samples, and only during 3.44-3.90 and 6.29-6.60; no motion blur elsewhere.
+
+1) HOOK, frames 0-73 (0.00-1.23 s)
+- Frame 0 must already be striking: the small "GPT-6.3" text with its cursor is visible on frame 0 (no empty starfield), and the stars are already moving.
+- Replace the near-static push with an ACCELERATING push-in that follows the music swell: from 0.00 the stars stretch into short radial streaks, building to the flash at frame 74, then snap back to sharp points on the hit.
+- Loop: the last frame (659) must match the composition of frame 0 (same starfield, nebula, small "GPT-6.3" text with cursor), so the loop restarts seamlessly.
+
+2) TITLE TYPOGRAPHY, at 1.23 (about 60% scale) and at 9.32-10.55
+- Remove the heavy outer glow. Crisp white text with a very tight soft bloom (8-12 px, at most 25% opacity). One line, wide tracking, light weight. "GPT-6.3" about 120 px at 70% opacity, "Astra" about 210 px at 100% opacity, same baseline. TAGLINE stays 72 px at 60% opacity.
+- Reveal with a left-to-right mask wipe with a thin bright edge, then one anamorphic light-sweep. No plain fade-in.
+
+3) GALAXY, frames 125-228 (2.09-3.80 s)
+- Remove the "beaded" look and the saturated pink dots. Use at least 400k tiny soft additive particles (1-3 px) so the arms read as diffuse light. Arms about twice as wide, with dark dust lanes on the inner edges, a warm gold bulge, blue-white young-star highlights, and only a very sparse (at most 3%) warm-pink star-forming points inside the arms. Add a faint halo.
+- Tilt the disc about 50 degrees. The galaxy fills about 65% of the frame width by 3.3 s. Keep the soft rings at 2.37 and 2.60 and the dive to 3.80.
+
+4) PROMPT SCENE, frames 228-377 (3.80-6.29 s)
+- Never static: constant slow push-in (about 4% over the scene) and opposing parallax drift of the stars and the galaxy bokeh. One soft light sweep glides across the glass bar between 4.7 and 5.5 s.
+- Glass: slight refraction/blur of the background behind the bar, a 1 px highlight rim, a soft shadow. Typing timing, key ticks and legibility (56 px) unchanged.
+
+5) WIREFRAME, frames 377-432 (6.29-7.2 s)
+- 12 meridians and 8 parallels at 2 px (the 3 px minimum is relaxed for this large hero shape only), cool white with a faint cyan scan highlight, no cream "cage" look. Keep the pole-to-pole scan sweep.
+
+6) PLANET, frames 432-559 (7.2-9.32 s)
+- Clouds: thin layered wisps, at most 55% opacity, no big opaque white blobs; soft cloud shadows on the surface.
+- Night side: lift a subtle earthshine (deep blue, faint ocean specular, atmospheric glow) so it is not flat navy; softer warm terminator gradient.
+- City lights: land only, following coastlines and river-like paths, varied density, 1-3 px warm-white/amber points instead of blobs. Keep the two waves at 505 and 511.
+- Sunrise flare at 479: shorten the horizontal streak by about 30% and lower its opacity slightly.
+- 8.5-9.32 s must not be dead time: faster orbital rotation and a camera push toward the limb, so the curved horizon rises into the bottom third and flows directly into the title shot at 559.
+
+7) END, frames 559-659
+- New title treatment, a slow push during the hold, and the loop fade into the frame-0 composition (see item 1).
+
+AUDIO
+Keep the existing SFX track unchanged (it is time-based, so the new frame rate does not affect it). Only add one very soft rising air swell from 0.20 to 1.23 s (peak at most -18 dBFS). No music.
+
+DELIVERABLE
+gptastra63_1920x1080_60fps_sfx_v2.mp4: H.264 High profile, level 4.2, yuv420p, 60 fps CFR, exactly 660 frames, 1920x1080, -crf 16 -preset slow -maxrate 100M -bufsize 200M, AAC 48 kHz stereo 256k, +faststart, file under 300 MB.
+
+QUALITY GATES
+- Frame-difference scan: spikes only inside the flash/bloom windows above (±1 frame). No new jump cuts or stutter; the accelerating push in 0-1.23 must stay smooth.
+- Report the mean absolute difference between frame 659 and frame 0.
+- Check dark gradients at a 1:1 crop for banding.
+- Verify with ONE contact-sheet image of key frames (0, 40, 72, 80, 140, 180, 220, 280, 340, 400, 460, 500, 540, 570, 600, 659), not separate screenshots. For any later fix, edit only the affected parts.
+- ffprobe: confirm 11.000 s, 660 frames, 60 fps, 1920x1080.
+
+REPORT (in chat only, never in the video)
+Total time for this revision pass in minutes and number of fix rounds. Total estimated API cost in USD only if real token usage or a cost estimate is visible, using this exact model's current prices including cache write/read; add one line on how you derived it; if only part has data, name which part. Otherwise say unavailable. Never guess.

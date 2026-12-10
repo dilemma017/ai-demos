@@ -1,0 +1,43 @@
+Build a premium 11.000-second cinematic hype edit: a fan-made concept teaser for "GPT-6.3 Astra". 1920x1080 (16:9), 30 fps, exactly 330 frames. Treat it as a hand-polished motion-design piece, not a code demo. Everything is procedural: no external images, fonts or CDN libraries. Use whichever renderer works best in your sandbox (WebGL2 shaders in headless Chromium preferred; test it first, otherwise Canvas2D/numpy with the same look). Render deterministically: renderFrame(t) gives identical output for the same t; capture frame n at t = n/30; encode with ffmpeg.
+
+MUSIC SYNC (mandatory)
+A licensed track will be mixed in afterwards by someone else. Do NOT make music. Every flash, cut and hit must land on its exact frame (±1). Put all times in one HITS constant at the top of the code (time s / frame):
+1.23/37 flash 1 · 1.78/53 tick · 2.09/63 BIG HIT (strongest) · 2.37/71 and 2.60/78 soft pulses · 3.44/103 riser start · 3.80/114 BIG HIT · 4.94/148 tiny accent · 6.06/182 soft accent · 6.29/189 send hit · 7.98/239 sunrise hit · 8.41/252 and 8.51/255 light waves · 9.32/280 BIG HIT (title) · 9.44/283 tick.
+The music swells from silence at 0.0, is calm and steady from 4.0 to 6.0, and fades out from about 10.0 to 10.9.
+
+LOOK
+IMAX-grade night-sky blacks, ink-violet shadows, warm white-gold highlights, one restrained cyan accent. Awe, scale, precision. Use bloom, a subtle anamorphic streak on hits, seeded film grain, vignette, tiny chromatic aberration on hits only, and dithering so dark gradients never band. All camera moves are eased (never linear), with parallax and a constant slow drift. Motion blur (3-4 sub-frame samples) only during 3.44-3.90 and 6.29-6.60.
+
+TYPOGRAPHY
+One refined sans, light/regular weight, wide tracking, chosen from fonts actually installed (check fc-list). Title 160 px, typed prompt 56 px, greeting 64 px, tagline 72 px. Everything must read on a phone. Margins at least 96 px.
+Watermark "@dilemma017" bottom-right, 30 px, 45% opacity, whole video.
+Allowed on-screen texts ONLY: the ones listed below plus the watermark. No other labels. No OpenAI/ChatGPT logos or UI replicas, and no benchmarks, prices or dates.
+Constants at the top: NAME = "GPT-6.3 Astra", TAGLINE = "is coming", USER = "dilemma".
+
+STORY (one continuous camera, cuts only on the listed hits)
+1) 0.00-1.23 DEEP FIELD. Frame 1 is already striking: 3-layer parallax starfield, faint violet nebula, a soft light streak. Small centered "GPT-6.3" with a blinking cursor, typed by frame 6. Slow push-in; tiny star twinkles at 0.35 and 0.58.
+2) 1.23 flash 1 (2 frames, white at most 55%): text snaps to NAME with a light-sweep across the letters. 1.78: TAGLINE types in underneath with a soft glow pulse.
+3) 2.09 BIG HIT (2-frame hard white flash, at most 90%): the text implodes into one point of light. 2.09-3.44 GALAXY BIRTH: a particle spiral galaxy (at least 150k particles, logarithmic arms, differential rotation, gold core, blue-white arms, dark dust lanes, pink star-forming knots) unfolds from the point. The camera pulls back, then slowly dollies in while rotating. At 2.37 and 2.60 a soft shockwave ring sweeps through the arms (brightness bump at most +25%, NOT a full-frame flash).
+4) 3.44-3.80 DIVE: the camera accelerates into the core with warp streaks and motion blur; exposure climbs. At 3.80 BIG HIT: a 6-frame bloom whiteout (3 frames up, 3 down). Hidden inside it, switch to the interface scene.
+5) 3.80-6.29 THE PROMPT: a floating frosted-glass prompt bar of original design (48 px radius, plus icon left, round send button right, nothing else) in the deep field, with the galaxy as soft bokeh behind. It condenses out of the whiteout with a faint ring. Greeting "What are we building today, {USER}?" fades in 3.90-4.30. From 4.45 the prompt "build me a world." types with an uneven human cadence and is done by 6.05. A tiny cursor glow at 4.94; the send button lights up at 6.06.
+6) 6.29 SEND: button press ripple; the bar collapses into one bright point (pulse at most 40%, no full flash).
+7) 6.29-7.98 THE WORLD COMPILES: from the point, a glowing lat/long wireframe sphere unfolds (lines at least 3 px). A scan edge sweeps pole to pole, filling it with terrain, oceans and ice. Clouds spin up, the atmosphere rim ignites. By 7.98 it is a photoreal-looking procedural planet (fbm continents, cloud shadows, Fresnel atmosphere, ocean sun-glint, night-side city lights; no textures).
+8) 7.98 SUNRISE: warm glare and anamorphic streak break over the limb (no full-frame flash); the terminator turns gold. 8.41 and 8.51: city lights ripple on across the night side in two quick waves. The orbital drift continues.
+9) 9.32 BIG HIT (2-frame hard white flash, at most 85%): NAME appears huge and centered over the planet with a sharp light-sweep reveal; 9.44 TAGLINE ticks in. Hold until 10.55.
+10) 10.55-11.00 LOOP FADE: title and planet fade into the exact opening starfield of frame 0 (same stars, same nebula, no text) so the loop restarts seamlessly.
+Flash safety: full-frame flashes only at 1.23, 2.09, 3.80, 9.32 (never more than 3 in any 1-second window).
+
+AUDIO (SFX only)
+Sparse, clean, non-melodic, no music. Low boom plus air-hit at 2.09, 3.80 and 9.32 (largest); a rising whoosh 3.44-3.80; soft key ticks on each typed character; a soft click at 6.29; airy shimmer at 7.98; light sparkles at 8.41/8.51. Peak at most -12 dBFS, near-silence elsewhere, stereo, synthesized offline with exact timing from HITS.
+
+DELIVERABLE
+gptastra63_1920x1080_sfx.mp4: H.264 yuv420p, 30 fps CFR, 330 frames, crf 15, preset slow, -tune grain, AAC 48 kHz stereo 256k with the SFX track, +faststart, under 150 MB.
+
+QUALITY GATES (before finishing)
+- Frame-difference scan: spikes allowed only within ±1 frame of HITS. No other jump cuts or stutter, especially in 0-2 s.
+- Check dark gradients at a 1:1 crop for banding and fix it.
+- Verify with ONE contact-sheet image of key frames (frame 1, each hit ±1, 4.5, 5.5, 7.0, 8.0, 9.4, last frame) instead of separate screenshots; check text at 50% downscale. For later fixes, edit only the affected parts, never rewrite the whole file.
+- ffprobe: confirm 11.000 s, 330 frames, 1920x1080. Report SFX peak and RMS.
+
+REPORT (in chat only, never in the video)
+Total time from first build to last fix in minutes, and number of fix rounds. Total estimated API cost in USD only if real token usage or a cost estimate is visible, using this exact model's current prices including cache write/read; add one line on how you derived it; if only part has data, name which part. Otherwise say unavailable. Never guess.
