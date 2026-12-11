@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [GPT-6.3 Astra Is Here](demos/gpt-6-3-astra-is-here/)
+
+[![The opening title in a violet starfield](demos/gpt-6-3-astra-is-here/preview.jpg)](demos/gpt-6-3-astra-is-here/)
+
+A violet starfield, eight space photographs and 720 falling dots form a 27-second fan film. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/gpt-6-3-astra-is-here/astra-is-here.mp4) · [Read the production prompt](demos/gpt-6-3-astra-is-here/prompt.txt)
+
 ### [Sixteen Swallows](demos/sixteen-swallows/)
 
 [![One brass swallow in the viewing hood and a row of fixed wing poses behind it](demos/sixteen-swallows/preview.jpg)](demos/sixteen-swallows/)

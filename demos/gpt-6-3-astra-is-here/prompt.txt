@@ -1,0 +1,104 @@
+TASK
+Rebuild the 27.000 s, 1920x1080, 60 fps, beat-synced fan video "GPT-6.3 Astra is here". I post it as a quote reaction under an official announcement, so it must: (1) say what it is within 1 second, (2) work with the sound OFF, (3) contain hero moments people replay, (4) loop seamlessly. The audio you deliver is SFX-only (I add the music afterwards), so the SFX must be sparse and soft. Everything is deterministic: renderFrame(f) is a pure function of the frame (seeded PRNG, SEED=63, no Date.now, no unseeded Math.random), frames go to ffmpeg libx264. I am on a limited plan: be efficient, deliver only what is listed, and never re-render the whole video for a small fix.
+
+WHY THIS IS A REBUILD
+The previous version (v2) was rejected: most frames were empty white pages with tiny labels, only four flat "worlds", no photographic richness, and the key 6.2 to 6.3 moment filled about 5% of the screen. The bar is the posted Astra teaser (teaser-source in the kit): EVERY frame is full-bleed and rich, with depth, light and a continuous camera. v3 must reach that level over 27 s of fast beat-synced cuts.
+
+KIT AND ASSETS
+- astra-v3-kit.zip (attached) holds teaser-source/ (WebGL2 teaser: starfield with violet nebula and light streak, 150k-particle spiral galaxy, planet with atmosphere limb, bloom, streaks, grain) and v2-source/ (beat grid and hits.json logic, shared dot physics, DOTS-LABELS with digit drum, ORBIT and LIMB generators, post stack, segment renderer with --from/--to, encoder, sfx.py, RENAME workflow). Read both READMEs and both prompt.txt files first.
+- Host: choose the codebase that needs the least porting. The teaser worlds may also be used as clip generators (call their deterministic renderFrame over a local time range with their own text and UI layers switched off, then draw the result into the host canvas). Keep everything deterministic and offline.
+- PHOTOS: 8 public NASA/ESA/CSA/STScI/JPL photographs are attached (file names are arbitrary, identify them by looking). P1 Webb "Cosmic Cliffs", an ultra-wide orange and blue nebula wall under a deep-blue starfield. P2 Webb "Pillars of Creation", a near-square violet and grey dust pillar field. P3 Hubble "Sombrero Galaxy", an edge-on galaxy with a golden bulge and dust lane on black. P4 Webb first deep field, a near-square field of thousands of galaxies, orange lensing arcs and eight-spike blue foreground stars. P5 ISS orbital sunrise on Earth's limb with layered atmosphere. P6 ISS Earth limb with a crescent moon. P7 ISS "Europe at Night", a city-light network on a dark Earth with airglow on the horizon. P8 Cassini backlit Saturn, glowing rings on a dark planet. Load them only from the attached files, never from the network. Pre-resize each once (longest side at most 4096 px; keep the ultra-wide P1 at least 1500 px tall) into assets/, cached. If a photo is missing, skip its scenes, use the nearest other photo and say so in the report.
+
+PHOTO TREATMENT (all PHOTO scenes, so the sequence feels like one film)
+- One shared grade: shadows pushed toward ink-violet (#0B0A1F), highlights toward warm white-gold, gentle S-curve, saturation x1.1, black point lifted to 4%.
+- Camera: slow push-in 1.00 to 1.15 plus an eased pan; on every beat a pump of +0.8% (L2 doubles, L3 triples).
+- 2.5D depth: separate the bright stars (high-pass plus threshold) into a layer that moves about 1.5x faster than the rest, in the opposite direction; optional soft luminance displacement.
+- Light: bloom on highlights, 4-point twinkles on the 12 brightest stars, at most 300 slow dust glints. Nothing is drawn onto a photo that looks like text.
+- No NASA, ESA or JPL logos or credit text on screen. Photos are never altered to depict something else.
+
+LOOK
+Awe, scale, precision. IMAX-grade night-sky blacks, ink-violet shadows, warm white-gold highlights, one restrained cyan or POINT BLUE accent, pastel dots as the playful brand layer. Typography as in the teaser: one refined sans (Inter if installed, else DM Sans; check fc-list), light to bold with wide tracking, round dots on i and j. Brand thread: THE POINT is a single bright point of light (in two short white-page cuts it is a black dot). Palette: WHITE #FAFAF8, BLACK #0D0D0D, POINT BLUE #2F5BFF (to #7FA2FF), gold #FFB84D, pastels lavender #CDBDFF, peach #FFCDB2, mint #BDEBD3, sky #BFDFFF, butter #FFF1A8, pink #FFC2D9, NAVY #070D24.
+
+QUALITY BAR (every scene)
+- Motion: anticipation (3-6 frame pull-back), overshoot (4-8%), settle; named easings (outCubic, outBack, inOutCubic); no linear moves except slow drifts; stagger entrances by 2-4 frames; a constant slow camera drift on every shot.
+- Light: bloom, soft contact shadows on white scenes, 1-2 px chromatic offset for 4 frames on level-3 hits only.
+- Motion blur: temporal supersampling over a 180 degree shutter, 4 sub-frames on the 6 frames after every cut, burst, snap and digit-lock, 8 inside the four hero moments, 1 on calm frames (never mix two scenes inside one blur).
+- Finish: grain re-seeded at 12 Hz (at most 1.2%, none on white), vignette at most 6%, triangular dither (+-1 LSB) so dark gradients never band.
+- Antialiasing: 2x supersampling where the timing guard allows, otherwise MSAA or analytic edges; note which in the README.
+- X recompresses video heavily: prefer large bold shapes and strong contrast; glitter or dust at most 1,500 particles of 2-5 px, clustered and slow.
+HERO MOMENTS get most of your effort: H1 hook 0.952-2.599, H2 drop 8.776-10.835, H3 climax 15.365-17.424, H4 closing 24.012-27.000.
+
+HARD RULES
+- All art is procedural except the 8 attached photos. No OpenAI, ChatGPT or Sora logo or lettering, no blossom mark, no UI replicas (no prompt bar). Do not imitate proprietary letterforms.
+- On-screen text is ONLY: "GPT-6", "GPT-6.2", "GPT-6.3", "Astra", "GPT-6.3 Astra", "is here" and the watermark. No benchmarks, prices, dates, quotes, safety or "AGI" claims. No "fan-made" or photo credit on screen (it goes in my post text).
+- Watermark "@dilemma017" bottom-right, about 1.6% of H, about 55% opacity, light or dark automatically for contrast, visible in every frame.
+- 5% safe margins, no clipped text. Frame 0 and the last frame are the SAME striking deep-space frame (stars, violet nebula, one bright point), never black and never white.
+- Do not ask me questions. Decide small details yourself; if something cannot be done as written use the closest simple alternative and note it in the report.
+
+CONSTANTS (top of render.html)
+W=1920 H=1080 FPS=60 DUR=27.000 NF=1620 SEED=63 DOT_COUNT=720
+NAME="GPT-6.3 Astra" VERSION="6.3" PRODUCT="Astra" TAIL="is here" USER="@dilemma017"
+LABELS_A=["GPT-6","GPT-6.2"] LABELS_B=["GPT-6.2","GPT-6.3"]
+
+MUSIC GRID (145.7 BPM)
+Beat k is at T(k)=0.128+0.4118*k seconds, k=0..64. frame(t)=round(t*FPS). Snap every cut and hit to its exact frame; nothing may drift more than 1 frame. Offsets written as "N frames" are relative to the listed time.
+Level 3 (big): k=22 (9.188), 30 (12.482), 34 (14.129), 38 (15.776), 58 (24.012)
+Level 2 (strong): k=6 (2.599), 8 (3.422), 18 (7.540), 26 (10.835), 41 (17.012), 42 (17.424), 50 (20.718), 54 (22.365), 62 (25.659)
+Level 1: every other beat k=0..64.
+Global beat reaction: a 120 ms ease-out pump on every beat (scale +0.8%); level 2 doubles it, level 3 triples it and adds a 2-frame flash: white at 35% on dark scenes, POINT BLUE at 18% on light scenes.
+
+SCENE GENERATORS (7, plus one shared physics module)
+1. DEEP: teaser starfield (3-layer parallax, violet nebula, faint light streak) plus THE POINT: one bright white-gold point (radius about 1.2% of H, soft halo, 4-point spike) that pulses.
+2. GALAXY: the teaser's spiral galaxy (at least 150k particles, gold core, blue-white arms, dust lanes) unfolding from a point, with soft shockwave rings (brightness bump at most +25%, never a full flash).
+3. LIMB: a large planet limb across the lower third with a thin blue atmosphere rim, a growing warm sun glow, faint city-light speckle on the dark side, stars above. Its limb is a circle in screen space (shared with the rain floor). It may be the teaser's planet shader with the camera set to match that circle, or the v2 LIMB redone to the teaser's quality.
+4. PHOTO (P1-P8) with the PHOTO TREATMENT above.
+5. ORBIT: deep navy with two tilted glitter-dust arcs and a glowing gold orb (v2), plus a few stars.
+6. DOTS-LABELS over DEEP: labels left and right in the sans (cap height about 9% of H, white), a field of glowing dots on the left. On each beat a column of dots flows toward the right label in a funnel; at the collapse hit all dots converge into ONE point that settles next to the right label and turns POINT BLUE. In LABELS_B the last digit of the right label is a vertical digit-drum (blurred 0-9 strip) that spins at the cut-in, decelerates over 4 beats and locks on VERSION's last digit with a 15% overshoot and a 10-frame settle exactly at the collapse hit. For H3 the funnel is made of thousands of tiny galaxy-like particles, not 40 dots.
+7. POINT-WHITE (white page, used in only 3 short cuts): modes DOT (black dot), HALFTONE (dot grid with a travelling wave), CONFETTI (pastel dots bursting).
+SHARED DOT PHYSICS (RAIN and CONFETTI): precomputed once at a fixed 240 Hz step (positions, impact events for the SFX), circle-circle collisions with a spatial hash, gravity 2400 px/s2, restitution 0.45, floor = the LIMB circle in RAIN.
+
+TIMELINE (seconds; every cut exactly on the listed time)
+ 0.000-0.952  DEEP: striking from frame 0. THE POINT centred, pulses (+6%) at 0.128 and 0.540; during the 6 frames before 0.952 it compresses to 92% (anticipation).
+ 0.952-2.599  [H1] HOOK: the point blooms and NAME appears over DEEP in white (cap height about 12% of H, wide tracking, 5% overshoot, a light sweep across the letters). The weight steps Light, Regular, Medium, Bold at 0.952, 1.363, 1.775, 2.187, each with a pump. During the 8 frames before 2.599 the letters implode into the single point.
+ 2.599-4.246  GALAXY BIRTH: at 2.599 (L2) the galaxy unfolds from the point (2-frame flash, white at most 55%); shockwave rings at 3.011, 3.422 (L2), 3.834; the camera pulls back, then dollies in while rotating. At 4.246 the core flares to white for 3 frames and the cut happens inside it.
+ 4.246-6.305  PHOTO P1 (Cosmic Cliffs): a slow wide pan with push-in (the quiet awe shot while the music is sparse); pumps on 4.658, 5.070, 5.481; at 5.893 a soft light flare.
+ 6.305-9.188  LIMB build: one continuous scene, push-in 1.00 to 1.10, the sun glow growing.
+   6.305-8.776 RAIN (DOT_COUNT=720 pastel dots, radius about 5.5 px, coloured by their title-target x so the final title is a soft pastel gradient). They fall from above the frame and bounce onto the limb, rolling into a mound. Cumulative spawned: 6.305 1%, 6.717 4%, 7.129 9%, 7.540 22% (L2 burst), 7.952 42%, 8.364 70%, 8.776 100%; spread each batch over its beat. The rain is name-independent (fixed count, fixed seed).
+   8.776-9.188 INHALE: the mound dips 12 px over 6 frames, then every dot springs to its target in NAME's dot-matrix (sample NAME's mask on a jittered grid, bisect the pitch until exactly 720 targets), arriving exactly at 9.188.
+ 9.188-10.835 [H2] DROP on LIMB: at 9.188 (L3) the sun bursts over the limb under a white flash; the dots lock into NAME as a dot-matrix (pop 1.00 to 1.06 to 1.00 over 14 frames, 4-frame chromatic offset). 9.600: the dots swell and fuse into solid white letters (cap height about 14% of H). 10.011: TAIL fades in below, rising 8 px. Atmosphere and stars pulse on every beat.
+10.835-12.482 PHOTO BARRAGE, one photo per beat, each with a fast push-in 1.00 to 1.10 and a bloom pump: 10.835 (L2) P8 Saturn / 11.247 P2 Pillars / 11.658 P3 Sombrero / 12.070 P4 deep field. During the 8 frames before 12.482 everything collapses into ONE point of light.
+12.482-14.129 DOTS-LABELS LABELS_A (quick): L3 at 12.482 labels and dot field cut in over DEEP, columns flow at 12.894 and 13.306, collapse at 13.717 into one POINT BLUE point.
+14.129-17.424 [H3 from 15.365] DOTS-LABELS LABELS_B with the digit-drum: L3 at 14.129 cut in (drum spinning), columns flow at 14.541, 14.953, 15.365 while the drum decelerates (a tick on every beat). At 15.776 (L3) all particles converge into ONE blue point beside the right label, the drum locks on the final digit, and a thin shockwave ring expands from the point. Pulses at 16.188, 16.600; at 17.012 (L2) the point swells into a gold-white bloom that fills the frame.
+17.424-22.365 MONTAGE, one cut every 2 beats, name-free (no text): 17.424 (L2) GALAXY, dolly in and rotate / 18.248 PHOTO P7 (Europe at night), slow push with twinkling city lights / 19.071 ORBIT, the gold orb sweeps a full arc / 19.895 PHOTO P5 (ISS sunrise), the sun burst grows / 20.718 (L2) POINT-WHITE HALFTONE wave with a POINT BLUE flash (the first white cut) / 21.542 PHOTO P6 (limb with crescent moon).
+22.365-24.012 MONTAGE, one cut per beat: 22.365 (L2) DEEP, the white-gold point swells to a disc of about 60% of H over 4 frames / 22.777 it splits into three glowing dots that bounce in sequence (4 frames apart) / 23.189 POINT-WHITE CONFETTI, pastel dots burst on white (second white cut) / 23.601 POINT-WHITE DOT, one small black dot alone (radius about 2.5% of H), a held breath.
+24.012-27.000 [H4] CLOSING on LIMB: on L3 at 24.012 the hard cut from white to the dark limb scene is the biggest contrast hit of the video; the dot bursts into pastel confetti and NAME appears in white (cap height about 11% of H, centred slightly above the middle, scale 0.92 to 1.0, 3% overshoot). 24.424: a POINT BLUE point settles under the text. 24.836: TAIL fades in smaller below it. Pulses at 25.247, 25.659 (L2), 26.071. At 26.483 the letters break into dust that flows into the centre while the planet sinks out of frame; from 26.800 to 27.000 the frame is exactly frame 0 (DEEP with the single point, watermark) so the video loops seamlessly. Hold the last frame; no fade to black or white.
+Priority if time is short: keep the four hero moments perfect, simplify the montage by reusing generators, never drop a beat-synced event.
+
+SFX (written from your own hits.json built from the grid and the physics events; I add music later and raise the SFX by 4 dB, so keep it sparse and low)
+- Every cut: a soft air tick (band-passed noise 1-5 kHz, 30 ms, about -34 dBFS). Level 1 beat: a soft "tok" (sine 700 to 420 Hz, 50 ms, about -30 dBFS). Level 2: tok plus a low thump (70 Hz, 120 ms, about -24 dBFS). Level 3: thump (60 Hz, 200 ms) plus a soft air rustle (180 ms), about -20 dBFS, and a 0.35 s reversed-noise swell ending exactly on the hit.
+- Hook 0.952: a soft "thock" (150 Hz, 80 ms) and a short "shhk". Galaxy birth 2.599-4.246: a warm low swell (110 Hz plus 165 Hz, about -26 dBFS) with a soft shimmer on each shockwave ring. Photo cuts: only the air tick and the beat toks; the Cosmic Cliffs shot gets a very quiet airy pad (-34 dBFS).
+- RAIN: one soft pitched tick per audible impact (900-2200 Hz, 10 ms, about -38 dBFS, panned by x), at most 3 per 40 ms window. A 0.8 s reversed-noise riser from 8.364 to 9.188 rising from -34 to -26 dBFS.
+- DROP 9.188: a sub-boom (45 Hz, 350 ms, about -16 dBFS peak) plus a 250 ms air rustle and a bright 3-note sparkle (-30 dBFS). 9.600: a soft low "whomp" (200 to 90 Hz sweep, 200 ms, -24 dBFS).
+- Barrage 10.835-12.070: a tok on every flash with its pitch stepping up by a whole tone each beat. Digit-drum 14.129-15.776: ticks that slow with the drum (-34 dBFS); a rising blip sweep 300 to 1200 Hz over 250 ms into the lock; lock at 15.776 a clean "clack" (3 kHz click 20 ms plus 80 Hz thump, about -20 dBFS) with a soft low "thoom" for the shockwave ring.
+- Dot bursts and collapses (13.717, 24.012): a rising blip sweep 300 to 1200 Hz over 250 ms then a clean tok; confetti gets a light sparkle (-34 dBFS). Closing: a warm low swell (110 Hz plus 165 Hz, 1.2 s, about -22 dBFS) under 24.012, afterwards only toks; at 26.483 a soft descending blip, then near silence.
+- True peak at most -14 dBFS, slight stereo spread, no reverb tail over 400 ms. The audio track must be exactly 27.000 s (apad/trim) and end quiet.
+
+RENAME SAFETY (OpenAI may announce a different name; I must swap it within minutes)
+All name-bearing text comes from the constants. Name-bearing frame ranges are ONLY: 0.952-2.599, 8.776-10.835, 12.482-17.424, 24.012-27.000. Everything else (including the whole rain 6.305-8.776, all photos, the galaxy and the montage) must be name-independent. drive.cjs must accept --from and --to frame numbers and write one segment file per range so I can re-render only those ranges and re-encode once. Put a RENAME section in README.md with the exact commands and frame ranges.
+
+ENCODING
+libx264 -preset slow -crf 16 -pix_fmt yuv420p, bt709 tags, -maxrate 40M -bufsize 80M, -movflags +faststart. Audio AAC 192k, 48 kHz, stereo. The video must be 27.000 s (1620 frames), at most about 150 MB.
+Timing guard: render 20 frames of the heaviest scene (galaxy or a photo with bloom, parallax and 8 sub-frames) and time them. If the projected full render exceeds 45 minutes, first lower supersampling, then the sub-frame counts outside the hero moments, and only then switch to FPS=30 (NF=810); say so in the report.
+
+QA (one pass, no loops)
+1. ffprobe: 1920x1080, correct fps, duration 27.000 s (+-1 frame), audio 48 kHz stereo 27.000 s. Decode the whole file with ffmpeg -v error -f null - and confirm it is clean.
+2. ONE contact sheet (6x5 tiles, about 480 px wide each): the first frame of every scene and cut, the four hero moments' key frames (the 1.4 s title, the 9.188 lock, the 15.776 digit-lock, the closing title) and the last frame. Look at it. Check the timeline, readable text, watermark contrast, no empty-looking frame, round dots, clean edges, no banding in dark gradients, photo grade consistent.
+3. Loop check: the mean absolute pixel difference between frame 0 and the last frame must be under 1%.
+4. Fix only the affected scenes by re-rendering only their frames, then re-encode once.
+
+DELIVERABLES
+1. gpt63_astra_is_here_1920x1080_60fps_sfx.mp4 (or _30fps_ if the timing guard fired)
+2. hits.json
+3. contact_sheet.jpg
+4. gpt63-is-here-v3-source.zip with the render code, drive.cjs, shell and python scripts, sfx.py, hits.json, README.md (with the RENAME section and a PHOTOS section listing which photo is used where) and prompt.txt (this prompt verbatim). No frames, segments, video, wav files or photos in the zip.
+Then give me a REPORT in this chat only (not in any file): wall-clock time per phase (build, test render, full render, SFX, QA), the total, the measured seconds per frame for each scene type, and the estimated time of a RENAME re-render of the listed ranges. Cost only if a real figure is visible to you, otherwise write "cost: unavailable".

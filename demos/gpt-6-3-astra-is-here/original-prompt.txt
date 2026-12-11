@@ -1,0 +1,102 @@
+TASK
+Build a 27.000 s, 1920x1080, 60 fps, beat-synced fan video "GPT-6.3 Astra is here". I will post it as a quote reaction under an official announcement, so it must: (1) say what it is within 1 second, (2) work with the sound OFF, (3) contain a few hero moments that people replay, (4) loop seamlessly. The audio you deliver is SFX-only: I add the music myself afterwards, so the SFX must be sparse and soft. Everything is procedural: WebGL2 / Canvas2D in headless Chrome, a deterministic renderFrame(t) (seeded PRNG with SEED=63, no Date.now, no unseeded Math.random), frames piped to ffmpeg libx264. If this chat still has the earlier GPT-6.3 Astra pipeline (render.html, drive.cjs, rawseg.sh, encseg.sh, sfx.py), reuse its structure; otherwise build it fresh. I am on a limited plan: be efficient, deliver only what is listed below, and never re-render the whole video for a small fix.
+
+QUALITY BAR
+It must look hand-animated by a motion designer, not like a code demo. Apply to every scene:
+- Motion: every big move has anticipation (a 3-6 frame pull-back), overshoot (4-8%) and a settle. Use named easings (outCubic, outBack, inOutCubic); nothing moves linearly except slow drifts. Stagger multi-element entrances by 2-4 frames. Slow camera push-in 1.00 to 1.04 per scene plus 2-3 px/s drift.
+- Light: bloom (threshold plus 2-3 blur levels) on the navy, portal and limb scenes only; soft contact shadows on the white and graph-paper scenes; a 1-2 px chromatic offset for 4 frames on level-3 hits only.
+- Motion blur: temporal supersampling, 4 sub-frames over a 180 degree shutter, on the 6 frames after every cut, burst, snap and digit-lock; 8 sub-frames inside the four hero moments; 1 sample on calm frames.
+- Finish: grain re-seeded at 12 Hz, amplitude at most 1.2%, none on pure white; vignette at most 6%; triangular dither (+-1 LSB) in the final pass so gradients never band.
+- Antialiasing: 2x supersampling (render at 3840x2160, downscale) if the timing guard allows it, otherwise 4x MSAA or analytic edges. Note which in the README.
+- X recompresses video heavily: prefer large bold shapes and strong contrast. Glitter or dust is at most 1,500 particles of 2-5 px, clustered and slow, never full-frame fine noise.
+HERO MOMENTS get most of your effort and the 8 sub-frame blur; other scenes may be simpler: H1 hook 0.952-2.599, H2 drop 8.776-10.835, H3 climax 15.365-17.424, H4 closing 24.012-27.000.
+
+LOOK (any attached images are STYLE REFERENCE ONLY: mood, palette, composition language. Never trace them, never reuse their wording, logos or objects; they do not appear in the video)
+Layer 1, BRAND: the OpenAI visual world as original procedural elements.
+- THE POINT: one black dot on a white page (a cursor, a starting point). It is the thread of the whole video.
+- EMOTIVE POINT: a soft pulsing blue disc (POINT BLUE) that breathes and ripples on the beats.
+- PASTEL DOTS: a black dot that bursts into pastel confetti dots.
+- Halftone dot grids with travelling waves, three bouncing "thinking" dots, clean editorial white pages with a geometric sans.
+Layer 2, KEY ART: four original recipes in the style of a modern AI-launch key art.
+- ORBIT: deep navy (#070D24 to #0B1A3F) with two large tilted elliptical orbit arcs (about -12 degrees) drawn as glitter dust: thousands of tiny sparkling particles, gaussian spread, density tapering at the ends, 4-point twinkles. The upper arc carries a glowing gold orb (radius about 3.2% of H, warm bloom, thin lens streak); the lower arc is silver-blue #9FB4E0. A few white, blue and gold stars.
+- PORTAL: full-frame gradient, cobalt #3F6BFF at top-left through lavender #B7A5FF to warm peach and butter #FFD9A0 at the bottom; a glowing white sun disc at the bottom centre with many soft wedge-shaped light beams fanning out in an arch, concentric soft arch bands; a giant white rounded-bold numeral with a small label above it.
+- OBJECTS: off-white graph paper (#FAFAF8, grid #DAD8D0 every 40 px, stronger every 5 cells), a soft vignette, and 5 original playful glossy flat-3D objects with soft contact shadows and slight tilts: a blue pixel-art cursor arrow, a folded yellow paper plane, a chat bubble with three dots, a mint bar chart of 4 rising bars (no numbers), a small sheet of pastel dot stickers. No crayon, shopping cart, map or pin.
+- LIMB: near-black warm navy scene, a huge dark planet limb across the lower third with a thin gold atmosphere line and rim light, a golden sunrise glow growing at the limb, and "glyph dust": tiny single characters (only 0 1 { } 6 3 and a bullet) 10-14 px, 20-40% opacity, slow parallax drift.
+Palette: WHITE #FAFAF8, BLACK #0D0D0D, POINT BLUE #2F5BFF (soft gradient to #7FA2FF), pastels lavender #CDBDFF, peach #FFCDB2, mint #BDEBD3, sky #BFDFFF, butter #FFF1A8, pink #FFC2D9, gold #FFB84D.
+Mood: minimal, precise, optimistic, a little playful. Motion is crisp and lands exactly on the beat.
+
+HARD RULES
+- All art is original and procedural. No OpenAI, ChatGPT or Sora logo, no blossom mark, no "OpenAI" or "ChatGPT" lettering, no UI replicas. Do not imitate proprietary letterforms: use an installed geometric sans with round dots on i and j (check fc-list, pick the best installed one with at least 4 weights from Light to Bold; no serif).
+- On-screen text is ONLY: "GPT-6", "GPT-6.2", "GPT-6.3", "6.3", "Astra", "GPT-6.3 Astra", "is here", the glyph-dust characters named above, and the watermark. No benchmarks, prices, dates, context sizes, quotes, safety or "AGI" claims. No "fan-made" line on screen (it goes in my post text).
+- Watermark "@dilemma017" bottom-right, about 1.6% of the frame height, about 55% opacity, light or dark automatically for contrast, visible in every frame.
+- 5% safe margins, no clipped text (except intentionally cropped giant numerals). Frame 0 and the last frame are white, never black.
+- Do not ask me questions. Decide small details yourself; if something cannot be done as written, use the closest simple alternative and note it in the report.
+
+CONSTANTS (top of render.html)
+W=1920 H=1080 FPS=60 DUR=27.000 NF=1620 SEED=63 DOT_COUNT=720
+NAME="GPT-6.3 Astra" VERSION="6.3" PRODUCT="Astra" TAIL="is here" USER="@dilemma017"
+LABELS_A=["GPT-6","GPT-6.2"] LABELS_B=["GPT-6.2","GPT-6.3"]
+
+MUSIC GRID (145.7 BPM)
+Beat k is at T(k)=0.128+0.4118*k seconds, k=0..64. frame(t)=round(t*FPS). Snap every cut and hit to its exact frame; nothing may drift more than 1 frame. Offsets written below as "N frames" are relative to the listed time.
+Level 3 (big): k=22 (9.188), 30 (12.482), 34 (14.129), 38 (15.776), 58 (24.012)
+Level 2 (strong): k=6 (2.599), 8 (3.422), 18 (7.540), 26 (10.835), 41 (17.012), 42 (17.424), 50 (20.718), 54 (22.365), 62 (25.659)
+Level 1: every other beat k=0..64.
+Global beat reaction: a 120 ms ease-out pump on every beat (scale +0.8%); level 2 doubles it, level 3 triples it and adds a 2-frame flash: white at 35% on dark scenes, POINT BLUE at 18% on light scenes.
+
+SCENE GENERATORS (7, plus one shared physics module)
+1. POINT-WHITE (white page) with modes: DOT (pulsing black dot, text-cursor blink variant), CONFETTI (dot bursts into 40-70 pastel dots on eased arcs, fading), THINK (three bouncing dots, merge), HALFTONE (black dot grid, radii follow a travelling wave rippling out from the beat), EMOTIVE (POINT BLUE disc with soft inner gradient, edge noise, breathing, concentric ripples on the beats).
+2. TYPE: NAME, the giant cropped numeral "6.3", and the closing title, in the sans, with weight steps on the beats.
+3. DOTS-LABELS: labels left and right, black dots (radius about 16 px) in a loose grid on the left. On each beat a column of dots flows toward the right label in a funnel shape. At the collapse hit all dots converge into ONE dot that settles next to the right label and turns POINT BLUE. In LABELS_B the last digit of the right label is a vertical digit-drum (blurred strip 0-9) that spins fast at the cut-in, decelerates over 4 beats and locks onto VERSION's last digit with a 15% overshoot and a 10-frame settle exactly at the collapse hit.
+4. PORTAL, 5. ORBIT, 6. OBJECTS, 7. LIMB as described in LOOK.
+SHARED DOT PHYSICS module (used by RAIN and CONFETTI): precomputed once with a fixed 240 Hz step into a Float32Array (positions per step, impact events list for the SFX), then sampled and interpolated by renderFrame. Gravity 2400 px/s2, restitution 0.45, circle-circle collisions (use a spatial hash), floor = the curved planet limb in RAIN.
+
+TIMELINE (seconds; every cut exactly on the listed time)
+ 0.000-0.952  POINT-WHITE DOT: one black dot centred (radius about 7% of H). Pulses (+6% scale) at 0.128 and 0.540; during the 6 frames before 0.952 it compresses to 92% (anticipation).
+ 0.952-2.599  [H1] HOOK, TYPE: at 0.952 the dot stretches into a thin horizontal line and a centre-out mask wipe reveals NAME in black, cap height about 14% of H, centred, 5% overshoot. The weight steps Light, Regular, Medium, Bold at 0.952, 1.363, 1.775, 2.187, each with a pump. During the 8 frames before 2.599 the letters collapse into the single black dot.
+ 2.599-4.246  PORTAL: at 2.599 (L2) the dot iris-opens (8 frames, from the frame centre) into the PORTAL. The sun starts as that dot and sinks to the bottom-centre arch over 0.4 s while the beams fan out. Small "Astra" above, giant white "6.3" rising with outBack. Beams pulse at 3.011, 3.422 (L2), 3.834. Hard cut at 4.246.
+ 4.246-9.188  LIMB build, one continuous scene: the planet limb across the lower third, glow growing, push-in 1.00 to 1.10 over the whole scene. At 5.893 the sun breaks the limb (6-frame flare and lens streak).
+   6.305-8.776 RAIN (DOT_COUNT=720 pastel dots, radius about 5.5 px, coloured by their title target x so the final title is a soft pastel gradient). They fall from above the frame and bounce onto the limb, rolling into a mound. Cumulative spawned: 6.305 1%, 6.717 4%, 7.129 9%, 7.540 22% (L2 burst), 7.952 42%, 8.364 70%, 8.776 100%; spread each batch over its beat. This rain is name-independent (fixed count, fixed seed).
+   8.776-9.188 INHALE: the mound dips 12 px over 6 frames, then every dot springs to its target in NAME's dot-matrix (sample NAME's mask on a jittered grid, bisect the pitch until exactly 720 targets), arriving exactly at 9.188.
+ 9.188-10.835 [H2] DROP in ORBIT: at 9.188 (L3) the background switches to ORBIT under a white flash; the dots lock into NAME as a dot-matrix (pop 1.00 to 1.06 to 1.00 over 14 frames, 4-frame chromatic offset). 9.600: the dots swell and fuse into solid white bold letters (cap height about 14% of H). 10.011: TAIL fades in below, rising 8 px. The orbit glitter pulses on every beat; the gold orb travels along the upper arc through the whole scene.
+10.835-11.658 OBJECTS flash: cut in at 10.835 (L2), objects pop in staggered by 3 frames (outBack); at 11.247 the chat-bubble dots bounce and the cursor clicks.
+11.658-12.482 TYPE: one giant bold "6.3" cropped by the frame edges, black on white, offset and weight step at 11.658 and 12.070; during the 8 frames before 12.482 it collapses into one black dot.
+12.482-14.129 DOTS-LABELS LABELS_A (quick): L3 at 12.482 labels and dot grid cut in on white, columns flow at 12.894 and 13.306, collapse at 13.717 into one blue dot.
+14.129-17.424 [H3 from 15.365] DOTS-LABELS LABELS_B with the digit-drum: L3 at 14.129 cut in (drum spinning), columns flow at 14.541, 14.953, 15.365 while the drum decelerates (a tick on every beat). At 15.776 (L3) all dots converge into ONE blue dot beside the right label and the drum locks (overshoot, settle) on the final digit. Pulses at 16.188, 16.600; at 17.012 (L2) the blue dot swells to fill the frame.
+17.424-22.365 MONTAGE, one cut every 2 beats, name-free scenes only (no text): 17.424 ORBIT (L2): the gold orb sweeps a full arc / 18.248 PORTAL rotated 25 degrees, sun top-right, beams sweeping, no numeral / 19.071 OBJECTS, second layout, the bars grow at 19.483 / 19.895 LIMB with the sun fully broken, strong gold bloom, denser glyph dust / 20.718 HALFTONE wave with a POINT BLUE flash (L2) / 21.542 EMOTIVE disc, big, ripple at 21.953.
+22.365-24.012 MONTAGE, one cut per beat: 22.365 (L2) the black Point swells to a disc of about 60% of H over 4 frames (never full-frame, no black-white strobe) / 22.777 it splits into three dots that bounce in sequence (4 frames apart) / 23.189 pastel confetti on white / 23.601 one small black dot alone (radius about 2.5% of H), a held breath.
+24.012-27.000 [H4] CLOSING, TYPE: on L3 at 24.012 the dot bursts into confetti dots and NAME appears in black, cap height about 11% of H, centred slightly above the middle (scale 0.92 to 1.0, 3% overshoot). 24.424: a POINT BLUE dot settles under the text. 24.836: TAIL fades in smaller below it. Pulses at 25.247, 25.659 (L2), 26.071. At 26.483 the letters break into dots that flow along curves into the centre, the blue dot turns black, and from 26.800 to 27.000 the frame is exactly the frame-0 layout (one black dot, centred, same size, white page, watermark) so the video loops seamlessly. Hold the last frame; no fade to black.
+Priority if time is short: keep the four hero moments perfect, simplify the montage by reusing generators, never drop a beat-synced event.
+
+SFX (written from your own hits.json built from the grid and the physics events; I add music later and I raise the SFX by 4 dB, so keep it sparse and low)
+- Every cut: a soft air tick (band-passed noise 1-5 kHz, 30 ms, about -34 dBFS).
+- Level 1 beat: a soft "tok" (sine 700 to 420 Hz, 50 ms, about -30 dBFS).
+- Level 2: tok plus a low thump (70 Hz, 120 ms, about -24 dBFS).
+- Level 3: thump (60 Hz, 200 ms) plus a soft air rustle (noise, 180 ms), about -20 dBFS, and a 0.35 s reversed-noise swell ending exactly on the hit.
+- Hook 0.952: a soft "thock" (150 Hz, 80 ms) plus a short "shhk" for the line stretch. Iris at 2.599: a pop (sine 300 to 900 Hz, 60 ms).
+- RAIN: one soft pitched tick per audible impact (900-2200 Hz, 10 ms, about -38 dBFS, panned by x position), at most 3 per 40 ms window so it never turns into mush. A 0.8 s reversed-noise riser from 8.364 to 9.188 rising from -34 to -26 dBFS.
+- DROP 9.188: a sub-boom (45 Hz sine, 350 ms, about -16 dBFS peak) plus a 250 ms air rustle and a bright 3-note sparkle (high, -30 dBFS). 9.600: a soft low "whomp" (200 to 90 Hz sweep, 200 ms, -24 dBFS) as the dots fuse.
+- Digit-drum 14.129-15.776: ticks that slow down with the drum (a tick -34 dBFS). Lock at 15.776: a clean "clack" (3 kHz click 20 ms plus 80 Hz thump), about -20 dBFS, plus a rising blip sweep 300 to 1200 Hz over 250 ms before it.
+- Dot bursts and collapses (13.717, 24.012): a rising blip sweep 300 to 1200 Hz over 250 ms then a clean tok; confetti gets a light sparkle (about -34 dBFS).
+- Closing: a warm low swell (110 Hz plus 165 Hz sines, 1.2 s, about -22 dBFS) under 24.012, afterwards only toks on the beats. At 26.483 a soft descending blip as the letters flow into the dot, then near silence.
+- True peak at most -14 dBFS, slight stereo spread, no reverb tail over 400 ms. The audio track must be exactly 27.000 s (apad/trim) and end quiet.
+
+RENAME SAFETY (OpenAI may announce a different name; I will need to swap it within minutes)
+All name-bearing text comes from the constants. Name-bearing frame ranges are ONLY: 0.952-2.599, 2.599-4.246, 8.776-10.835, 11.658-12.482, 12.482-17.424, 24.012-27.000. Everything else (including the whole rain 6.305-8.776 and the montage 17.424-24.012) must be name-independent. drive.cjs must accept --from and --to frame numbers and write one segment file per range so I can re-render only those ranges and re-encode once. Put a RENAME section in README.md with the exact commands and the frame ranges.
+
+ENCODING
+libx264 -preset slow -crf 16 -pix_fmt yuv420p, bt709 tags, -maxrate 40M -bufsize 80M, -movflags +faststart. Audio AAC 192k, 48 kHz, stereo. The video must be 27.000 s (1620 frames) and at most about 150 MB.
+Timing guard: render 20 frames of a heavy scene (ORBIT with bloom and blur) and time them. If the projected full render takes more than 45 minutes, first drop supersampling to 4x MSAA, then if still over, switch to FPS=30 (NF=810), and say so in the report.
+
+QA (one pass, no loops)
+1. ffprobe: 1920x1080, correct fps, duration 27.000 s (+-1 frame), audio 48 kHz stereo 27.000 s. Decode the whole file with ffmpeg -v error -f null - and confirm it is clean.
+2. ONE contact sheet (6x4 tiles, about 480 px wide each): the first frame of every scene and cut, plus the four hero moments' key frames (0.952+1.4 s title, the 9.188 lock, the 15.776 digit-lock, the closing title) and the last frame. Look at it. Check the timeline, readable text, watermark contrast on white and navy, round dots, clean edges, no banding in the portal and navy gradients.
+3. Loop check: compute the mean absolute pixel difference between frame 0 and the last frame (must be under 1%).
+4. Fix only the affected scenes by re-rendering only their frames, then re-encode once.
+
+DELIVERABLES
+1. gpt63_astra_is_here_1920x1080_60fps_sfx.mp4 (or _30fps_ if the timing guard fired)
+2. hits.json
+3. contact_sheet.jpg
+4. gpt63-is-here-source.zip with render.html, drive.cjs, the shell and python scripts, sfx.py, hits.json, README.md (with the RENAME section) and prompt.txt (this prompt verbatim). No frames, segments, video or wav files in the zip.
+Then give me a REPORT in this chat only (not in any file): wall-clock time per phase (build, test render, full render, SFX, QA), the total, the measured seconds per frame for each scene type, and the estimated time of a RENAME re-render of the listed ranges. Cost only if a real figure is visible to you, otherwise write "cost: unavailable".
