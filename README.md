@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [One Shot Rally](demos/one-shot-rally/)
+
+[![A red rally car drifting through a snowy hairpin at Kallen Pass](demos/one-shot-rally/preview.jpg)](demos/one-shot-rally/)
+
+One corner, one photo per run. See what happens when you press the shutter 200 ms late. [Download the game](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/one-shot-rally/one-shot-rally.zip) · [Watch the 12-second film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/one-shot-rally/apex-cut.mp4) · [Read the prompt](demos/one-shot-rally/prompt.txt)
+
 ### [GPT-6.3 Astra · Fan Teaser](demos/gpt-6-3-astra-fan-teaser/)
 
 [![The GPT-6.3 Astra title above a planet at sunrise](demos/gpt-6-3-astra-fan-teaser/preview.jpg)](demos/gpt-6-3-astra-fan-teaser/)
