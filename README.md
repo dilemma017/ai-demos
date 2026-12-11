@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Prism Fold](demos/prism-fold/)
+
+[![Chrome rods and iridescent plates in a dark studio](demos/prism-fold/preview.jpg)](demos/prism-fold/)
+
+Hundreds of chrome rods and iridescent fins snap into new shapes on every kick drum of a self-composed 30-second track. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/prism-fold/prism-fold.mp4) · [Read the prompt](demos/prism-fold/prompt.txt) · [Open the source](demos/prism-fold/index.html)
+
 ### [GPT-6.3 Astra Is Here](demos/gpt-6-3-astra-is-here/)
 
 [![The opening title in a violet starfield](demos/gpt-6-3-astra-is-here/preview.jpg)](demos/gpt-6-3-astra-is-here/)

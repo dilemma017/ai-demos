@@ -1,0 +1,20 @@
+Build a 30-second audiovisual piece: an abstract kinetic sculpture made of hundreds of thin metallic rods and floating geometric plates, choreographed to an original electronic track you compose in Web Audio (120 BPM, 15 bars).
+- Every kick drum hit makes the structure snap into a new formation; hi-hats create shimmering ripples; a bass drop at 16 s explodes the sculpture outward and reassembles it into a larger, more complex form.
+- Visuals must be tightly locked to the audio clock (derive all timing from the AudioContext time, not frame counts), so sync never drifts.
+- Look: dark studio, chrome and iridescent materials, one strong key light, cinematic camera moves that also cut on the beat.
+- The first beat lands within 0.5 s of start, so the hook is immediate. End with a clean final hit and a 1 s hold.
+- Avoid overused motifs (no jellyfish, lanterns, lighthouses, records, galaxies).
+
+--- REQUIREMENTS ---
+Output: one self-contained index.html (CDN imports allowed, no build step).
+Canvas: exactly 1920x1080, 16:9, no visible UI, no text overlays unless stated.
+Playback: a single "click to start" screen (needed for audio), then the piece plays automatically and identically every run. Press R to restart from frame 0.
+Audio: generate all music and sound effects yourself with the Web Audio API (no external audio files, no copyrighted melodies). Route everything through one master bus with a compressor/limiter. Target peaks around -3 dBFS so it is neither too quiet nor too loud; keep SFX and music balanced.
+Performance: steady 60 fps on a normal laptop in Chrome.
+Verification: render ONE contact-sheet image of 6-8 key frames and check it instead of taking separate screenshots. For any later fix, edit only the affected parts of the file; do not rewrite the whole file.
+Final report (in chat, never in the video):
+- total build time from first build to last fix, in minutes, and number of fix rounds
+- token usage (input / cached input / output) if you can see it; if you cannot, say so plainly and do not estimate
+- the model name and reasoning effort used
+- Work fully autonomously: do not ask clarifying questions. Budget about 15 minutes of work; prefer a polished smaller scope over an unfinished big one. Do not add features that were not asked for.
+- In the final report also give the start and end clock time of the run.
