@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Sixteen Swallows](demos/sixteen-swallows/)
+
+[![One brass swallow in the viewing hood and a row of fixed wing poses behind it](demos/sixteen-swallows/preview.jpg)](demos/sixteen-swallows/)
+
+One bird appears to fly as sixteen brass swallows turn past a viewing hood. [Try the sculpture](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/sixteen-swallows/sixteen-swallows.zip) · [Watch the 22-second film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/sixteen-swallows/gallery.mp4) · [Read the prompt](demos/sixteen-swallows/prompt.txt)
+
 ### [One Shot Rally](demos/one-shot-rally/)
 
 [![A red rally car drifting through a snowy hairpin at Kallen Pass](demos/one-shot-rally/preview.jpg)](demos/one-shot-rally/)
