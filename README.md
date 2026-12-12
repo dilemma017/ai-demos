@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [The 12 Days Machine · Day 1](demos/the-12-days-machine-day-01/)
+
+[![A wooden partridge playing three pear-shaped bells on a Christmas music box](demos/the-12-days-machine-day-01/preview.jpg)](demos/the-12-days-machine-day-01/)
+
+I built a Christmas music box with GPT-6.3 Astra. A brass cam tips the bird's beak as the branch turns to bring each bell into place. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/the-12-days-machine-day-01/day-01.mp4) · [Read the prompt](demos/the-12-days-machine-day-01/prompt.txt) · [Open the source](demos/the-12-days-machine-day-01/src/)
+
 ### [Rainy Night Market](demos/rainy-night-market/)
 
 [![Two neon market streets reflected in the rain](demos/rainy-night-market/preview.jpg)](demos/rainy-night-market/)

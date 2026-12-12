@@ -1,0 +1,41 @@
+THE 12 DAYS MACHINE · DAY 1
+A partridge in a pear tree
+
+This was a multi-step build with GPT-6.3 Astra in Codex. The original creative instructions were written in Hungarian and supplied through a production message and project briefs. The English version below is a translation for readers. The original excerpts follow it. Local setup, coordination instructions and later scenes are omitted.
+
+ENGLISH
+
+Focus on fine details, bright storybook close-ups and a mechanism that really makes music.
+
+Start close enough to touch the beak and the first pear bell. The bird strikes. A highlight travels across the swinging pear and a leaf trembles in its wake. From the side, reveal the brass cam under the belly that tips the neck. As the camera pulls back, show the plump silhouette of the partridge, the entire branch and the pears of different sizes. The tree brings a different bell up to the beak for different notes of the tune. After the last note the bird bows slightly. On the right, the shadow of an unfamiliar two-seat swing starts to move.
+
+Use bright, festive macro shots. Honey-colored light brushes the painted limewood, with slight wear on the edges of the brass, off-white enamel, deep fir-green leaves and cranberry-red accents. Outside, snow-blue dusk, warm windows and slow snowfall. Indoors, keep the figure distinct from the background. The snow should fall beyond the glass.
+
+Show a clear movement and its effect within the first second. Even with the sound off, the viewer should be able to tell what made the pear move. Leave out opening title cards and labels for the model, cost or build time. Avoid the old dark look and distant opening.
+
+Give the tiny mechanisms weight. A spring tightens, a cam lifts, a lever tips, the instrument sounds and its suspension rebounds. Make at least one full sequence easy to follow in a single close-up. The birds' silhouettes, posture, eyes, beaks, layers of wing feathers and mechanical joints should hold up close to the camera.
+
+Use a close-up and then a sideways camera move to show how two details are connected. Emphasize one main movement at a time.
+
+Create the music using the recognizable melody of The Twelve Days of Christmas with your own timbres. Keep the mechanism quietly audible.
+
+ORIGINAL HUNGARIAN EXCERPTS
+
+Production message
+A finom részleteket, világos mesebeli makrót és valóban muzsikáló szerkezetet tartsd szem előtt.
+
+EPISODES.md
+**01 · Egy fogoly a körtefán.** A csőr és az első körteharang már az első képkockán karnyújtásnyira van. A madár lecsap, a fény végigfut a meglendülő körtén, egy levél utána rezeg. Oldalról kiderül, hogy a has alatti rézbütyök billenti a nyakat. A távolodó kamera megmutatja a jellegzetes, tömzsi fogolymadarat, a teljes ágat és a különböző méretű körtéket. A fa a dallam hangjaira más-más harangot emel a csőr elé. Az utolsó hang után a madár enyhén meghajol. Jobbra megmozdul egy idegen, páros hinta árnyéka.
+
+CREATIVE-DIRECTION.md
+- Világos, ünnepi makrófelvételek. Mézszínű fény simítja a festett hársfát, apró élkopás a sárgarézen, törtfehér zománc, mély fenyőzöld levél és áfonyapiros részlet. Kint hókék alkony, meleg ablakok és lassú hóesés. Bent a figura élesen váljon el a háttértől. A hó az üvegen túl hulljon.
+
+- Már az első másodpercben látszódjon egy érthető mozdulat és következménye. A néző hang nélkül is találja ki, mitől rezdült meg a körte. Sem bevezető címkártya, sem modell-, ár- vagy időfelirat. A régi sötét látvány és a távoli nyitás kerülendő.
+
+- Az apró szerkezeteknek legyen súlya. Megfeszül a rugó, emel a bütyök, billen a kar, megszólal a hangszer, visszarezdül a felfüggesztés. Egyetlen közeliben is követhető legyen legalább egy ilyen teljes folyamat. A madarak sziluettje, testtartása, szeme, csőre, szárnyrétegei és mechanikus csuklói közelről is állják meg a helyüket.
+
+- Közeli, majd egy oldalirányú kameramozgás mutassa meg, hogyan függ össze két részlet. Egyetlen fő mozdulat kapjon hangsúlyt egyszerre.
+
+- A zenét a The Twelve Days of Christmas felismerhető dallamára saját hangszínekkel készítsük.
+
+A mechanika halkan hallható maradjon.

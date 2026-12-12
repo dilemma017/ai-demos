@@ -1,0 +1,19 @@
+{
+  "name": "the-12-days-machine-day-01",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "still": "node src/render.cjs still 1 Preview 1280 584",
+    "music": "node src/music.mjs 1 Partridge",
+    "render": "node src/render.cjs movie 1 Partridge 3840",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "three": "0.170.0",
+    "puppeteer-core": "23.11.1",
+    "ws": "8.23.1"
+  }
+}
