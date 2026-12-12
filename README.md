@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Little Orbit](demos/little-orbit/)
+
+[![The voxel planet in daylight with its clouds and villages](demos/little-orbit/preview.jpg)](demos/little-orbit/)
+
+GPT-6.3 Astra built a voxel village, then pulled the camera out to a tiny planet and let night fall. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/little-orbit/little-orbit.mp4) · [Open the source](demos/little-orbit/index.html)
+
 ### [Prism Fold](demos/prism-fold/)
 
 [![Chrome rods and iridescent plates in a dark studio](demos/prism-fold/preview.jpg)](demos/prism-fold/)
