@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Rainy Night Market](demos/rainy-night-market/)
+
+[![Two neon market streets reflected in the rain](demos/rainy-night-market/preview.jpg)](demos/rainy-night-market/)
+
+GPT-6.3 Astra and Gemini 4 Neon take the same camera route from a sizzling grill to a view above the umbrellas. [Watch the comparison](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/rainy-night-market/comparison.mp4) · [Read the prompt](demos/rainy-night-market/prompt.txt)
+
 ### [Little Orbit](demos/little-orbit/)
 
 [![The voxel planet in daylight with its clouds and villages](demos/little-orbit/preview.jpg)](demos/little-orbit/)
