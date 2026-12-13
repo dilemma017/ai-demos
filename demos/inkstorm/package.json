@@ -1,0 +1,14 @@
+{
+  "name": "inkstorm",
+  "private": true,
+  "scripts": {
+    "still": "node src/render.cjs 1280 7.68",
+    "music": "node src/score.cjs",
+    "render": "node src/render.cjs final",
+    "tag": "node src/tag.cjs",
+    "check": "node src/verify.cjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "23.11.1"
+  }
+}

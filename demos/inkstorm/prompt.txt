@@ -1,0 +1,19 @@
+INKSTORM
+
+Made with GPT 6.3 Astra in Codex. The original Hungarian creative instructions follow the English translation. Personal details, local paths and workflow instructions are omitted.
+
+ENGLISH
+
+Leave out behind the scenes footage, explanations, tutorials, branding, title cards, captions, model names and pricing. Make the action cinematic and original, striking from the first second, clear on a phone and built around a memorable twist. Write original code, draw the graphics and synthesize sounds that follow the movement, with subtle music. Take the time to refine the details.
+
+A hand-drawn stroke of ink comes to life at once. A long, original Eastern dragon with a white mane and red eyes bursts out of a rolling black sea, coils around the rocks, then dives back down in front of a red sun. Its scales, antlers, claws and whiskers move together with the drifting mist and splashes of ink in the foreground. Each gesture should feel like calligraphy and the supple movement of a living creature at the same time. Use bold black, white and red, with bristly brushstrokes that vary in thickness. Animate the drawing itself instead of moving a still image.
+
+Aim for about 10 to 20 seconds, adjusting as needed. Render at native 3840 × 2160 with 60 distinct frames per second. Use H.264 yuv420p BT.709 MP4 with a quiet start and about −30 LUFS.
+
+ORIGINAL HUNGARIAN
+
+Nincs werk, magyarázat, tutorial, márka, címkártya, felirat, modell- vagy áradat. Az első másodperctől mutatós, telefonon érthető, eredeti, filmes akció és emlékezetes fordulat legyen. Eredeti kód, saját grafika és szintetizált, mozdulatokhoz illő hang, finom zene. Szánj időt a valódi részletekre és a javításra.
+
+Egy kézzel húzott tusvonal azonnal életre kel. A hullámzó fekete tengerből egy hosszú, fehér sörényű, vörös szemű eredeti keleti sárkány robban ki, feltekeredik a sziklák körül, majd a vörös napkorong előtt merül vissza. A pikkelyek, az agancs, karmok, bajusz, sodródó köd és az előtér tusfröccsenései együtt mozognak. Ugyanaz a mozdulat egyszerre kalligráfia és hihető, hajlékony állati gesztus. Merész fekete-fehér vörös színvilág, vastag-vékony, szálkás, valódi ecsetnyomok, nem egy mozgó állókép.
+
+Kb. 10–20 mp, igény szerint adaptáld. Natív 3840 × 2160 60 valódi fps, H.264 yuv420p BT.709 MP4, halk indulás, kb. −30 LUFS.

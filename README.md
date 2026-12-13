@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Inkstorm](demos/inkstorm/)
+
+[![A white-maned ink dragon rising above black waves in front of a red sun](demos/inkstorm/preview.jpg)](demos/inkstorm/)
+
+I made an ink dragon with GPT 6.3 Astra. It coils around the rocks and plays alongside the flute three times in 12 seconds. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/inkstorm/inkstorm.mp4) · [Read the prompt](demos/inkstorm/prompt.txt) · [Open the source](demos/inkstorm/src/)
+
 ### [Moonlit Regatta](demos/moonlit-regatta/)
 
 [![Red sails climbing a moonlit waterfall toward a floating harbor](demos/moonlit-regatta/preview.jpg)](demos/moonlit-regatta/)
