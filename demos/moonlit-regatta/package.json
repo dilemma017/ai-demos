@@ -1,0 +1,14 @@
+{
+  "name": "moonlit-regatta",
+  "private": true,
+  "scripts": {
+    "still": "node src/render.cjs 1280 592",
+    "music": "node src/music.cjs",
+    "render": "node src/render.cjs final",
+    "tag": "node src/tag.cjs",
+    "check": "node src/check.cjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "23.11.1"
+  }
+}

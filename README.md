@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Moonlit Regatta](demos/moonlit-regatta/)
+
+[![Red sails climbing a moonlit waterfall toward a floating harbor](demos/moonlit-regatta/preview.jpg)](demos/moonlit-regatta/)
+
+I made a fleet of mail boats race up a waterfall with GPT 6.3 Astra. JavaScript draws the waves and turns filtered noise into the sound of the surf. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/moonlit-regatta/moonlit-regatta.mp4) · [Read the prompt](demos/moonlit-regatta/prompt.txt) · [Open the source](demos/moonlit-regatta/src/)
+
 ### [The 12 Days Machine · Day 1](demos/the-12-days-machine-day-01/)
 
 [![A wooden partridge playing three pear-shaped bells on a Christmas music box](demos/the-12-days-machine-day-01/preview.jpg)](demos/the-12-days-machine-day-01/)

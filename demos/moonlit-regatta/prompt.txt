@@ -1,0 +1,19 @@
+MOONLIT REGATTA
+
+Made with GPT 6.3 Astra in Codex. The original Hungarian creative prompt is below the English translation. Personal details, local paths and workflow instructions are omitted.
+
+ENGLISH
+
+Leave out behind the scenes footage, explanations, tutorials, branding, title cards, captions, model names and pricing. Make the action cinematic and original, striking from the first second, clear on a phone and built around a memorable twist. Write original code, draw the graphics and synthesize sounds that follow the movement, with subtle music. Take the time to refine the details.
+
+Create a detailed, original woodblock print in motion at night. Dozens of slender mail boats with red sails race through the waves. Up close on the lead boat, show wet ropes, the strain on the mast, a curved bow, intricate deck lanterns and the hull leaning into gusts. As the fleet spreads out, the reflection of a giant golden moon reveals that the boats are sailing up a waterfall running in reverse, all the way to a harbor suspended high above them. Use rich, curved lines like hand carving, a soft halo, midnight blue, silver and vermilion inks, lively water and light breaking through. Create original symbols without copying an existing image. Use CPU software rendering for the previews and the final film.
+
+Aim for about 10 to 20 seconds. For detailed 3D or continuous drawn animation, render at native 3840 × 2160 with 60 distinct frames per second. For pixel art, preserve the native pixel grid. Use H.264 yuv420p BT.709 MP4 with a quiet start and about −30 LUFS.
+
+ORIGINAL HUNGARIAN
+
+Nincs werk, magyarázat, tutorial, márka, címkártya, felirat, modell- vagy áradat. Az első másodperctől mutatós, telefonon érthető, eredeti, filmes akció és emlékezetes fordulat legyen. Eredeti kód, saját grafika és szintetizált, mozdulatokhoz illő hang, finom zene. Szánj időt a valódi részletekre és a javításra.
+
+Éjszakai, eredeti, aprólékos mozgó fametszet. Több tucat karcsú, vörös vitorlás postabárka versenyez a hullámok közt. Közel az első hajóhoz a vizes kötelek, az árbóc feszülése, íves hajóorr, kidolgozott fedélzeti lámpások és dőlés a széllökésekben. Ahogy szétnyílik a flotta, az óriási arany hold tükröződésében egyszerre látható, hogy az összes hajó felfelé vitorlázik egy megforduló vízesésen, egészen a magasban lógó kikötőig. Gazdag, kézzel metszett, ívelt vonalak, finom glória, éjkék–ezüst–cinóber nyomdafesték, élő víz, áttörő fény. Saját ikonográfia, konkrét létező kép másolása nélkül. CPU-s szoftveres rajzolást használj, az előnézetben is.
+
+Kb. 10–20 mp, igény szerint adaptáld. Részletgazdag 3D-nél és folyamatos rajzanimációnál natív 3840 × 2160 60 valódi fps, pixel artnál a saját tiszta pixelrácsod, H.264 yuv420p BT.709 MP4, halk indulás, kb. −30 LUFS.
