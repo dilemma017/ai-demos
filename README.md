@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Cathedral of Tides](demos/cathedral-of-tides/)
+
+[![A manta ray and silver fish in front of a glowing rose window](demos/cathedral-of-tides/preview.jpg)](demos/cathedral-of-tides/)
+
+I made a sunken cathedral with GPT 6.3 Astra. A school of 373 fish parts as a giant manta ray swims through the colors of the stained glass. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/cathedral-of-tides/cathedral-of-tides.mp4) · [Read the prompt](demos/cathedral-of-tides/prompt.txt) · [Open the source](demos/cathedral-of-tides/src/)
+
 ### [Foxfire](demos/foxfire/)
 
 [![An orange fox leaps over its reflection in a blue bamboo forest](demos/foxfire/preview.jpg)](demos/foxfire/)

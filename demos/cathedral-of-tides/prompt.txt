@@ -1,0 +1,19 @@
+CATHEDRAL OF TIDES
+
+Made with GPT 6.3 Astra in Codex. The original Hungarian creative brief follows the English translation. Personal details and internal workflow instructions are omitted.
+
+ENGLISH
+
+Leave out behind the scenes footage, explanations, tutorials, branding, title cards, captions, model names and pricing. Make the action cinematic and original, striking from the first second, clear on a phone and built around a memorable twist. Write original code, draw the graphics and synthesize sounds that follow the movement, with subtle music. Take the time to refine the details.
+
+The camera dives through sunlight refracted by stained glass in the nave of a sunken Gothic cathedral. A school of silver fish scatters to reveal a lifelike giant manta ray gliding majestically between the columns. As it passes overhead, the shifting colors of the intricate rose window travel across its skin. The surface of the water shines through a gap in the roof as the spiral of fish opens up. Include detailed pointed arches, carved stone, moving patterns of light on the water, shafts of sunlight, soft waves through the wings and a sense of weightless swimming.
+
+Aim for about 10 to 20 seconds, adjusting as needed. Render at native 3840 × 2160 with 60 distinct frames per second. Deliver an H.264 yuv420p BT.709 MP4 with a quiet start and about −30 LUFS.
+
+ORIGINAL HUNGARIAN
+
+Nincs werk, magyarázat, tutorial, márka, címkártya, felirat, modell- vagy áradat. Az első másodperctől mutatós, telefonon érthető, eredeti, filmes akció és emlékezetes fordulat legyen. Eredeti kód, saját grafika és szintetizált, mozdulatokhoz illő hang, finom zene. Szánj időt a valódi részletekre és a javításra.
+
+A kamera színes üvegablakon megtörő napfényben merül alá egy víz alá süllyedt gótikus katedrális hajójában. Szétrebbenő ezüst halraj mögül egy valódi, méltóságteljes óriás manta úszik át az oszlopok között. Ahogy áthalad felettünk, az áttört rózsaablak mozgó színei végigfutnak a bőrén. A tető hiányzó része fölött ragyog a vízfelszín, a raj spirálja nyílik szét. Kidolgozott csúcsívek, kőfaragások, mozgó vízfények, fényoszlopok, lágy szárnyhullám és súlytalan úszás.
+
+Kb. 10–20 mp, igény szerint adaptáld. Natív 3840 × 2160 60 valódi fps, H.264 yuv420p BT.709 MP4, halk indulás, kb. −30 LUFS.

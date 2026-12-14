@@ -1,0 +1,14 @@
+{
+  "name": "cathedral-of-tides",
+  "private": true,
+  "scripts": {
+    "preview": "node src/render.cjs 1280 3.7 6.65 8 12.7",
+    "score": "node src/score.cjs -0.8",
+    "render": "npm run score && node src/render.cjs final && node src/colour.cjs",
+    "check": "node src/check.cjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "23.11.1",
+    "three": "0.170.0"
+  }
+}
