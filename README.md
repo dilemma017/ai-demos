@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [The 12 Days Machine · Day 2](demos/the-12-days-machine-day-02/)
+
+[![Two carved turtle doves on a red seesaw above two sets of golden strings](demos/the-12-days-machine-day-02/preview.jpg)](demos/the-12-days-machine-day-02/)
+
+I added two turtle doves to my Christmas music box with GPT 6.3 Astra. They take turns plucking strings on a seesaw until the partridge from [Day 1](demos/the-12-days-machine-day-01/) takes over at 0:09. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/the-12-days-machine-day-02/day-02.mp4) · [Read the prompt](demos/the-12-days-machine-day-02/prompt.txt) · [Open the source](demos/the-12-days-machine-day-02/src/)
+
 ### [Cathedral of Tides](demos/cathedral-of-tides/)
 
 [![A manta ray and silver fish in front of a glowing rose window](demos/cathedral-of-tides/preview.jpg)](demos/cathedral-of-tides/)
