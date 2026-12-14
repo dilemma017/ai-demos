@@ -1,0 +1,19 @@
+THE LAST UMBRELLA
+
+Made with GPT 6.3 Astra in Codex. The original Hungarian creative brief follows the English translation. Personal details and internal workflow instructions are omitted.
+
+ENGLISH
+
+Leave out behind the scenes footage, explanations, tutorials, branding, title cards, captions, model names and pricing. Make the action cinematic and original, striking from the first second, clear on a phone and built around a memorable twist. Write original code, draw the graphics and synthesize sounds that follow the movement, with subtle music. Take the time to refine the details.
+
+Look straight down at a crowded crosswalk in the rain. A single sunny yellow umbrella should be easy to spot among hundreds of detailed black umbrellas. Have people steer around each other. Let us catch glimpses of feet, puddles and details beneath the occasional translucent canopy. The vivid color of the yellow umbrella spreads to everything it touches. Only when the camera pulls back should the viewer realize that the moving crowd forms a giant butterfly flapping its wings. Give the city the painterly detail of a film poster, with shadows, reflections, precise choreography and rich rain sounds. Keep each color change attached to the actual umbrella as it moves.
+
+Aim for about 10 to 20 seconds, adjusting as needed. For detailed 3D or continuous drawn animation, render at native 3840 × 2160 with 60 distinct frames per second. For pixel art, use a clean pixel grid. Deliver an H.264 yuv420p BT.709 MP4 with a quiet start and about −30 LUFS.
+
+ORIGINAL HUNGARIAN
+
+Nincs werk, magyarázat, tutorial, márka, címkártya, felirat, modell- vagy áradat. Az első másodperctől mutatós, telefonon érthető, eredeti, filmes akció és emlékezetes fordulat legyen. Eredeti kód, saját grafika és szintetizált, mozdulatokhoz illő hang, finom zene. Szánj időt a valódi részletekre és a javításra.
+
+Felülnézet egy sűrű, esőáztatta gyalogátkelőre. Több száz kidolgozott fekete esernyő között azonnal megtalálható egyetlen napsárga. A gyalogosok valóban kikerülik egymást, a lábuk, pocsolyák és helyenként átlátszó ernyők alatt részletek villannak. A sárga ernyő élénk színe minden összeérintett tárgyra átterjed. A néző csak a tágabb képen ismeri fel, hogy a teljes, továbbra is sétáló tömeg egy csapkodó óriás pillangót rajzol ki. Festői, filmplakát minőségű város, árnyékok, tükröződés, pontos koreográfia, gazdag esőhang. A színváltozás térben a valódi ernyőkhöz tartozzon.
+
+Kb. 10–20 mp, igény szerint adaptáld. Részletgazdag 3D-nél és folyamatos rajzanimációnál natív 3840 × 2160 60 valódi fps, pixel artnál a saját tiszta pixelrácsod, H.264 yuv420p BT.709 MP4, halk indulás, kb. −30 LUFS.

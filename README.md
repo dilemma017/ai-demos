@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [The Last Umbrella](demos/the-last-umbrella/)
+
+[![A butterfly formed by hundreds of yellow and orange umbrellas on a rainy street](demos/the-last-umbrella/preview.jpg)](demos/the-last-umbrella/)
+
+I made a rainy street scene with GPT 6.3 Astra. You can trace 571 color changes back to one yellow umbrella in the [contact log](demos/the-last-umbrella/contacts.csv). [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/the-last-umbrella/the-last-umbrella.mp4) · [Read the prompt](demos/the-last-umbrella/prompt.txt) · [Open the source](demos/the-last-umbrella/src/)
+
 ### [Inkstorm](demos/inkstorm/)
 
 [![A white-maned ink dragon rising above black waves in front of a red sun](demos/inkstorm/preview.jpg)](demos/inkstorm/)
