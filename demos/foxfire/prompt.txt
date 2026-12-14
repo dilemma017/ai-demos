@@ -1,0 +1,19 @@
+FOXFIRE
+
+Made with GPT 6.3 Astra in Codex. The original Hungarian creative brief follows the English translation. Personal details and internal workflow instructions are omitted.
+
+ENGLISH
+
+Leave out behind the scenes footage, explanations, tutorials, branding, title cards, captions, model names and pricing. Make the action cinematic and original, striking from the first second, clear on a phone and built around a memorable twist. Write original code, draw the graphics and synthesize sounds that follow the movement, with subtle music. Take the time to refine the details.
+
+Create a richly illustrated 2D short film with the look of a hand-painted scene. A tiny fox with brilliant orange fur and a flowing tail races through an indigo bamboo forest. Each time a paw touches the ground, red spider lilies light up. The water reflects the fox as it leaps over a stream. From high above the valley, we discover that the flowers trace the shape of a much larger running fox made of light. Draw fine strands of fur and give the fox a natural four-legged gait with weight and overlapping motion. Use painted textures and a deep, detailed environment that stays in motion.
+
+Aim for about 10 to 20 seconds, adjusting as needed. Render at native 3840 × 2160 with 60 distinct frames per second. Deliver an H.264 yuv420p BT.709 MP4 with a quiet start and about −30 LUFS. Limit the encoder to two or three threads.
+
+ORIGINAL HUNGARIAN
+
+Nincs werk, magyarázat, tutorial, márka, címkártya, felirat, modell- vagy áradat. Az első másodperctől mutatós, telefonon érthető, eredeti, filmes akció és emlékezetes fordulat legyen. Eredeti kód, saját grafika és szintetizált, mozdulatokhoz illő hang, finom zene. Szánj időt a valódi részletekre és a javításra.
+
+Mozifilmes, gazdagon illusztrált, kézzel festett hatású 2D rövidfilm. Egy apró, vakító narancs bundájú, lobogó farkú róka száguld az indigókék bambuszerdőben. Minden földet érő mancsa vörös pókliliomokat gyújt fénybe. A patak feletti ugrás tükröződik a vízen. Egy magaslatról feltárul, hogy a virágok egy sokkal hatalmasabb, futó fényróka alakját rajzolják ki a völgyben. Finom szőrvonalak, igazi négylábú futásciklus, súly, átfedés, festett textúra, térmélység, mozgásban maradó gazdag környezet.
+
+Kb. 10–20 mp, igény szerint adaptáld. Natív 3840 × 2160 60 valódi fps, H.264 yuv420p BT.709 MP4, halk indulás, kb. −30 LUFS. Maximum 2–3 kódoló szál.

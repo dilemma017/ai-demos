@@ -1,0 +1,14 @@
+{
+  "name": "foxfire",
+  "private": true,
+  "scripts": {
+    "still": "node src/render.cjs proof 235",
+    "score": "node src/score.cjs",
+    "render": "npm run score && node src/render.cjs final && node src/colour.cjs",
+    "verify": "node src/verify.cjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "23.11.1",
+    "ws": "8.23.1"
+  }
+}

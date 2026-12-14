@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Foxfire](demos/foxfire/)
+
+[![An orange fox leaps over its reflection in a blue bamboo forest](demos/foxfire/preview.jpg)](demos/foxfire/)
+
+I made Foxfire with GPT 6.3 Astra. The same JavaScript that times the fox’s footsteps tells the red spider lilies when to bloom. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/foxfire/foxfire.mp4) · [Read the prompt](demos/foxfire/prompt.txt) · [Open the source](demos/foxfire/src/)
+
 ### [The Last Umbrella](demos/the-last-umbrella/)
 
 [![A butterfly formed by hundreds of yellow and orange umbrellas on a rainy street](demos/the-last-umbrella/preview.jpg)](demos/the-last-umbrella/)
