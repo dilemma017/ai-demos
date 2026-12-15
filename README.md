@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [The 12 Days Machine · Day 3](demos/the-12-days-machine-day-03/)
+
+[![Three carved hens on brass springs, the right one tapping a wooden xylophone bar with her beak](demos/the-12-days-machine-day-03/preview.jpg)](demos/the-12-days-machine-day-03/)
+
+My Christmas music box needed a xylophone, so I hired three French hens. I built this with GPT 6.3 Astra. When the [turtle doves](demos/the-12-days-machine-day-02/) take over at 0:09, the hens sneak in three more notes. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/the-12-days-machine-day-03/day-03.mp4) · [Read the prompt](demos/the-12-days-machine-day-03/prompt.txt) · [Open the source](demos/the-12-days-machine-day-03/src/)
+
 ### [Gravity Ballet](demos/gravity-ballet/)
 
 [![A ballerina spins in a hundred red silk ribbons on a dark opera stage](demos/gravity-ballet/preview.jpg)](demos/gravity-ballet/)

@@ -1,0 +1,20 @@
+{
+  "name": "the-12-days-machine-day-03",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "still": "node src/render.cjs still 3 Preview 1280 408",
+    "music": "node src/music.mjs 3 Hens",
+    "render": "node src/render.cjs movie 3 Hens 3840",
+    "test": "node test.mjs",
+    "check": "node src/render.cjs check 3 Motion 1280 12,408,540,672,1087"
+  },
+  "dependencies": {
+    "three": "0.170.0",
+    "puppeteer-core": "23.11.1",
+    "ws": "8.23.1"
+  }
+}
