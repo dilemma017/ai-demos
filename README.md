@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Gravity Ballet](demos/gravity-ballet/)
+
+[![A ballerina spins in a hundred red silk ribbons on a dark opera stage](demos/gravity-ballet/preview.jpg)](demos/gravity-ballet/)
+
+I made a ballerina’s dress out of 100 red ribbons with GPT 6.3 Astra. When she lands, the ribbons unfold into a giant rose. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/gravity-ballet/gravity-ballet.mp4) · [Read the prompt](demos/gravity-ballet/prompt.txt) · [Open the source](demos/gravity-ballet/src/)
+
 ### [The Glass Orchard](demos/the-glass-orchard/)
 
 [![A colorful glass hummingbird approaching a golden drop on a pink flower](demos/the-glass-orchard/preview.jpg)](demos/the-glass-orchard/)

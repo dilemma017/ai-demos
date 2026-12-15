@@ -1,0 +1,19 @@
+GRAVITY BALLET
+
+Made with GPT 6.3 Astra in Codex. The original Hungarian creative brief follows the English translation. Personal details and internal workflow instructions are omitted.
+
+ENGLISH
+
+Leave out behind the scenes footage, explanations, tutorials, branding, title cards, captions, model names and pricing. Make the action cinematic and original, striking from the first second, clear on a phone and built around a memorable twist. Write original code, draw the graphics and synthesize sounds that follow the movement, with subtle music. Take the time to refine the details.
+
+On the dark stage of an opera house, an original adult ballerina turns on pointe in silhouette. Her long, deep red dress consists of a hundred interwoven ribbons of real silk. Give her precise movements through her body, arms, legs and hands. As the fabric spreads, show the lag, folds and shadows it casts on itself. During a grand jeté, the stage turns and the ribbons form a dome that lifts the entire gilded auditorium into the air. In the most beautiful shot, she comes to a physically convincing stop on the tip of one foot and the fabric opens into the three-dimensional petals of an enormous rose. Give the scene subtle theatre acoustics, music and full character animation with a convincing sense of weight. Avoid stick figures. Choose CPU rendering, a graphics renderer or your own software 3D renderer, including for the preview.
+
+Aim for about 10 to 20 seconds, adjusting as needed. For detailed 3D and continuous drawn animation, render at native 3840 × 2160 with 60 distinct frames per second. For pixel art, preserve the clean original pixel grid. Deliver an H.264 yuv420p BT.709 MP4 with a quiet start and about −30 LUFS.
+
+ORIGINAL HUNGARIAN
+
+Nincs werk, magyarázat, tutorial, márka, címkártya, felirat, modell- vagy áradat. Az első másodperctől mutatós, telefonon érthető, eredeti, filmes akció és emlékezetes fordulat legyen. Eredeti kód, saját grafika és szintetizált, mozdulatokhoz illő hang, finom zene. Szánj időt a valódi részletekre és a javításra.
+
+Egy sötét opera színpadán eredeti, felnőtt balerina sziluettje fordul a lábujján, hosszú mélyvörös ruhája száz, egymásba fonódó valódi selyemszalagból áll. A test, a kar, a láb és a kéz mozdulatai pontosak, a textil valós késleltetéssel, gyűrődésekkel és önárnyékkal terjed szét. Egy grand jeté közben a színpad elfordul, a szalagok kupolaként emelik a magasba a teljes aranyozott nézőteret. A legszebb beállításban fizikailag hihetően áll meg egyetlen hegyen, és a szövet egy hatalmas rózsa térbeli szirmaivá nyílik. Finom színházi hangzás, zene, valódi karakteranimáció és meggyőző tömeg, nem pálcikafigura. CPU-s, grafikai vagy saját szoftveres térbeli renderelést válassz, az előnézetben is.
+
+Kb. 10–20 mp, igény szerint adaptáld. Részletgazdag 3D-nél és folyamatos rajzanimációnál natív 3840 × 2160 60 valódi fps, pixel artnál a saját tiszta pixelrácsod, H.264 yuv420p BT.709 MP4, halk indulás, kb. −30 LUFS.
