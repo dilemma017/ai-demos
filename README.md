@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [The Glass Orchard](demos/the-glass-orchard/)
+
+[![A colorful glass hummingbird approaching a golden drop on a pink flower](demos/the-glass-orchard/preview.jpg)](demos/the-glass-orchard/)
+
+I made a glass hummingbird with GPT 6.3 Astra. It dips its beak into a drop of nectar and the camera follows it inside. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/the-glass-orchard/the-glass-orchard.mp4) · [Read the prompt](demos/the-glass-orchard/prompt.txt) · [Open the source](demos/the-glass-orchard/src/)
+
 ### [The 12 Days Machine · Day 2](demos/the-12-days-machine-day-02/)
 
 [![Two carved turtle doves on a red seesaw above two sets of golden strings](demos/the-12-days-machine-day-02/preview.jpg)](demos/the-12-days-machine-day-02/)

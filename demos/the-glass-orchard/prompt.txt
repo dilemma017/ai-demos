@@ -1,0 +1,19 @@
+THE GLASS ORCHARD
+
+Made with GPT 6.3 Astra in Codex. The original Hungarian creative brief follows the English translation. Personal details and internal workflow instructions are omitted.
+
+ENGLISH
+
+Leave out behind the scenes footage, explanations, tutorials, branding, title cards, captions, model names and pricing. Make the action cinematic and original, striking from the first second, clear on a phone and built around a memorable twist. Write original code, draw the graphics and synthesize sounds that follow the movement, with subtle music. Take the time to refine the details.
+
+An iridescent hummingbird made of cut glass hovers in a garden of sapphire blue and pink flowers grown from crystal. Its needle-thin beak touches a golden drop of nectar. The entire world visible inside that drop opens up in a kaleidoscopic burst of petals. As the shot widens, a hundred glass flowers bloom in a wave behind the bird. Combine the look of a high-end nature documentary with jewelry design. Pay attention to the arc of the wings, the bird's balance as it hovers, refraction, patches of light and glints. Build the details into the shapes themselves and use a restrained glow.
+
+Aim for about 10 to 20 seconds, adjusting as needed. Render at native 3840 × 2160 with 60 distinct frames per second. Deliver an H.264 yuv420p BT.709 MP4 with a quiet start and about −30 LUFS.
+
+ORIGINAL HUNGARIAN
+
+Nincs werk, magyarázat, tutorial, márka, címkártya, felirat, modell- vagy áradat. Az első másodperctől mutatós, telefonon érthető, eredeti, filmes akció és emlékezetes fordulat legyen. Eredeti kód, saját grafika és szintetizált, mozdulatokhoz illő hang, finom zene. Szánj időt a valódi részletekre és a javításra.
+
+Kristályból nőtt, zafírkék és rózsaszín virágoskertben szivárványszínű, csiszolt üvegkolibri lebeg. Tűnyi csőre beleér egy arany nektárcseppbe, majd a csepp teljes látható makrovilága kaleidoszkopikus sziromrobbanásként nyílik ki. A táguló képen száz üvegvirág nyílik hullámban a madár nyomában. Luxus természetfilm és ékszertervezés találkozása. Számít a valószerű szárnyív, lebegő egyensúly, fénytörés, fényfoltok és csillanás, alakban is felépített részletek, takarékos, ízléses ragyogás.
+
+Kb. 10–20 mp, igény szerint adaptáld. Natív 3840 × 2160 60 valódi fps, H.264 yuv420p BT.709 MP4, halk indulás, kb. −30 LUFS.
