@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [The Great Escape](demos/the-great-escape/)
+
+[![A red-scarved courier bursts through a comic book panel on a blue motorbike](demos/the-great-escape/preview.jpg)](demos/the-great-escape/)
+
+I asked GPT 6.3 Astra to turn the tiny dots in an old comic book into a road. The courier has to break out of a few panels to get there. [Download the film](https://github.com/dilemma017/ai-demos/releases/download/the-great-escape/The-Great-Escape.mp4) · [Read the prompt](demos/the-great-escape/prompt.txt) · [Open the source](demos/the-great-escape/src/)
+
 ### [The 12 Days Machine · Day 3](demos/the-12-days-machine-day-03/)
 
 [![Three carved hens on brass springs, the right one tapping a wooden xylophone bar with her beak](demos/the-12-days-machine-day-03/preview.jpg)](demos/the-12-days-machine-day-03/)

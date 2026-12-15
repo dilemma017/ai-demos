@@ -1,0 +1,17 @@
+The Great Escape | GPT 6.3 Astra
+
+English translation of the creative prompt
+
+You are making this original short film and have creative freedom over its visual direction. Produce the final standalone local MP4, reproducible source and checks. Take it all the way past the sketch. Aim for striking visuals, creativity and exceptional craftsmanship. No making-of footage, explanation, tutorial, branding, title card, captions, model names or prices. Give it original cinematic action that reads clearly on a phone from the first second, with a memorable twist. Write original code, draw your own graphics and synthesize the sound to match the movement, with subtle music. Take time to get the details right and refine them.
+
+Animate an original, intricately drawn two-page comic spread. A tiny helmeted courier with a red scarf races along on a cobalt blue mail bike. He brakes, bursts through the first panel’s white paper border and rides up a vertical city wall in the next panel. Let the bike physically connect at least three inventive panel transitions, tearing and folding the paper. At the end, turn the printed halftone dots themselves into the hills of a new track. Dynamic graphic camera changes, richly detailed hand-inked buildings, speed, momentum and very precise contact points. No text, existing heroes, logos or movie scenes.
+
+Original Hungarian excerpts
+
+Te most ennek az egy eredeti rövidfilmnek az alkotója vagy, önálló vizuális döntési szabadsággal. Készítsd el ténylegesen a végleges önálló helyi MP4-et, a reprodukálható forrást és az ellenőrzést. Vidd végig, a vázlat után is. […] a látványt, kreativitást és kivételes kidolgozottságot keresi. Nincs werk, magyarázat, tutorial, márka, címkártya, felirat, modell- vagy áradat. Az első másodperctől mutatós, telefonon érthető, eredeti, filmes akció és emlékezetes fordulat legyen. Eredeti kód, saját grafika és szintetizált, mozdulatokhoz illő hang, finom zene. Szánj időt a valódi részletekre és a javításra.
+
+Mozgó, eredeti, aprólékosan rajzolt képregény duplaoldala. Egy kobaltkék postásmotoron száguldó apró, vörös sálas, sisakos futár az első panelből fékezve kitör a fehér papírszegélyen át, és a következő kockában már egy merőleges városfalon halad. Legalább három ötletes panelváltást kapcsoljon össze fizikailag a motor, tépje és hajtsa meg a papírt. A végén maga a nyomdai raszter váljon egy új pálya dombjaivá. Dinamikus grafikus kameraváltások, kézzel tintázott gazdag épületek, sebesség, lendület és nagyon precíz kontaktusok. Nincs felirat, létező hős, logó vagy filmes jelenet.
+
+Kb. 10–20 mp, igény szerint adaptáld. Részletgazdag 3D-nél és folyamatos rajzanimációnál natív 3840 × 2160 60 valódi fps, pixel artnál a saját tiszta pixelrácsod, H.264 yuv420p BT.709 MP4, halk indulás, kb. −30 LUFS.
+
+The production brief requested about 10–20 seconds, native 4K at 60 fps for continuous animation, H.264 yuv420p BT.709 and a quiet opening at around −30 LUFS integrated. Personal details, local paths and workflow instructions are omitted.
