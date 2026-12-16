@@ -1,0 +1,19 @@
+The Folded Savannah | GPT 6.3 Astra
+
+English translation of the creative brief
+
+You have creative freedom over the look of this original short film. Finish the standalone MP4, provide reproducible source code and verify the result. Take it beyond the sketch. Aim for striking visuals, creativity and exceptional craftsmanship. No making-of footage, explanation, tutorial, branding, title card, captions, model names or prices. Give it original cinematic action that reads clearly on a phone from the first second, with a memorable twist. Write original code, draw your own graphics and synthesize sounds to match the movement, with subtle music. Take time to refine the details.
+
+A hand-painted savannah unfolds in layers of paper. A life-size red and gold paper cheetah with precisely articulated joints bursts from the reeds, racing past acacias that sweep in opposite directions through parallax. Make the extraordinary flex of its spine and the paths of its paws easy to follow. The cat leaps across a ravine. Pieces of loose earth fold into a flock of cranes behind it. A paw hits the paper dune and sends dust flying. The sun melts into the endless landscape. Give the cheetah a distinctive silhouette. Show paper fibers, edges, cast shadows and a real running cycle. Capture the feel of handmade stop motion with continuous, detailed movement. Give the scene a theatrical rhythm and plenty of sunlight. Use software rendering on the CPU, even for previews, to avoid competing with other films for the GPU.
+
+Aim for about 10–20 seconds and adjust as needed. For detailed 3D and continuous animation, render at native 3840 × 2160 with 60 distinct frames per second. Keep pixel art on its own clean grid. Export an H.264 yuv420p BT.709 MP4 with a quiet opening and about −30 LUFS integrated.
+
+Original Hungarian excerpts
+
+Te most ennek az egy eredeti rövidfilmnek az alkotója vagy, önálló vizuális döntési szabadsággal. Készítsd el ténylegesen a végleges önálló helyi MP4-et, a reprodukálható forrást és az ellenőrzést. Vidd végig, a vázlat után is. […] a látványt, kreativitást és kivételes kidolgozottságot keresi. Nincs werk, magyarázat, tutorial, márka, címkártya, felirat, modell- vagy áradat. Az első másodperctől mutatós, telefonon érthető, eredeti, filmes akció és emlékezetes fordulat legyen. Eredeti kód, saját grafika és szintetizált, mozdulatokhoz illő hang, finom zene. Szánj időt a valódi részletekre és a javításra.
+
+A szétnyíló, kézzel festett, réteges papírszavannán egy életnagyságú, precízen tagolt, vörös és arany papírgepard robban ki a sásból, ellentétes irányú parallaxissal suhanó akáciák között. A gerinc rendkívüli hajlása és a mancsok pályája szemmel is követhető. A nagymacska átugrik egy hasadékot. Az elengedett földdarabok a háta mögött darurajjá hajtogatódnak, a becsapódó mancs porrá csapja a papírdűnét, és a napkorong a végtelen tájba olvad. Egyedi sziluett, papírrostok, élek, vetett árnyékok, valódi futásciklus, kézműves stop-motion hangulat folytonos, részletes mozgással. Színpadi ritmus és napsütés. CPU-s szoftveres rajzolást használj, az előnézetben is, a többi filmmel való GPU-ütközés elkerülésére.
+
+Kb. 10–20 mp, igény szerint adaptáld. Részletgazdag 3D-nél és folyamatos rajzanimációnál natív 3840 × 2160 60 valódi fps, pixel artnál a saját tiszta pixelrácsod, H.264 yuv420p BT.709 MP4, halk indulás, kb. −30 LUFS.
+
+Personal details, local paths and workflow instructions are omitted.

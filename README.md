@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [The Folded Savannah](demos/the-folded-savannah/)
+
+[![A red and gold paper cheetah leaps in front of the sun with paper cranes trailing behind](demos/the-folded-savannah/preview.jpg)](demos/the-folded-savannah/)
+
+I made a paper cheetah with GPT 6.3 Astra. When it jumps across the ravine, pieces of the ground fold into thirteen cranes. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/the-folded-savannah/the-folded-savannah.mp4) · [Read the prompt](demos/the-folded-savannah/prompt.txt) · [Open the source](demos/the-folded-savannah/src/)
+
 ### [The Great Escape](demos/the-great-escape/)
 
 [![A red-scarved courier bursts through a comic book panel on a blue motorbike](demos/the-great-escape/preview.jpg)](demos/the-great-escape/)
