@@ -1,0 +1,20 @@
+{
+  "name": "the-12-days-machine-day-04",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "still": "node src/render.cjs still 4 Preview 1280 408",
+    "music": "node src/music.mjs 4 Birds",
+    "render": "node src/render.cjs movie 4 Birds 3840",
+    "test": "node test.mjs",
+    "check": "node src/render.cjs check 4 Motion 1280 12,408,540,672,804,1219"
+  },
+  "dependencies": {
+    "three": "0.170.0",
+    "puppeteer-core": "23.11.1",
+    "ws": "8.23.1"
+  }
+}

@@ -1,0 +1,47 @@
+THE 12 DAYS MACHINE · DAY 4
+Four calling birds
+
+I built this episode with GPT 6.3 Astra in Codex, starting from the music box in Days 1 to 3. These are excerpts from the production message and the creative briefs. I translated them from Hungarian and included the originals below. I left out local setup, coordination and the plans for later episodes.
+
+ENGLISH
+
+Continue building the bright 3D music box in the shop window. Give it your own details, with the same care as in the earlier episodes. Turn the three wooden slats that tipped up at the end of Day 2 into a xylophone for the three hens, followed by the pipes of the four calling birds. […]
+
+Let the earlier instruments take the melody back. […]
+
+Check that the moving parts have enough room alongside one another and that the transitions work. Arrange and record a full verse. Keep the picture and sound in sync at native 3840 × 2160 and 60 fps, with a quiet mix around −30 LUFS.
+
+Four calling birds
+
+Air from the leather bellows lifts the valves of four small pipes. Each bird's throat rises gently. The two outer birds answer the two in the middle. On the final note, a golden arc catches the light.
+
+Creative direction
+
+Use bright, festive close-ups. Honey-colored light brushes the painted limewood, with slight wear on the edges of the brass, off-white enamel, deep fir-green leaves and cranberry-red accents. Outside, snow-blue dusk, warm windows and slow snowfall. Indoors, keep the figure distinct from the background. The snow should fall beyond the glass.
+
+Give the tiny mechanisms weight. A spring tightens, a cam lifts, a lever tips, the instrument sounds and its suspension rebounds. Make at least one full sequence easy to follow in a single close-up. The birds' silhouettes, posture, eyes, beaks, layers of wing feathers and mechanical joints should hold up close to the camera.
+
+Use a close-up and then a sideways camera move to show how two details are connected. Emphasize one main movement at a time.
+
+Create the music using the recognizable melody of The Twelve Days of Christmas with your own timbres.
+
+ORIGINAL HUNGARIAN EXCERPTS
+
+Production message
+Folytasd a közös, világos kirakati 3D zenegépet alkotói szabadsággal, az elkészült részekhez méltó egyedi részletekkel. A második rész végén felbillenő három falapból induljon a három tyúk xilofonja, majd a négy énekesmadár sípjai […]
+
+A korábbi hangszerek valóban kapják vissza a dallamot. […]
+
+Ellenőrizd a mozgó szomszédok helyét és a közös átvezetéseket. Saját zenés teljes versszak, közös képkocka- és hangtartalom, natív 3840 × 2160/60 fps, halk, kb. −30 LUFS.
+
+EPISODES.md
+**04 · Négy énekesmadár.** A bőrfújtató levegője négy kis síp szelepeit emeli. A madarak torka finoman megemelkedik, a két szélső madár a két belsőnek felel. A záró hangban megcsillan egy arany ív.
+
+CREATIVE-DIRECTION.md
+- Világos, ünnepi makrófelvételek. Mézszínű fény simítja a festett hársfát, apró élkopás a sárgarézen, törtfehér zománc, mély fenyőzöld levél és áfonyapiros részlet. Kint hókék alkony, meleg ablakok és lassú hóesés. Bent a figura élesen váljon el a háttértől. A hó az üvegen túl hulljon.
+
+- Az apró szerkezeteknek legyen súlya. Megfeszül a rugó, emel a bütyök, billen a kar, megszólal a hangszer, visszarezdül a felfüggesztés. Egyetlen közeliben is követhető legyen legalább egy ilyen teljes folyamat. A madarak sziluettje, testtartása, szeme, csőre, szárnyrétegei és mechanikus csuklói közelről is állják meg a helyüket.
+
+- Közeli, majd egy oldalirányú kameramozgás mutassa meg, hogyan függ össze két részlet. Egyetlen fő mozdulat kapjon hangsúlyt egyszerre.
+
+- A zenét a The Twelve Days of Christmas felismerhető dallamára saját hangszínekkel készítsük.

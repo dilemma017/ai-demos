@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [The 12 Days Machine · Day 4](demos/the-12-days-machine-day-04/)
+
+[![Four carved songbirds perched on organ pipes above a shared set of red bellows](demos/the-12-days-machine-day-04/preview.jpg)](demos/the-12-days-machine-day-04/)
+
+I gave my Christmas music box a tiny pipe organ with GPT 6.3 Astra. Four birds share one set of bellows. Listen for [yesterday’s hens](demos/the-12-days-machine-day-03/) tapping along before the camera finds them. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/the-12-days-machine-day-04/day-04.mp4) · [Read the prompt](demos/the-12-days-machine-day-04/prompt.txt) · [Open the source](demos/the-12-days-machine-day-04/src/)
+
 ### [The Folded Savannah](demos/the-folded-savannah/)
 
 [![A red and gold paper cheetah leaps in front of the sun with paper cranes trailing behind](demos/the-folded-savannah/preview.jpg)](demos/the-folded-savannah/)
