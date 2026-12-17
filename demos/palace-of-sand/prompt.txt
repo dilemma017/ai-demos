@@ -1,0 +1,21 @@
+Palace of Sand | GPT 6.3 Astra
+
+English translation of the creative brief
+
+You have creative freedom over the look of this original short film. Finish the standalone MP4, provide reproducible source code and verify the result. Take it beyond the sketch. Aim for striking visuals, creativity and exceptional craftsmanship. No making-of footage, explanation, tutorial, branding, title card, captions, model names or prices. Give it original cinematic action that reads clearly on a phone from the first second, with a memorable twist. Write original code, draw your own graphics and synthesize sounds to match the movement, with subtle music. Take time to refine the details.
+
+Countless grains of gold rise above the desert, each catching the light. Gradually they form a monumental palace with delicate tracery, turquoise domes, vaulted ceilings, arcades, an inner garden and a pool. In the first shot, we are already looking through the pattern of a window as it takes shape. As the building comes into view, the grains also form the shadows and the light shining through. A gust sweeps across the rippling dunes in the foreground. One side of the palace unravels into the wind as a piece of colorful fabric. Give the scene precise spatial depth, real particle motion, subtle materials and original architecture. Avoid wireframes and simple point clouds.
+
+Around 10–20 seconds, adjusted as needed. For detailed 3D and continuous drawn animation, render at native 3840 × 2160 with 60 distinct frames per second. For pixel art, keep the original pixel grid. Deliver an H.264 yuv420p BT.709 MP4 with a quiet opening and a mix around −30 LUFS. Limit the encoder to two or three threads.
+
+Inspect the frames yourself. Check anatomy, depth, occlusion, motion, rhythm and sound. Refine the weak parts before delivery. Check the finished video with ffprobe, watch the images and listen to the audio. Save the creative brief and the instructions for running the project. Document the finished files, measurements and any limitations.
+
+Original Hungarian creative brief (personal details and workflow instructions omitted)
+
+Te most ennek az egy eredeti rövidfilmnek az alkotója vagy, önálló vizuális döntési szabadsággal. Készítsd el ténylegesen a végleges önálló helyi MP4-et, a reprodukálható forrást és az ellenőrzést. Vidd végig, a vázlat után is. […] a látványt, kreativitást és kivételes kidolgozottságot keresi. Nincs werk, magyarázat, tutorial, márka, címkártya, felirat, modell- vagy áradat. Az első másodperctől mutatós, telefonon érthető, eredeti, filmes akció és emlékezetes fordulat legyen. Eredeti kód, saját grafika és szintetizált, mozdulatokhoz illő hang, finom zene. Szánj időt a valódi részletekre és a javításra.
+
+A sivatag fölé tóduló, szinte megszámlálhatatlan, egyenként csillanó aranyszemcsékből fokozatosan egy monumentális, finoman csipkézett, türkiz kupolás palota emelkedik ki, boltozatokkal, árkádsorokkal, belső kerttel, medencével. A néző először már egy épülő ablak mintázatán lát át. A feltáruló épületben az árnyékok és az átvilágítás is a szemcsékből áll össze. Az előtér fodrozódó dűnéin végigszalad egy széllökés, és egy oldalnyi palota színes textilként bomlik vissza a szélbe. Precíz tér, valódi részecskemozgás, finom művészi anyagkezelés, saját építészeti formák, ne drótváz vagy egyszerű pontfelhő legyen.
+
+Kb. 10–20 mp, igény szerint adaptáld. Részletgazdag 3D-nél és folyamatos rajzanimációnál natív 3840 × 2160 60 valódi fps, pixel artnál a saját tiszta pixelrácsod, H.264 yuv420p BT.709 MP4, halk indulás, kb. −30 LUFS. Max. 2–3 kódoló szálat használj.
+
+Valóban nézd meg a képkockákat, ellenőrizd az anatómiát, térbeliséget, takarást, mozgást, ritmust és hangot. Iterálj a gyenge részeken, ne adj át nyers változatot. A kész videót ellenőrizd ffprobe-bal, képen és hangban. Mentsd az alkotói feladat szövegét és a futtatási útmutatót, majd írd le a kész fájlokat, a méréseket és az esetleges korlátokat.

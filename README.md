@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Palace of Sand](demos/palace-of-sand/)
+
+[![A turquoise dome takes shape above a palace reflected in a garden pool](demos/palace-of-sand/preview.jpg)](demos/palace-of-sand/)
+
+I asked GPT 6.3 Astra to build a palace out of sand. You can see the arches in the pool while the roof is still coming together. [Download the film](https://github.com/dilemma017/ai-demos/releases/download/palace-of-sand/Palace-of-Sand.mp4) · [Read the prompt](demos/palace-of-sand/prompt.txt) · [Open the source](demos/palace-of-sand/src/)
+
 ### [The Peacock Vault](demos/the-peacock-vault/)
 
 [![A jade peacock with a different mountain landscape in each stained glass eyespot](demos/the-peacock-vault/preview.jpg)](demos/the-peacock-vault/)
