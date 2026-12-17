@@ -1,0 +1,17 @@
+The Updraft | GPT 6.3 Astra
+
+English translation of the creative brief
+
+You have creative freedom over the look of this original short film. Finish the standalone MP4, provide reproducible source code and verify the result. Take it beyond the sketch. Aim for striking visuals, creativity and exceptional craftsmanship. No making-of footage, explanation, tutorial, branding, title card, captions, model names or prices. Give it original cinematic action that reads clearly on a phone from the first second, with a memorable twist. Write original code, draw your own graphics and synthesize sounds to match the movement, with subtle music. Take time to refine the details.
+
+A lone lighthouse stands at the edge of the ocean in a storm. An impossibly tall blue-green wave curls inward around it. The beam sweeps across the inside of the translucent crest. Just before the wave can crash, it breaks into a vast flock of individual, glowing seabirds that turn toward the sunrise. Give the scene a painterly, richly detailed palette with layers of color, strands of foam straining against the wind, rocks, small buildings and reflections on wet surfaces. Vary the perspective across the flock and make the transformation easy to follow. Use an original composition.
+
+Around 10–20 seconds, adjusted as needed. Render at native 3840 × 2160 with 60 distinct frames per second. Deliver an H.264 yuv420p BT.709 MP4 with a quiet opening and a mix around −30 LUFS.
+
+Original Hungarian creative brief (personal details and workflow instructions omitted)
+
+Te most ennek az egy eredeti rövidfilmnek az alkotója vagy, önálló vizuális döntési szabadsággal. Készítsd el ténylegesen a végleges önálló helyi MP4-et, a reprodukálható forrást és az ellenőrzést. Vidd végig, a vázlat után is. […] a látványt, kreativitást és kivételes kidolgozottságot keresi. Nincs werk, magyarázat, tutorial, márka, címkártya, felirat, modell- vagy áradat. Az első másodperctől mutatós, telefonon érthető, eredeti, filmes akció és emlékezetes fordulat legyen. Eredeti kód, saját grafika és szintetizált, mozdulatokhoz illő hang, finom zene. Szánj időt a valódi részletekre és a javításra.
+
+Egy magányos világítótorony az óceán szélén viharban, körbeöleli a hihetetlen magasságba emelkedő, befelé forgó zöldeskék hullám. A sugár végigpásztáz az áttetsző taraj belsején. A hullám nem lezúdul, hanem tengernyi különálló világító tengeri madárra szakad, amelyek a napkelte felé fordulnak. Festői, részletgazdag, rétegelt színvilág, szélnek feszülő tajtékfonalak, sziklák, kis épületek, vizes tükröződés, változatos perspektivikus madárraj és követhető átalakulás. Eredeti kompozíció.
+
+Kb. 10–20 mp, igény szerint adaptáld. Natív 3840 × 2160 60 valódi fps, H.264 yuv420p BT.709 MP4, halk indulás, kb. −30 LUFS.

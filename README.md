@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [The Updraft](demos/the-updraft/)
+
+[![A lighthouse shines through a turquoise wave curling over a rocky island](demos/the-updraft/preview.jpg)](demos/the-updraft/)
+
+I asked GPT 6.3 Astra to curl a wave over a lighthouse. Keep an eye on the foam as it gets closer to the island. [Download the film](https://github.com/dilemma017/ai-demos/releases/download/the-updraft/The-Updraft.mp4) · [Read the prompt](demos/the-updraft/prompt.txt) · [Open the source](demos/the-updraft/src/)
+
 ### [Palace of Sand](demos/palace-of-sand/)
 
 [![A turquoise dome takes shape above a palace reflected in a garden pool](demos/palace-of-sand/preview.jpg)](demos/palace-of-sand/)
