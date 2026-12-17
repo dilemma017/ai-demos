@@ -1,0 +1,35 @@
+import {SPF,SR} from './score.mjs';
+// Resonator, organ pipe and tuned bronze hoop.
+export function sound(e,a,x,{hz,partial,tick,out,noise,pan}){
+  const f=hz(e.m),p=e.player;
+  if(e.voice===3){
+    for(const [ratio,w,t] of [[1,1,.226],[3.986,.35,.078],[9.12,.122,.037],[13.17,.055,.021],[.5,.31,.162],[2.015,.15,.113]])
+      partial(e.f,f*ratio,a*w*1.30,t*(1.08-p*.09),x,.00084,.19);
+    partial(e.f,294+p*63,.23*a,.048,x,.001);
+    tick(e.f,.49*a,x,1.27+.12*p);
+  }
+  if(e.voice===4){
+    const len=Math.min(out.length/2-e.f*SPF,Math.round((e.d*.82+5)*SPF)),[l,r]=pan(x);
+    let phase=0,air=0;
+    for(let i=0;i<len;i++){
+      const t=i/SR;
+      phase+=2*Math.PI*f/SR*(1-.027*Math.exp(-t*79)+.0027*Math.sin(t*32+p)*Math.min(1,5*t));
+      air=air*.72+.28*noise();
+      const puff=1-Math.exp(-t*91),damp=Math.min(1,(len-i)/5900);
+      const flow=.59*a*puff*damp*damp*(1+.042*Math.sin(t*32+p));
+      const v=flow*(Math.sin(phase)+(.14+.03*p)*Math.sin(phase*2)+.087*Math.sin(phase*3)+.09*Math.sin(phase*.5)+air*(.021+.22*Math.exp(-54*t)));
+      out[2*(i+e.f*SPF)]+=v*l;out[2*(i+e.f*SPF)+1]+=v*r;
+    }
+    tick(e.f,.178*a,x,.81);
+  }
+  if(e.voice===5){
+    const sustain=e.d>=60, dur=sustain?Math.min(1.82,e.d/86):.44;
+    for(const [ratio,w,t] of [[1,.76,1],[.5,.37,.87],[2.002,.239,.55],[2.69,.105,.29],[4.07,.062,.27],[6.792,.031,.13]]){
+      const h=ratio*f;
+      partial(e.f,h,a*w,t*dur,x,.003);
+      partial(e.f+.06,h*(1.0021+.00013*p),a*w*.40,t*dur*.9,x*.47+.19,.005);
+      if(sustain)partial(e.f+.12,h*.9984,a*w*.26,t*dur,-.29+.41*x,.018);
+    }
+    tick(e.f,.25*a,x,1.53);
+  }
+}

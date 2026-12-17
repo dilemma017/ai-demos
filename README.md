@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [The 12 Days Machine · Day 5](demos/the-12-days-machine-day-05/)
+
+[![Five gold rings and three little hammers striking together in a snowy shop window](demos/the-12-days-machine-day-05/preview.jpg)](demos/the-12-days-machine-day-05/)
+
+I nearly ran out of room for five gold rings in the music box I built with GPT 6.3 Astra. Watch three hammers strike together at 0:08. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/the-12-days-machine-day-05/day-05.mp4) · [Read the prompt](demos/the-12-days-machine-day-05/prompt.txt) · [Open the source](demos/the-12-days-machine-day-05/src/)
+
 ### [The Updraft](demos/the-updraft/)
 
 [![A lighthouse shines through a turquoise wave curling over a rocky island](demos/the-updraft/preview.jpg)](demos/the-updraft/)

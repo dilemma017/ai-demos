@@ -1,0 +1,20 @@
+{
+  "name": "the-12-days-machine-day-05",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "still": "node src/render.cjs still 5 Preview 1280 480",
+    "music": "node src/music.mjs 5 Rings",
+    "render": "node src/render.cjs movie 5 Rings 3840",
+    "test": "node test.mjs",
+    "check": "node src/render.cjs check 5 Motion 1280 12,336,480,624,732,840,948,1179,1323"
+  },
+  "dependencies": {
+    "three": "0.170.0",
+    "puppeteer-core": "23.11.1",
+    "ws": "8.23.1"
+  }
+}
