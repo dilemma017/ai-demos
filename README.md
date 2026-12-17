@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [The Peacock Vault](demos/the-peacock-vault/)
+
+[![A jade peacock with a different mountain landscape in each stained glass eyespot](demos/the-peacock-vault/preview.jpg)](demos/the-peacock-vault/)
+
+I made a stained glass peacock with GPT 6.3 Astra. Each of the 48 eyespots holds a tiny landscape. Fly through one of them to see where the gold lines lead. [Download the film](https://github.com/dilemma017/ai-demos/releases/download/the-peacock-vault/The-Peacock-Vault.mp4) · [Read the prompt](demos/the-peacock-vault/prompt.txt) · [Open the source](demos/the-peacock-vault/src/)
+
 ### [The 12 Days Machine · Day 4](demos/the-12-days-machine-day-04/)
 
 [![Four carved songbirds perched on organ pipes above a shared set of red bellows](demos/the-12-days-machine-day-04/preview.jpg)](demos/the-12-days-machine-day-04/)
