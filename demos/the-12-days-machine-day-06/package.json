@@ -1,0 +1,20 @@
+{
+  "name": "the-12-days-machine-day-06",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "still": "node src/render.cjs still 6 Preview 1280 84",
+    "music": "node src/music.mjs 6 Geese",
+    "render": "node src/render.cjs movie 6 Geese 3840",
+    "test": "node test.mjs",
+    "check": "node src/render.cjs check 6 Motion 1280 0,12,84,336,444,716,732,840,948,1056,1236,1431"
+  },
+  "dependencies": {
+    "three": "0.170.0",
+    "puppeteer-core": "23.11.1",
+    "ws": "8.23.1"
+  }
+}

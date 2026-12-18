@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [The 12 Days Machine · Day 6](demos/the-12-days-machine-day-06/)
+
+[![Six wooden geese in colored scarves and six eggs on a Christmas music box](demos/the-12-days-machine-day-06/preview.jpg)](demos/the-12-days-machine-day-06/)
+
+I gave six geese 20 notes to play with just six eggs. I used GPT 6.3 Astra to hide a return path under each ramp so the eggs can go round again. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/the-12-days-machine-day-06/day-06.mp4) · [Read the prompt](demos/the-12-days-machine-day-06/prompt.txt) · [Open the source](demos/the-12-days-machine-day-06/src/)
+
 ### [Draw or Die](demos/draw-or-die/)
 
 [![A stick figure in a red scarf races up stairs as a pencil draws them and a pink eraser wipes them away](demos/draw-or-die/preview.jpg)](demos/draw-or-die/)

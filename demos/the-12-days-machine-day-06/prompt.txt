@@ -1,0 +1,41 @@
+THE 12 DAYS MACHINE · DAY 6
+Six geese a-laying
+
+I built this episode with GPT 6.3 Astra in Codex. These are the creative instructions for Day 6 and excerpts from the shared production brief, translated from Hungarian. The original excerpts follow below. I left out local setup, coordination and the plans for later episodes.
+
+ENGLISH
+
+Six eggs take turns rolling down short chutes, bouncing off tuned metal plates and landing in a felt-lined tray. Follow one egg the whole way. Let the rings chime back under the deeper notes. A spot of light turns ice blue.
+
+[…] the six geese and rolling eggs. Let the earlier instruments take the melody back. […]
+
+Check that the moving parts have enough room alongside one another and that the transitions work. Arrange and record a full verse. Keep the picture and sound in sync at native 3840 × 2160 and 60 fps, with a quiet mix around −30 LUFS.
+
+Creative direction
+
+Use bright, festive close-ups. Honey-colored light brushes the painted limewood, with slight wear on the edges of the brass, off-white enamel, deep fir-green leaves and cranberry-red accents. Outside, snow-blue dusk, warm windows and slow snowfall. Indoors, keep the figure distinct from the background. The snow should fall beyond the glass.
+
+Give the tiny mechanisms weight. A spring tightens, a cam lifts, a lever tips, the instrument sounds and its suspension rebounds. Make at least one full sequence easy to follow in a single close-up. The birds' silhouettes, posture, eyes, beaks, layers of wing feathers and mechanical joints should hold up close to the camera.
+
+Use a close-up and then a sideways camera move to show how two details are connected. Emphasize one main movement at a time.
+
+Create the music using the recognizable melody of The Twelve Days of Christmas with your own timbres.
+
+ORIGINAL HUNGARIAN EXCERPTS
+
+EPISODES.md
+**06 · Hat lúd.** Hat tojás egymást váltva gurul a rövid vályúkon, hangolt fémlemezekre pattan, majd elkapja őket egy filccel bélelt tároló. Egyet végig követünk. A mélyebb ütések alatt a gyűrűk visszacsengenek. Egy fényfolt jégkékké válik.
+
+Production message
+[…] a hat lúd és guruló tojások. A korábbi hangszerek valóban kapják vissza a dallamot. […]
+
+Ellenőrizd a mozgó szomszédok helyét és a közös átvezetéseket. Saját zenés teljes versszak, közös képkocka- és hangtartalom, natív 3840 × 2160/60 fps, halk, kb. −30 LUFS.
+
+CREATIVE-DIRECTION.md
+- Világos, ünnepi makrófelvételek. Mézszínű fény simítja a festett hársfát, apró élkopás a sárgarézen, törtfehér zománc, mély fenyőzöld levél és áfonyapiros részlet. Kint hókék alkony, meleg ablakok és lassú hóesés. Bent a figura élesen váljon el a háttértől. A hó az üvegen túl hulljon.
+
+- Az apró szerkezeteknek legyen súlya. Megfeszül a rugó, emel a bütyök, billen a kar, megszólal a hangszer, visszarezdül a felfüggesztés. Egyetlen közeliben is követhető legyen legalább egy ilyen teljes folyamat. A madarak sziluettje, testtartása, szeme, csőre, szárnyrétegei és mechanikus csuklói közelről is állják meg a helyüket.
+
+- Közeli, majd egy oldalirányú kameramozgás mutassa meg, hogyan függ össze két részlet. Egyetlen fő mozdulat kapjon hangsúlyt egyszerre.
+
+- A zenét a The Twelve Days of Christmas felismerhető dallamára saját hangszínekkel készítsük.
