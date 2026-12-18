@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Christmas Revolver](demos/christmas-revolver/)
+
+[![Red and green revolver skin with a Santa hat and tiny lights in falling snow](demos/christmas-revolver/preview.jpg)](demos/christmas-revolver/)
+
+I gave my revolver skin a Santa hat in Three.js with Claude Opus 5.5. Watch the little pom-pom sway as the model turns. [Watch the video](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/christmas-revolver/christmas-revolver.mp4) · [Read the prompts](demos/christmas-revolver/prompt.txt) · [Open the source](demos/christmas-revolver/src/scene3.js)
+
 ### [The 12 Days Machine · Day 5](demos/the-12-days-machine-day-05/)
 
 [![Five gold rings and three little hammers striking together in a snowy shop window](demos/the-12-days-machine-day-05/preview.jpg)](demos/the-12-days-machine-day-05/)

@@ -1,0 +1,101 @@
+01  Original prompt
+
+Build a short 3D "weapon skin preview" video: a Christmas-themed revolver slowly rotating on a turntable. This is a teaser, not a full showcase — keep it simple, polished and loopable.
+
+## The weapon (original design)
+- An ORIGINAL six-shooter revolver with a heavy frame, long barrel and chunky cylinder — the vibe of a classic tactical-shooter sheriff revolver, but your own design. No game names, logos or branding anywhere.
+- Santa hat sitting on the BACK of the gun (over the hammer / rear of the frame): red felt, thick white fur trim, white pom-pom that sways slightly with the rotation.
+- A string of small Christmas fairy lights wrapped loosely around the barrel and frame (2–3 loose loops). It decorates the gun but must NOT cover it — the silhouette stays readable.
+- The lights flicker/twinkle: a soft "chase" pattern running along the string plus a gentle random twinkle. Emissive bulbs with bloom. Bulb colors: red, green, warm white.
+
+## Colors & materials
+- Palette: red (main), green (accents), white (fur, frost, snow). A very small amount of gold only for tiny details (screws, rings) — don't overdo it.
+- Body: deep candy-apple red glossy lacquer (clearcoat). Cylinder and trim: deep forest green. Candy-cane red/white striped grip.
+- Light frost on the edges of the barrel and frame.
+- Small details: tiny Christmas ornament baubles visible in the cylinder chambers instead of bullets; a small bell charm hanging from a ring at the bottom of the grip, swinging gently.
+
+## Presentation (style reference)
+- Clean, stylized studio render: glossy, soft, slightly toy-like but premium. Smooth soft-box lighting with nice reflections on the lacquer.
+- Background: dark smooth gradient (deep navy-plum), no floor, no clutter.
+- Gentle falling snow in the background (sparse, soft, slightly out of focus) and a few soft glowing sparkles drifting from the muzzle.
+- Camera: start on a clean side-profile hero shot, the gun does one slow 360° turn (slight ease, gun centered, small vertical bob), and ends exactly on the starting side profile so the video loops seamlessly.
+- No on-screen text.
+
+## Video specs
+- 16:9, 1920x1080, 30 fps, about 15 seconds, H.264 MP4. Also keep the source file.
+- Build it as a single-file three.js scene with procedural geometry (no external models), then render frames deterministically and encode with ffmpeg.
+- Audio: a soft, warm music-box / bells ambient bed plus very subtle twinkle sparkles synced with the light chase. Must loop cleanly. Well-leveled: not too quiet, not too loud (aim around -14 LUFS, no clipping).
+
+## Workflow
+- Verify with ONE contact-sheet image of key frames (e.g. 0%, 25%, 50%, 75%, 100%) instead of separate screenshots.
+- For later fixes, edit only the affected parts instead of rewriting the whole file.
+
+## Report at the end (in chat, NOT in the video)
+- Total build time from first build to last fix, in minutes, and the number of fix rounds.
+- Total estimated API cost in USD — only if the run's cost estimate or real token usage is visible, using the exact model's current prices including cache write/read. One line on how the sum was derived. If only part of the work has data, name which part; never guess the missing amount.
+
+
+02  First revision
+
+Fix round for the Christmas revolver preview. The colors and decoration ideas are good, but the result looks weak. Fix these, in priority order. Edit only the affected parts, don't rewrite the whole file.
+1. Revolver silhouette (most important). Right now the frame is a rectangular "picture frame" with a window showing the cylinder, and the barrel/under-lug are flat slabs — it reads as a toy box, not a revolver. Rebuild the main body from a proper side-profile Shape (ExtrudeGeometry with generous bevels):
+• solid frame with a curved top strap flowing back into a visible hammer spur, a recoil shield behind the cylinder, and a smooth curve down into the grip
+• cylinder sits in the frame opening (no window border around it), fluted, slightly larger, with the ornament baubles visible from the front
+• barrel: round barrel with a top rib and a tapered ejector-rod housing underneath, small front sight
+• grip: classic curved revolver grip, candy-cane stripes following the grip's curve
+Original design only, no game branding.
+2. Camera & motion:
+• The rotation axis must pass through the gun's visual center — the gun must not drift left/right while turning.
+• Gun fills ~65–70% of the frame width in side view.
+• Camera ~12–15° above the gun, looking slightly down, so the edge-on moments still show the top of the gun. Move faster through the edge-on angles and slower around the side/3-4 views (ease the turn). Still one full 360° and a seamless loop.
+3. Fairy lights: the string must hug the surface — wrap around the barrel and over the top strap, touching the gun. Remove the floating straight row above the frame. Keep the chase + twinkle.
+4. Materials: deep candy-apple red with strong clearcoat and crisp reflections (not orange, not matte), small gold trim on the edges/screws, the frost only on edges. Add a soft rim light so the silhouette separates from the background.
+5. Small fixes:
+• remove the white glare blob that burns onto the grip in the back view
+• muzzle sparkles stay close to the muzzle (short drift, fade quickly)
+• background: fewer, softer, slightly blurred snowflakes, so they read as snow, not as stars; keep the dark navy-plum gradient
+Verify with ONE contact-sheet image of 9 key frames across the full turn (including the edge-on angles) before rendering the final video. Same specs as before (1920x1080, 30 fps, ~15 s, seamless loop, audio unchanged unless it needs leveling).
+Report at the end: build time for this fix round in minutes, number of fix rounds, and the API cost — only if the cost estimate or real token usage is visible, using the exact model's current prices including cache write/read; one line on how it was derived; never guess missing amounts.
+
+
+03  Changes to v3
+
+Fix round on the current Christmas revolver (v3). Big improvement already — keep the overall look, lighting, frost gradient, grip inlay, hat and audio. Edit only the affected parts, don't rewrite the file.
+1. Frame: remove the thick red "window" border around the cylinder. The cylinder must sit IN the frame opening and protrude slightly on both sides, with only a thin crane/yoke line and a recoil shield behind it. The frame should read as a solid revolver frame, not a picture frame.
+2. Barrel: shorten to ~1.3x the frame length. Make the top rib clearly raised, the underlug clearly separate (visible gap/step below the barrel), and add a slight taper toward the muzzle.
+3. Hammer: replace the flat green piece with a real hammer — small, angled back behind the top strap, with visible checkering on the spur, dark green or gold. It must read clearly under the hat brim.
+4. Grip: make it ~25% larger and chunkier so it balances the heavy barrel; keep the inlay and finger grooves.
+5. Fairy lights: use ~14 smaller bulbs (about half the current size) on a clearly visible thin green wire that hugs the top strap and barrel. No floating bulbs.
+6. Shots: the two close-ups at about 4–6 s are near-duplicates — make one the muzzle + holly sprig from the side and the other the hat + hammer from behind-above, with different camera moves. Remove the pink glare blob in the muzzle close-up.
+7. Snow: smaller, softer, slightly blurred flakes, fewer of them, so they read as snow and not stars.
+Verify with ONE contact-sheet of key frames (include close-ups and edge-on angles), then render the final MP4. Same specs. Report build time of this round, fix rounds count, and API cost only if visible, with one line on how it was derived.
+
+
+04  Final polish for v5
+
+Final polish round on the Christmas revolver (v4). Keep: overall design, materials, hat, frost gradient, grip inlay, filigree, audio, shot structure. Edit only the affected parts, don't rewrite the file.
+
+## 1. Black frames (critical)
+Root cause found: the two ExtrudeGeometry meshes (main frame, ~72 vertices; hammer, ~6 vertices) contain zero-length normals after toCreasedNormals(). That yields NaN in the lit shader, and UnrealBloomPass smears it into a fully black frame at certain angles/resolutions (reproduced: frame 306 black at 960x540, fixed by disabling bloom or hiding the hammer).
+- Fix in the extrude() helper: after toCreasedNormals, find every normal with length < 1e-4 and replace it with the face normal (or the average of neighbouring normals), then renormalize all normals. At startup assert that zero-normal count is 0 for every mesh.
+- Safety net: add a small ShaderPass between RenderPass and UnrealBloomPass that replaces NaN/Inf with 0 and clamps color to [0, 32].
+- Verification (required before encoding): render ALL 540 frames at 1920x1080 and compute the mean luminance of each one. Flag any frame with mean < 5, or whose mean differs by >40% from both neighbours (excluding the planned cuts at 3.0 s and 4.5 s). Re-render flagged frames and fail loudly if any remain. After encoding, run ffmpeg signalstats on the MP4 and confirm minimum YAVG per frame is above 5. Report the number of flagged frames (must be 0).
+
+## 2. Background upgrade (no more plain purple gradient)
+Keep it dark and low-contrast so the gun stays the star (background luminance well below the gun, patterns at ~5–10% contrast). All motion periodic over 18 s so the loop stays seamless. Procedural, no external assets.
+- Base: deep navy-plum gradient with a soft vignette, plus a gentle lighter halo behind the gun for silhouette separation.
+- Pattern layer: a large-scale tiled wallpaper pattern on a far plane (diamond lattice of tiny snowflakes, stars and holly leaves, drawn as thin lines/shapes in desaturated deep red/green/white), very subtle, slowly drifting sideways and slightly out of focus.
+- Bokeh layer: soft out-of-focus fairy-light circles (red, green, warm white, a little gold) at varying sizes, concentrated toward the edges and lower corners, away from the gun, gentle twinkle.
+- Snow in two depth layers: tiny sharp far flakes and a few large soft blurred near flakes. Fewer than now, never star-like.
+- Show one crop of the background alone (gun hidden) on the verification sheet.
+
+## 3. Other fixes
+a) Remove the soft white glare blob floating above the barrel's top rib (visible at frame 0). Find its source (bulb glow, sparkle, or specular on the rib) and fix it.
+b) Frame: still reads as a picture frame. Slim the red border around the cylinder (thin top strap and thin lower frame), let the cylinder protrude visibly beyond the frame on both sides, and add a recoil shield behind it.
+c) Hammer: connect it to the frame (visible pivot pin, no gap).
+d) Fairy lights: bulbs ~30% larger and slightly brighter than now, ~14 evenly spaced, the wire must hug the surface everywhere (currently it dangles under the barrel). Keep bloom subtle.
+e) Shot 3 (4.5–6 s): the top-down view makes the gun look like a box. Lower the camera to ~25° elevation and show hat + hammer from a rear three-quarter angle with a slow move.
+f) Cuts at 3.0 s and 4.5 s: keep them as cuts but make them clean — start each new shot already in motion. Do NOT dip to black.
+
+## Verify and deliver
+ONE contact sheet of key frames (include both close-ups, an edge-on angle, the background-only crop), then the full-frame luminance scan from section 1, then render the final MP4. Same specs (16:9, 1920x1080, 30 fps, ~18 s, seamless loop, audio unchanged, ~-14 LUFS). Report: build time of this round in minutes, number of fix rounds, API cost only if visible with one line on how it was derived, and the flagged-frame count.

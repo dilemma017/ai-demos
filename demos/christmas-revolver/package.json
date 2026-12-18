@@ -1,0 +1,7 @@
+{
+  "name": "christmas-revolver",
+  "private": true,
+  "scripts": { "build": "node src/build.cjs" },
+  "dependencies": { "three": "0.170.0" },
+  "devDependencies": { "esbuild": "0.28.1", "puppeteer-core": "23.11.1" }
+}

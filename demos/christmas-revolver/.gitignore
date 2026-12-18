@@ -1,0 +1,5 @@
+node_modules/
+rebuilt.html
+edit/*-frames/
+edit/*.wav
+edit/*.mp4
