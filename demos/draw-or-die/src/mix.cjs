@@ -1,0 +1,18 @@
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),assert=require('node:assert/strict');
+const root=__dirname, file=n=>path.join(root,n);
+const opts={windowsHide:true,encoding:'utf8',timeout:30000};
+const src=fs.readFileSync(file('Draw or Die.html'),'utf8');
+const lib=src.slice(src.indexOf('function mulberry32('),src.indexOf('function hashSigned('))+'\n'+src.slice(src.indexOf('function pencilScore('),src.indexOf('  let musicSource'));
+const samples=new Function(lib+'\nreturn filmAudio()')();
+assert(samples.every(v=>Number.isFinite(v)&&Math.abs(v)<1));
+const buf=Buffer.from(samples.buffer);
+assert.equal(buf.length,18*48000*8);
+const ff='ffmpeg';
+const args=['-nostats','-f','f32le','-ar','48000','-ac','2','-i','pipe:0'];
+const measure=cp.spawnSync(ff,[...args,'-af','ebur128=peak=true','-f','null','-'],{...opts,input:buf}).stderr.split('Summary:').at(-1);
+console.log(measure);
+const gain=-30.25-Number(measure.match(/I:\s*([-\d.]+) LUFS/)[1]);
+assert.ok(Math.abs(gain)<15);
+const out=cp.spawnSync(ff,['-y','-v','error',...args,'-af','volume='+gain+'dB','-c:a','pcm_s24le',file('mix.wav'),'-af','volume='+(gain+10)+'dB','-b:a','80k',file('audition.mp3')],{...opts,input:buf});
+assert.equal(out.status,0,out.stderr);
+console.log('Gain',gain);

@@ -1,0 +1,38 @@
+Create DRAW OR DIE, an original 18-second animated short in Gemini Canvas. Return one complete, runnable HTML artifact with inline JavaScript and Canvas 2D. One tap on Start plays the whole film. It should make sense with the sound off.
+
+A giant pink eraser chases a stick figure across a notebook page. A yellow pencil draws the escape route one step ahead. Then the pencil breaks. Now the runner has to draw.
+
+ART DIRECTION
+
+Give it the charm of a handmade school notebook flipbook. Warm ivory paper, faint blue rules, dark graphite, one bright red scarf streaming behind the runner. Give the pencil a strip of exposed wood and a sharp black point. Give the eraser a worn slanted corner, a graphite smudge and a trail of rubber crumbs. Only the two real stationery objects cast soft shadows onto the page.
+
+Use bold, slightly uneven strokes with tapered ends and a few fine hatch marks. Keep the irregularities fixed to the drawing so the lines stay steady. The runner has a big round head, two expressive eyes, flexible limbs and oversized black shoes. Keep the figure about one fifth of the frame height. Make the poses readable on a phone.
+
+THE SHOT
+
+0–3 seconds | One step from disaster
+Open mid-sprint. The eraser slams down just behind the runner's heel and scrubs away the black path. The pale printed rules survive. Ahead, the path ends. The runner steps into thin air, eyes wide. A pencil dives in from above and draws a narrow bridge under the falling shoe. Show the tip passing under the sole just before the foot lands.
+
+3–7 seconds | Outrun the eraser
+The pencil draws three quick steps up, then sweeps into a curved launch ramp. The runner takes each step in stride. The eraser wipes the steps out one by one, gaining ground. At the lip the runner crouches, pushes off and sails over a wide blank gap. At the top of the jump, the legs keep running in midair for two absurd little strides. The pencil draws a short landing ledge just in time. Land in a low skid. The camera settles here.
+
+7–11 seconds | Snap
+The runner looks down, then back. The eraser scrubs toward them across the gap. In the clear space beside the runner, the pencil rapidly sketches a small upright cartoon rocket with a pointed nose, round window and one fin. As it starts the near fin, the graphite tip snaps off. The pencil recoils out of frame. A chunky black shard bounces once at the runner's feet. Hold for half a second as the eyes go from the shard to the unfinished rocket.
+
+11–15 seconds | Finish the drawing
+The runner grabs the shard in both hands and drags it across the paper to complete the missing triangular fin in two strokes. Make the new line grow directly from the shard. The instant the outline closes, the rocket sputters to life. The runner springs through the round window. Show the face and red scarf inside. The eraser reaches the base.
+
+15–18 seconds | Just missed
+The rocket shoots diagonally up and right a split second before the ledge disappears. Leave a curling graphite smoke trail. The eraser lunges, catches only the smoke and squeaks to a stop on clean paper. Follow the rocket just enough to keep it in the upper right. The runner waves from the window. Hold that last clear image for half a second. No end card or automatic restart.
+
+HOW TO MAKE IT WORK
+
+Use one continuous side view in 16:9. Track right smoothly during the chase, leaving room ahead for the pencil. Keep its shaft clear of the runner's face. Use a simple scripted timeline with key poses and curved jumps. Draw the path from the same points that guide the pencil tip and the runner's foot contacts. Reveal only the part already drawn and remove the part the eraser has crossed. Plant each supporting foot on the paper until push-off. Let the scarf trail the motion and swing forward when the runner brakes.
+
+Use one clock in seconds, independent of frame rate. Keep the art scalable for native 3840 × 2160 rendering at 60 fps with a function that can draw any frame at t = frameIndex / 60. R replays from zero. Hide Start during playback. Keep the film free of text, UI, logos and watermarks. No external files, libraries or network calls.
+
+Add quiet original Web Audio effects if available. Use quick pencil scratches, soft foot taps, a rubber squeak, a crisp snap followed by a brief silence, then a little ignition cough and a soft whoosh. Keep playback working without audio.
+
+Check the bridge landing, the last stair, the broken tip, the two finishing strokes and the launch. Fix any visible gaps, sliding feet or sudden jumps. Preserve the chase and the ending if you need to simplify decoration.
+
+Outside the artifact, briefly report what you actually tested and what remains unverified. Include measured build time in minutes and seconds and estimated API cost in USD with the basis for the estimate. If timing, token counts or pricing are unavailable, mark the affected figures as unavailable. Never invent measurements or claim you watched or heard a test you could not run.

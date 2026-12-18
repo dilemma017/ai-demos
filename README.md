@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Draw or Die](demos/draw-or-die/)
+
+[![A stick figure in a red scarf races up stairs as a pencil draws them and a pink eraser wipes them away](demos/draw-or-die/preview.jpg)](demos/draw-or-die/)
+
+I asked Helium to make a giant pink eraser the villain of a chase scene. The pencil has to draw each step before the runner lands on it. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/draw-or-die/draw-or-die.mp4) · [Read the prompt](demos/draw-or-die/prompt.txt) · [Open the source](demos/draw-or-die/src/Draw%20or%20Die.html)
+
 ### [Ravine Express](demos/ravine-express/)
 
 [![A yellow mail plane banking past a waterfall in a red rock canyon](demos/ravine-express/preview.jpg)](demos/ravine-express/)

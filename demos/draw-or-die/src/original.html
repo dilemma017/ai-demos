@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>DRAW OR DIE</title>
+<style>
+  /* Fullscreen dark-slate matte presentation stage */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #1c1d21;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Georgia, serif;
+  }
+  #stage {
+    position: relative;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+    border-radius: 4px;
+    overflow: hidden;
+    background: #f5efe0;
+  }
+  #filmCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  /* Minimal tactile Start button centered on the opening notebook frame */
+  #startBtn {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    padding: 15px 38px;
+    font-size: clamp(18px, 2.2vw, 26px);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #1d1e24;
+    background: rgba(245, 239, 224, 0.94);
+    border: 3px solid #1d1e24;
+    border-radius: 999px;
+    box-shadow: 0 6px 0 #1d1e24, 0 12px 28px rgba(0, 0, 0, 0.24);
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    z-index: 10;
+  }
+  #startBtn:hover {
+    background: #fffaf0;
+    transform: translate(-50%, -53%);
+    box-shadow: 0 8px 0 #1d1e24, 0 16px 32px rgba(0, 0, 0, 0.28);
+  }
+  #startBtn:active {
+    transform: translate(-50%, -46%);
+    box-shadow: 0 2px 0 #1d1e24, 0 6px 14px rgba(0, 0, 0, 0.22);
+  }
+  #startBtn.hidden {
+    display: none;
+  }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="filmCanvas" width="1920" height="1080"></canvas>
+    <button id="startBtn" type="button" aria-label="Start film">Start</button>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================================
+   * 1. CONSTANTS & DETERMINISTIC HELPERS
+   * ========================================================================= */
+  const LOGICAL_W = 1920;
+  const LOGICAL_H = 1080;
+  const DURATION = 18.0;
+  const FPS = 60;
+  const TOTAL_FRAMES = 1080;
+
+  const COLORS = {
+    paper: '#f5efe0',
+    ruleBlue: 'rgba(105, 150, 200, 0.34)',
+    marginRed: 'rgba(215, 120, 126, 0.28)',
+    graphite: '#1d1e24',
+    graphiteGhost: 'rgba(32, 34, 42, 0.28)',
+    graphiteSoft: 'rgba(42, 44, 54, 0.18)',
+    shadow: 'rgba(38, 30, 22, 0.14)',
+    shadowSoft: 'rgba(38, 30, 22, 0.08)',
+    scarf: '#d92626',
+    scarfDark: '#9e1919',
+    pencilTop: '#f7ca3e',
+    pencilMid: '#eab01e',
+    pencilDark: '#cc8f12',
+    pencilWood: '#e5c398',
+    pencilWoodDark: '#cfa575',
+    ferrule: '#c9ccd1',
+    ferruleDark: '#8b8f98',
+    eraserTop: '#f7b8be',
+    eraserBody: '#ee919c',
+    eraserSide: '#d26f7c',
+    smudge: '#4c494e'
+  };
+
+  // Clamp & interpolation utilities
+  const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+  const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const invLerp = (a, b, v) => clamp01((v - a) / (b - a));
+  const smoothstep = (t) => {
+    const x = clamp01(t);
+    return x * x * (3 - 2 * x);
+  };
+  const easeOutCubic = (t) => {
+    const x = clamp01(t);
+    return 1 - Math.pow(1 - x, 3);
+  };
+  const easeInCubic = (t) => {
+    const x = clamp01(t);
+    return x * x * x;
+  };
+  const easeInOutCubic = (t) => {
+    const x = clamp01(t);
+    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  };
+
+  // Deterministic PRNG (mulberry32)
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Fast stateless hash in [-1, 1]
+  function hashSigned(seed, idx) {
+    let n = Math.imul(seed ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(idx + 1, 0xc2b2ae35);
+    n = (n ^ (n >>> 15)) >>> 0;
+    n = Math.imul(n, 0x2c1b3c6d) >>> 0;
+    n = (n ^ (n >>> 12)) >>> 0;
+    return (n / 4294967296) * 2 - 1;
+  }
+
+  function hash01(seed, idx) {
+    return hashSigned(seed, idx) * 0.5 + 0.5;
+  }
+
+  /* =========================================================================
+   * 2. PRE-BAKED TILEABLE WARM IVORY PAPER TEXTURE
+   * ========================================================================= */
+  let paperPatternCanvas = null;
+  function getPaperTile() {
+    if (paperPatternCanvas) return paperPatternCanvas;
+    const size = 512;
+    const c = document.createElement('canvas');
+    c.width = size;
+    c.height = size;
+    const pctx = c.getContext('2d');
+    const rand = mulberry32(1987421);
+
+    // Base warm ivory
+    pctx.fillStyle = COLORS.paper;
+    pctx.fillRect(0, 0, size, size);
+
+    // Subtle tonal patches
+    for (let i = 0; i < 60; i++) {
+      const x = rand() * size;
+      const y = rand() * size;
+      const r = 30 + rand() * 75;
+      pctx.fillStyle = rand() > 0.5 ? 'rgba(222, 210, 184, 0.08)' : 'rgba(255, 251, 240, 0.09)';
+      pctx.beginPath();
+      pctx.arc(x, y, r, 0, Math.PI * 2);
+      pctx.fill();
+    }
+
+    // Microscopic tooth flecks
+    for (let i = 0; i < 2200; i++) {
+      const x = rand() * size;
+      const y = rand() * size;
+      const w = 1 + rand() * 1.4;
+      const alpha = 0.03 + rand() * 0.055;
+      pctx.fillStyle = rand() > 0.35 ? `rgba(125, 110, 88, ${alpha})` : `rgba(255, 255, 255, ${alpha * 1.2})`;
+      pctx.fillRect(x, y, w, w);
+    }
+
+    // Delicate paper fibers
+    pctx.lineWidth = 0.7;
+    for (let i = 0; i < 140; i++) {
+      const x = rand() * size;
+      const y = rand() * size;
+      const len = 5 + rand() * 16;
+      const ang = rand() * Math.PI * 2;
+      pctx.strokeStyle = rand() > 0.4 ? 'rgba(130, 114, 90, 0.055)' : 'rgba(255, 250, 238, 0.09)';
+      pctx.beginPath();
+      pctx.moveTo(x, y);
+      pctx.quadraticCurveTo(
+        x + Math.cos(ang + 0.3) * len * 0.5,
+        y + Math.sin(ang + 0.3) * len * 0.5,
+        x + Math.cos(ang) * len,
+        y + Math.sin(ang) * len
+      );
+      pctx.stroke();
+    }
+
+    paperPatternCanvas = c;
+    return c;
+  }
+
+  /* =========================================================================
+   * 3. SHARED WORLD GEOMETRY (Single Source of Truth)
+   * ========================================================================= */
+  // Cubic bezier evaluator for launch ramp
+  const RAMP_P0 = { x: 2020, y: 548 };
+  const RAMP_P1 = { x: 2145, y: 562 };
+  const RAMP_P2 = { x: 2295, y: 542 };
+  const RAMP_P3 = { x: 2420, y: 478 };
+
+  function evalCubic(p0, p1, p2, p3, u) {
+    const m = 1 - u;
+    return {
+      x: m * m * m * p0.x + 3 * m * m * u * p1.x + 3 * m * u * u * p2.x + u * u * u * p3.x,
+      y: m * m * m * p0.y + 3 * m * m * u * p1.y + 3 * m * u * u * p2.y + u * u * u * p3.y
+    };
+  }
+
+  function evalRampX(x) {
+    // Approximate u for x in [2020, 2420] via binary search
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 12; i++) {
+      const mid = (lo + hi) * 0.5;
+      const p = evalCubic(RAMP_P0, RAMP_P1, RAMP_P2, RAMP_P3, mid);
+      if (p.x < x) lo = mid; else hi = mid;
+    }
+    return evalCubic(RAMP_P0, RAMP_P1, RAMP_P2, RAMP_P3, (lo + hi) * 0.5).y;
+  }
+
+  function evalRampSlope(x) {
+    const dx = 4;
+    const y1 = evalRampX(clamp(x - dx, 2020, 2420));
+    const y2 = evalRampX(clamp(x + dx, 2020, 2420));
+    return Math.atan2(y2 - y1, dx * 2);
+  }
+
+  // Exact rocket geometry constants
+  const ROCKET = {
+    x: 3700,
+    yBase: 680,
+    halfW: 52,
+    bodyTop: 504,
+    bodyBot: 648,
+    noseY: 412,
+    winX: 3700,
+    winY: 540,
+    winOuter: 34,
+    winInner: 26,
+    p0: { x: 3750, y: 596 },
+    p1: { x: 3804, y: 680 },
+    p2: { x: 3742, y: 650 },
+    pSnap: { x: 3766, y: 621 }
+  };
+
+  // Build world path segments once
+  function buildWorldSegments() {
+    const segA = [];
+    for (let x = -400; x <= 780; x += 40) segA.push({ x, y: 760 });
+    segA.push({ x: 780, y: 760 });
+
+    const segB = [];
+    for (let x = 780; x <= 1480; x += 35) segB.push({ x, y: 776 });
+
+    // Stair 1..3 + curved ramp
+    const stair1 = [
+      { x: 1480, y: 776 },
+      { x: 1480, y: 700 },
+      { x: 1660, y: 700 }
+    ];
+    const stair2 = [
+      { x: 1660, y: 700 },
+      { x: 1660, y: 624 },
+      { x: 1840, y: 624 }
+    ];
+    const stair3 = [
+      { x: 1840, y: 624 },
+      { x: 1840, y: 548 },
+      { x: 2020, y: 548 }
+    ];
+    const ramp = [];
+    for (let i = 0; i <= 24; i++) {
+      ramp.push(evalCubic(RAMP_P0, RAMP_P1, RAMP_P2, RAMP_P3, i / 24));
+    }
+
+    const segD = [];
+    for (let x = 3020; x <= 3980; x += 32) segD.push({ x, y: 680 });
+
+    return { segA, segB, stair1, stair2, stair3, ramp, segD };
+  }
+  const WORLD = buildWorldSegments();
+
+  // Helper: slice polyline by arc length progress u in [0, 1]
+  function polylineLength(pts) {
+    let len = 0;
+    for (let i = 1; i < pts.length; i++) {
+      len += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+    }
+    return len;
+  }
+
+  function slicePolylineByU(pts, u0, u1) {
+    const a = clamp01(u0);
+    const b = clamp01(u1);
+    if (b <= a || pts.length < 2) return [];
+    const total = polylineLength(pts);
+    const dStart = total * a;
+    const dEnd = total * b;
+    const out = [];
+    let acc = 0;
+    for (let i = 1; i < pts.length; i++) {
+      const p0 = pts[i - 1];
+      const p1 = pts[i];
+      const segLen = Math.hypot(p1.x - p0.x, p1.y - p0.y);
+      const next = acc + segLen;
+      if (next >= dStart && acc <= dEnd && segLen > 0.0001) {
+        const t0 = clamp01((dStart - acc) / segLen);
+        const t1 = clamp01((dEnd - acc) / segLen);
+        if (out.length === 0) {
+          out.push({ x: lerp(p0.x, p1.x, t0), y: lerp(p0.y, p1.y, t0) });
+        }
+        out.push({ x: lerp(p0.x, p1.x, t1), y: lerp(p0.y, p1.y, t1) });
+      }
+      acc = next;
+    }
+    return out;
+  }
+
+  function pointOnPolyline(pts, u) {
+    const clamped = clamp01(u);
+    if (pts.length === 0) return { x: 0, y: 0 };
+    if (clamped <= 0) return pts[0];
+    if (clamped >= 1) return pts[pts.length - 1];
+    const total = polylineLength(pts);
+    const target = total * clamped;
+    let acc = 0;
+    for (let i = 1; i < pts.length; i++) {
+      const p0 = pts[i - 1];
+      const p1 = pts[i];
+      const segLen = Math.hypot(p1.x - p0.x, p1.y - p0.y);
+      if (acc + segLen >= target) {
+        const f = segLen > 0.0001 ? (target - acc) / segLen : 0;
+        return { x: lerp(p0.x, p1.x, f), y: lerp(p0.y, p1.y, f) };
+      }
+      acc += segLen;
+    }
+    return pts[pts.length - 1];
+  }
+
+  // Exact surface Y for runner/eraser queries along x
+  function getFloorY(x) {
+    if (x < 780) return 760;
+    if (x >= 780 && x <= 1480) return 776;
+    if (x > 1480 && x <= 1660) return 700;
+    if (x > 1660 && x <= 1840) return 624;
+    if (x > 1840 && x <= 2020) return 548;
+    if (x > 2020 && x <= 2420) return evalRampX(x);
+    if (x >= 3020 && x <= 3980) return 680;
+    return 680;
+  }
+
+  /* =========================================================================
+   * 4. HAND-DRAWN GRAPHITE STROKE ENGINE (World-locked wobble)
+   * ========================================================================= */
+  function drawSketchPolyline(ctx, pts, opts = {}) {
+    if (!pts || pts.length < 2) return;
+    const seed = opts.seed || 11;
+    const width = opts.width || 6.5;
+    const wobble = opts.wobble ?? 1.4;
+    const color = opts.color || COLORS.graphite;
+    const ghost = opts.ghost !== false;
+    const yOffset = opts.yOffset || 0; // push stroke center down so top edge sits at pathY
+
+    // Subdivide gently for organic hand-drawn feel
+    const sub = [];
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      sub.push({
+        x: p.x + hashSigned(seed, i * 2) * wobble,
+        y: p.y + yOffset + hashSigned(seed, i * 2 + 1) * wobble
+      });
+      if (i < pts.length - 1) {
+        const q = pts[i + 1];
+        const dist = Math.hypot(q.x - p.x, q.y - p.y);
+        if (dist > 34) {
+          const steps = Math.min(4, Math.floor(dist / 26));
+          for (let s = 1; s < steps; s++) {
+            const f = s / steps;
+            sub.push({
+              x: lerp(p.x, q.x, f) + hashSigned(seed + 71, i * 11 + s * 3) * wobble * 0.9,
+              y: lerp(p.y, q.y, f) + yOffset + hashSigned(seed + 71, i * 11 + s * 3 + 1) * wobble * 0.9
+            });
+          }
+        }
+      }
+    }
+
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    // Secondary dry-pencil ghost pass
+    if (ghost) {
+      ctx.strokeStyle = COLORS.graphiteGhost;
+      ctx.lineWidth = Math.max(1.5, width * 0.48);
+      ctx.beginPath();
+      ctx.moveTo(sub[0].x + 1.2, sub[0].y + 1.3);
+      for (let i = 1; i < sub.length; i++) {
+        ctx.lineTo(sub[i].x + 1.2, sub[i].y + 1.3);
+      }
+      ctx.stroke();
+    }
+
+    // Main bold tapered graphite stroke
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(sub[0].x, sub[0].y);
+    for (let i = 1; i < sub.length; i++) {
+      ctx.lineTo(sub[i].x, sub[i].y);
+    }
+    ctx.stroke();
+
+    // Subtle crisp inner core highlight variation
+    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+    ctx.lineWidth = Math.max(1, width * 0.22);
+    ctx.beginPath();
+    ctx.moveTo(sub[0].x - 0.5, sub[0].y - 1.0);
+    for (let i = 1; i < sub.length; i++) {
+      ctx.lineTo(sub[i].x - 0.5, sub[i].y - 1.0);
+    }
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawHatchUnder(ctx, pts, seed, depth = 16, spacing = 18) {
+    if (!pts || pts.length < 2) return;
+    const len = polylineLength(pts);
+    const count = Math.floor(len / spacing);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(29, 30, 36, 0.42)';
+    ctx.lineWidth = 1.6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    for (let i = 1; i < count; i++) {
+      const u = i / count;
+      const p = pointOnPolyline(pts, u);
+      const jitter = hashSigned(seed, i) * 3;
+      const h = depth + hashSigned(seed + 19, i) * 5;
+      ctx.moveTo(p.x + jitter, p.y + 5);
+      ctx.lineTo(p.x + jitter - 7, p.y + 5 + h);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawSketchCircle(ctx, cx, cy, r, seed, opts = {}) {
+    const segs = opts.segs || 28;
+    const wobble = opts.wobble ?? 1.2;
+    const uEnd = clamp01(opts.uEnd ?? 1);
+    const pts = [];
+    const maxI = Math.ceil(segs * uEnd);
+    for (let i = 0; i <= maxI; i++) {
+      const a = (i / segs) * Math.PI * 2 - Math.PI * 0.5;
+      const rr = r + hashSigned(seed, i) * wobble;
+      pts.push({ x: cx + Math.cos(a) * rr, y: cy + Math.sin(a) * rr });
+    }
+    if (opts.fill) {
+      ctx.save();
+      ctx.fillStyle = opts.fill;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    drawSketchPolyline(ctx, pts, {
+      seed: seed + 5,
+      width: opts.width || 4.8,
+      wobble: 0.5,
+      color: opts.color || COLORS.graphite,
+      ghost: opts.ghost !== false
+    });
+  }
+
+  /* =========================================================================
+   * 5. TIMELINE STATE: ERASER, PENCIL, CAMERA & RUNNER
+   * ========================================================================= */
+  // Eraser front X across the whole film
+  function getEraserX(t) {
+    if (t < 0.25) return 175;
+    if (t < 2.2) return lerp(175, 860, easeInOutCubic(invLerp(0.25, 2.2, t)));
+    if (t < 3.0) return lerp(860, 1480, invLerp(2.2, 3.0, t));
+    if (t < 3.65) return lerp(1480, 1660, invLerp(3.0, 3.65, t));
+    if (t < 4.05) return lerp(1660, 1840, invLerp(3.65, 4.05, t));
+    if (t < 4.42) return lerp(1840, 2020, invLerp(4.05, 4.42, t));
+    if (t < 5.05) return lerp(2020, 2430, easeInCubic(invLerp(4.42, 5.05, t)));
+    if (t < 7.0) return lerp(2430, 2620, easeOutCubic(invLerp(5.05, 7.0, t)));
+    if (t < 10.0) return lerp(2620, 3020, easeInOutCubic(invLerp(7.0, 10.0, t)));
+    if (t < 14.9) return lerp(3020, 3600, invLerp(10.0, 14.9, t));
+    if (t < 15.55) return lerp(3600, 3980, invLerp(14.9, 15.55, t));
+    return 3980;
+  }
+
+  function getEraserPose(t) {
+    const scrubWave = Math.sin(t * 26) * (t >= 0.25 && t < 15.55 ? 5 : 0);
+    let x = getEraserX(t) - 65; // front scrubbing corner leads
+    let y = 760;
+    let angle = 0.08;
+    let elev = 0;
+
+    if (t < 0.25) {
+      const u = easeInCubic(invLerp(0, 0.25, t));
+      x = 175 - 65;
+      y = lerp(520, 760, u);
+      elev = lerp(120, 0, u);
+      angle = lerp(-0.18, 0.11, u);
+    } else if (t < 15.0) {
+      const fx = clamp(x + 65, -400, 3980);
+      if (fx > 2420 && fx < 3020) {
+        // Hovering slightly while crossing the wide gap aggressively
+        y = lerp(478, 680, invLerp(2420, 3020, fx)) + Math.sin(t * 16) * 8;
+        elev = 18;
+      } else {
+        y = getFloorY(fx);
+        elev = 0;
+      }
+      if (t >= 0.25 && t < 0.36) {
+        // Little slam squash rebound
+        const s = invLerp(0.25, 0.36, t);
+        angle = 0.11 + Math.sin(s * Math.PI) * 0.08;
+      } else {
+        angle = 0.09 + Math.sin(t * 20) * 0.025;
+      }
+      x += scrubWave;
+    } else if (t < 16.35) {
+      // Lunge upward-right after the launching rocket, catch smoke, skid to stop
+      const u = easeOutCubic(invLerp(15.0, 15.75, t));
+      const stopU = easeOutCubic(invLerp(15.75, 16.35, t));
+      x = lerp(3580, 3860, u);
+      y = lerp(680, 595, u);
+      elev = lerp(0, 24, u * (1 - stopU * 0.6));
+      const jitter = t > 15.75 ? Math.sin((t - 15.75) * 44) * (1 - stopU) * 0.09 : 0;
+      angle = lerp(0.1, -0.26, u) + jitter;
+    } else {
+      x = 3860;
+      y = 595;
+      elev = 10;
+      angle = -0.18;
+    }
+
+    return { x, y, angle, elev };
+  }
+
+  // Pencil state: visible, tip position, angle (shaft ALWAYS points up-right to keep runner's face clear!)
+  function getPencilPose(t) {
+    // Hidden after recoil
+    if (t < 0.68 || t >= 9.68) {
+      return { visible: false, x: 0, y: 0, angle: -0.68, broken: t >= 9.18, elev: 40 };
+    }
+    const baseAngle = -0.62; // shaft extends up & right (away from runner's face!)
+
+    // Dive in for bridge
+    if (t < 1.04) {
+      const u = easeOutCubic(invLerp(0.68, 1.04, t));
+      return {
+        visible: true,
+        x: lerp(1080, 780, u),
+        y: lerp(220, 776, u),
+        angle: lerp(-0.85, baseAngle, u),
+        broken: false,
+        elev: lerp(160, 0, u)
+      };
+    }
+    // Draw bridge
+    if (t < 1.95) {
+      const u = invLerp(1.04, 1.95, t);
+      return {
+        visible: true,
+        x: lerp(780, 1480, u),
+        y: 776,
+        angle: baseAngle + Math.sin(t * 28) * 0.02,
+        broken: false,
+        elev: 0
+      };
+    }
+    // Hover ahead waiting for stairs
+    if (t < 2.68) {
+      const u = smoothstep(invLerp(1.95, 2.68, t));
+      return {
+        visible: true,
+        x: 1480 + Math.sin(u * Math.PI) * 30,
+        y: 776 - Math.sin(u * Math.PI) * 48,
+        angle: baseAngle - 0.08,
+        broken: false,
+        elev: Math.sin(u * Math.PI) * 36
+      };
+    }
+    // Stair 1
+    if (t < 3.04) {
+      const p = pointOnPolyline(WORLD.stair1, invLerp(2.68, 3.04, t));
+      return { visible: true, x: p.x, y: p.y, angle: baseAngle, broken: false, elev: 0 };
+    }
+    // Stair 2
+    if (t < 3.36) {
+      const p = pointOnPolyline(WORLD.stair2, invLerp(3.04, 3.36, t));
+      return { visible: true, x: p.x, y: p.y, angle: baseAngle, broken: false, elev: 0 };
+    }
+    // Stair 3
+    if (t < 3.68) {
+      const p = pointOnPolyline(WORLD.stair3, invLerp(3.36, 3.68, t));
+      return { visible: true, x: p.x, y: p.y, angle: baseAngle, broken: false, elev: 0 };
+    }
+    // Launch ramp
+    if (t < 4.26) {
+      const p = pointOnPolyline(WORLD.ramp, invLerp(3.68, 4.26, t));
+      return { visible: true, x: p.x, y: p.y, angle: baseAngle - 0.05, broken: false, elev: 0 };
+    }
+    // Lift across wide gap toward landing ledge
+    if (t < 5.56) {
+      const u = easeInOutCubic(invLerp(4.26, 5.56, t));
+      return {
+        visible: true,
+        x: lerp(2420, 3020, u),
+        y: lerp(478, 680, u) - Math.sin(u * Math.PI) * 190,
+        angle: lerp(-0.72, -0.58, u),
+        broken: false,
+        elev: Math.sin(u * Math.PI) * 110
+      };
+    }
+    // Draw landing ledge
+    if (t < 6.42) {
+      const u = invLerp(5.56, 6.42, t);
+      return {
+        visible: true,
+        x: lerp(3020, 3980, u),
+        y: 680,
+        angle: baseAngle,
+        broken: false,
+        elev: 0
+      };
+    }
+    // Drift up waiting to draw rocket
+    if (t < 7.55) {
+      const u = easeInOutCubic(invLerp(6.42, 7.55, t));
+      return {
+        visible: true,
+        x: lerp(3980, ROCKET.x - ROCKET.halfW, u),
+        y: lerp(680, ROCKET.bodyBot, u) - Math.sin(u * Math.PI) * 90,
+        angle: -0.68,
+        broken: false,
+        elev: Math.sin(u * Math.PI) * 60
+      };
+    }
+    // Rocket hull & nozzle
+    if (t < 8.05) {
+      const u = invLerp(7.55, 8.05, t);
+      return {
+        visible: true,
+        x: lerp(ROCKET.x - ROCKET.halfW, ROCKET.x + ROCKET.halfW, (u * 2) % 1),
+        y: lerp(ROCKET.bodyBot, ROCKET.bodyTop, u),
+        angle: -0.58,
+        broken: false,
+        elev: 0
+      };
+    }
+    // Rocket nose cone
+    if (t < 8.38) {
+      const u = invLerp(8.05, 8.38, t);
+      const x = u < 0.5
+        ? lerp(ROCKET.x - ROCKET.halfW, ROCKET.x, u * 2)
+        : lerp(ROCKET.x, ROCKET.x + ROCKET.halfW, (u - 0.5) * 2);
+      const y = u < 0.5
+        ? lerp(ROCKET.bodyTop, ROCKET.noseY, u * 2)
+        : lerp(ROCKET.noseY, ROCKET.bodyTop, (u - 0.5) * 2);
+      return { visible: true, x, y, angle: -0.54, broken: false, elev: 0 };
+    }
+    // Round window
+    if (t < 8.68) {
+      const u = invLerp(8.38, 8.68, t);
+      const a = u * Math.PI * 2 - Math.PI * 0.5;
+      return {
+        visible: true,
+        x: ROCKET.winX + Math.cos(a) * ROCKET.winOuter,
+        y: ROCKET.winY + Math.sin(a) * ROCKET.winOuter,
+        angle: -0.58,
+        broken: false,
+        elev: 0
+      };
+    }
+    // Left fin
+    if (t < 8.95) {
+      const u = invLerp(8.68, 8.95, t);
+      return {
+        visible: true,
+        x: lerp(ROCKET.x - ROCKET.halfW, ROCKET.x - 104, u),
+        y: lerp(596, 680, u),
+        angle: -0.62,
+        broken: false,
+        elev: 0
+      };
+    }
+    // Near (right) fin down to snap point
+    if (t < 9.18) {
+      const u = invLerp(8.95, 9.18, t);
+      return {
+        visible: true,
+        x: lerp(ROCKET.p0.x, ROCKET.pSnap.x, u),
+        y: lerp(ROCKET.p0.y, ROCKET.pSnap.y, u),
+        angle: -0.55,
+        broken: false,
+        elev: 0
+      };
+    }
+    // Snap & recoil up-right out of frame
+    const ru = easeOutCubic(invLerp(9.18, 9.65, t));
+    return {
+      visible: true,
+      x: lerp(ROCKET.pSnap.x, 4620, ru),
+      y: lerp(ROCKET.pSnap.y, -160, ru),
+      angle: lerp(-0.55, -0.95, ru),
+      broken: true,
+      elev: lerp(0, 180, ru)
+    };
+  }
+
+  // Fallen graphite shard position & angle
+  function getShardState(t) {
+    if (t < 9.18) return { visible: false };
+    // Falling & bouncing once
+    if (t < 9.62) {
+      const u = invLerp(9.18, 9.62, t);
+      return {
+        visible: true,
+        x: lerp(ROCKET.pSnap.x, 3510, u),
+        y: lerp(ROCKET.pSnap.y, 680, u) - Math.sin(u * Math.PI) * 58,
+        angle: lerp(0.2, 4.1, u)
+      };
+    }
+    if (t < 9.88) {
+      const u = invLerp(9.62, 9.88, t);
+      return {
+        visible: true,
+        x: lerp(3510, 3465, u),
+        y: 680 - Math.sin(u * Math.PI) * 28,
+        angle: lerp(4.1, 5.2, u)
+      };
+    }
+    if (t < 11.25) {
+      return { visible: true, x: 3465, y: 676, angle: 5.2 };
+    }
+    // Held in both hands moving around rocket to draw finishing strokes
+    if (t < 11.80) {
+      const u = smoothstep(invLerp(11.25, 11.80, t));
+      return {
+        visible: true,
+        x: lerp(3465, ROCKET.pSnap.x, u),
+        y: lerp(652, ROCKET.pSnap.y, u),
+        angle: lerp(5.2, 2.35, u)
+      };
+    }
+    // Stroke 1: P_snap -> P1
+    if (t < 12.40) {
+      const u = invLerp(11.80, 12.40, t);
+      return {
+        visible: true,
+        x: lerp(ROCKET.pSnap.x, ROCKET.p1.x, u),
+        y: lerp(ROCKET.pSnap.y, ROCKET.p1.y, u),
+        angle: 2.35
+      };
+    }
+    if (t < 12.52) {
+      return { visible: true, x: ROCKET.p1.x, y: ROCKET.p1.y, angle: 2.8 };
+    }
+    // Stroke 2: P1 -> P2
+    if (t < 13.08) {
+      const u = invLerp(12.52, 13.08, t);
+      return {
+        visible: true,
+        x: lerp(ROCKET.p1.x, ROCKET.p2.x, u),
+        y: lerp(ROCKET.p1.y, ROCKET.p2.y, u),
+        angle: 2.85
+      };
+    }
+    // Dropped quietly beside rocket base
+    return { visible: true, x: 3835, y: 676, angle: 1.9 };
+  }
+
+  // Rocket flight path (for rocket AND exhaust smoke trail)
+  function getRocketTransform(t) {
+    if (t < 15.0) {
+      // Sputter shake between 13.10 and 15.0
+      const shake = t >= 13.1 ? Math.sin(t * 58) * lerp(1.5, 4.2, invLerp(13.1, 15.0, t)) : 0;
+      const shakeY = t >= 13.1 ? Math.cos(t * 52) * lerp(0.8, 2.4, invLerp(13.1, 15.0, t)) : 0;
+      return { x: ROCKET.x + shake, y: ROCKET.yBase + shakeY, angle: 0 };
+    }
+    // Diagonal launch up & right
+    const u = easeOutCubic(invLerp(15.0, 17.45, t));
+    const uRaw = clamp01((t - 15.0) / 2.45);
+    const x = lerp(ROCKET.x, 4580, u);
+    const y = lerp(ROCKET.yBase, 240, easeOutCubic(uRaw)) - Math.sin(uRaw * Math.PI) * 55;
+    const angle = lerp(0, 0.73, smoothstep(invLerp(15.0, 16.5, t))); // ~42 deg right-up
+    return { x, y, angle };
+  }
+
+  // Runner world anchor X, Y and animation phase
+  function getRunnerState(t) {
+    let x = 340;
+    let y = 760;
+    let facing = 1;
+    let mode = 'sprint';
+    let eyeMode = 'determined'; // determined | shock | panic | lookDownLeft | shardToFin | focus | happy
+    let crouch = 0;
+    let lean = 0.22;
+    let inRocket = false;
+    let wave = false;
+
+    if (t < 1.00) {
+      x = lerp(340, 780, invLerp(0, 1.00, t));
+      y = 760;
+      mode = 'sprint';
+    } else if (t < 1.32) {
+      // Stepping off cliff into thin air
+      const u = invLerp(1.00, 1.32, t);
+      x = lerp(780, 905, u);
+      y = lerp(760, 776, easeInCubic(u));
+      mode = 'cliffDrop';
+      eyeMode = 'shock';
+      lean = 0.14;
+    } else if (t < 3.00) {
+      x = lerp(905, 1480, invLerp(1.32, 3.00, t));
+      y = 776;
+      mode = 'sprint';
+    } else if (t < 4.20) {
+      // Ascending stairs cleanly
+      x = lerp(1480, 2020, invLerp(3.00, 4.20, t));
+      y = getFloorY(x);
+      mode = 'sprint';
+      lean = 0.28;
+    } else if (t < 4.66) {
+      x = lerp(2020, 2290, invLerp(4.20, 4.66, t));
+      y = evalRampX(x);
+      mode = 'sprint';
+      lean = 0.18;
+    } else if (t < 4.92) {
+      // Deep crouch before push-off
+      const u = invLerp(4.66, 4.92, t);
+      x = lerp(2290, 2420, u);
+      y = evalRampX(x);
+      crouch = Math.sin(u * Math.PI) * 28;
+      lean = 0.34;
+      mode = 'sprint';
+    } else if (t < 6.22) {
+      // Wide gap parabolic jump with two absurd midair strides
+      const u = invLerp(4.92, 6.22, t);
+      x = lerp(2420, 3110, u);
+      y = lerp(478, 680, u) - Math.sin(u * Math.PI) * 255;
+      mode = 'airRun';
+      eyeMode = 'panic';
+      lean = lerp(0.32, 0.12, u);
+    } else if (t < 6.90) {
+      // Low skid landing
+      const u = easeOutCubic(invLerp(6.22, 6.90, t));
+      x = lerp(3110, 3320, u);
+      y = 680;
+      crouch = 26 * (1 - u * 0.45);
+      lean = lerp(-0.28, -0.06, u);
+      mode = 'skid';
+      eyeMode = 'determined';
+    } else if (t < 10.75) {
+      x = 3320;
+      y = 680;
+      mode = 'stand';
+      lean = 0;
+      if (t < 7.55) {
+        eyeMode = 'lookDownLeft';
+      } else if (t < 9.95) {
+        eyeMode = 'shock';
+      } else if (t < 10.22) {
+        eyeMode = 'lookShard';
+      } else {
+        eyeMode = 'lookFin';
+      }
+    } else if (t < 11.25) {
+      const u = smoothstep(invLerp(10.75, 11.25, t));
+      x = lerp(3320, 3450, u);
+      y = 680;
+      crouch = Math.sin(u * Math.PI) * 34;
+      mode = 'reach';
+      eyeMode = 'focus';
+      lean = 0.25;
+    } else if (t < 11.75) {
+      const u = smoothstep(invLerp(11.25, 11.75, t));
+      x = lerp(3450, 3855, u);
+      y = 680 - Math.sin(u * Math.PI) * 42;
+      facing = -1;
+      mode = 'hop';
+      eyeMode = 'focus';
+      lean = -0.1;
+    } else if (t < 13.08) {
+      x = 3855;
+      y = 680;
+      facing = -1;
+      mode = 'drawShard';
+      eyeMode = 'focus';
+      lean = -0.18;
+    } else if (t < 13.45) {
+      x = 3855;
+      y = 680;
+      facing = -1;
+      crouch = Math.sin(invLerp(13.08, 13.45, t) * Math.PI) * 24;
+      mode = 'stand';
+      eyeMode = 'happy';
+    } else if (t < 14.15) {
+      // Spring cleanly into the round window
+      const u = smoothstep(invLerp(13.45, 14.15, t));
+      x = lerp(3855, ROCKET.winX, u);
+      y = lerp(680, ROCKET.winY + 24, u) - Math.sin(u * Math.PI) * 75;
+      facing = -1;
+      mode = 'jumpIn';
+      eyeMode = 'happy';
+    } else {
+      inRocket = true;
+      eyeMode = 'happy';
+      wave = t >= 15.6;
+    }
+
+    return { x, y, facing, mode, eyeMode, crouch, lean, inRocket, wave };
+  }
+
+  // Smooth camera tracking
+  function getCamera(t) {
+    let cx = 700;
+    let cy = 540;
+    if (t < 6.22) {
+      const r = getRunnerState(t);
+      cx = r.x + 360;
+      cy = 540;
+    } else if (t < 6.95) {
+      const r = getRunnerState(t);
+      const u = smoothstep(invLerp(6.22, 6.95, t));
+      cx = lerp(r.x + 360, 3520, u);
+      cy = 540;
+    } else if (t < 15.0) {
+      cx = 3520;
+      cy = 540;
+    } else {
+      const u = easeInOutCubic(invLerp(15.0, 17.35, t));
+      cx = lerp(3520, 4120, u);
+      cy = lerp(540, 460, u);
+    }
+    return { x: cx, y: cy };
+  }
+
+  /* =========================================================================
+   * 6. 2-BONE ANALYTICAL IK SOLVER
+   * ========================================================================= */
+  function solveIK(hipX, hipY, targetX, targetY, L1, L2, bendDir) {
+    const dx = targetX - hipX;
+    const dy = targetY - hipY;
+    const dist = clamp(Math.hypot(dx, dy), 2, L1 + L2 - 0.5);
+    const a = (L1 * L1 - L2 * L2 + dist * dist) / (2 * dist);
+    const h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+    const midX = hipX + (a * dx) / dist;
+    const midY = hipY + (a * dy) / dist;
+    return {
+      x: midX + (bendDir * h * dy) / dist,
+      y: midY - (bendDir * h * dx) / dist
+    };
+  }
+
+  /* =========================================================================
+   * 7. RENDERING COMPONENTS
+   * ========================================================================= */
+  function drawPaperAndRules(ctx, cam) {
+    const left = cam.x - LOGICAL_W * 0.5 - 64;
+    const top = cam.y - LOGICAL_H * 0.5 - 64;
+    const w = LOGICAL_W + 128;
+    const h = LOGICAL_H + 128;
+
+    // Tileable warm ivory paper grain locked to world coordinates
+    const tile = getPaperTile();
+    const pat = ctx.createPattern(tile, 'repeat');
+    ctx.save();
+    ctx.fillStyle = pat || COLORS.paper;
+    ctx.fillRect(left, top, w, h);
+
+    // Faint blue horizontal notebook rules every 64px (y=760 aligned!)
+    ctx.strokeStyle = COLORS.ruleBlue;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    const firstRule = Math.floor((top - 120) / 64) * 64 + 120;
+    for (let ry = firstRule; ry < top + h + 64; ry += 64) {
+      ctx.moveTo(left, ry);
+      ctx.lineTo(left + w, ry);
+    }
+    ctx.stroke();
+
+    // Faint pink vertical margin line far left at x = 120
+    if (120 >= left - 4 && 120 <= left + w + 4) {
+      ctx.strokeStyle = COLORS.marginRed;
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      ctx.moveTo(120, top);
+      ctx.lineTo(120, top + h);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawWorldPath(ctx, t) {
+    const eraserX = getEraserX(t);
+
+    // Segment A: pre-existing [-400..780, y=760]
+    if (eraserX < 780) {
+      const uStart = clamp01((eraserX - (-400)) / (780 - (-400)));
+      const pts = slicePolylineByU(WORLD.segA, uStart, 1);
+      drawSketchPolyline(ctx, pts, { seed: 101, width: 7.5, yOffset: 3.5 });
+    }
+
+    // Brief gray smudge fading behind eraser along surviving paper rules
+    if (t >= 0.25 && t < 15.8) {
+      ctx.save();
+      const sLen = 220;
+      const sx = eraserX - sLen;
+      const sy = getFloorY(clamp(eraserX - 40, -400, 3980));
+      const grad = ctx.createLinearGradient(sx, sy, eraserX, sy);
+      grad.addColorStop(0, 'rgba(90,88,92,0)');
+      grad.addColorStop(1, 'rgba(90,88,92,0.14)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(sx, sy - 14, sLen, 28);
+      ctx.restore();
+    }
+
+    // Segment B: Bridge [780..1480, y=776] drawn 1.04 -> 1.95s
+    if (t >= 1.04) {
+      const uDraw = invLerp(1.04, 1.95, t);
+      const uErase = clamp01((eraserX - 780) / (1480 - 780));
+      if (uDraw > uErase) {
+        const pts = slicePolylineByU(WORLD.segB, uErase, uDraw);
+        drawHatchUnder(ctx, pts, 202, 16, 22);
+        drawSketchPolyline(ctx, pts, { seed: 202, width: 7.5, yOffset: 3.5 });
+      }
+    }
+
+    // Stair 1: 2.68 -> 3.04s
+    if (t >= 2.68) {
+      const uDraw = invLerp(2.68, 3.04, t);
+      const uErase = clamp01((eraserX - 1480) / 180) * 0.7;
+      if (uDraw > uErase) {
+        const pts = slicePolylineByU(WORLD.stair1, uErase, uDraw);
+        drawHatchUnder(ctx, pts, 301, 14, 18);
+        drawSketchPolyline(ctx, pts, { seed: 301, width: 7.5, yOffset: 3.2 });
+      }
+    }
+    // Stair 2: 3.04 -> 3.36s
+    if (t >= 3.04) {
+      const uDraw = invLerp(3.04, 3.36, t);
+      const uErase = clamp01((eraserX - 1660) / 180) * 0.7;
+      if (uDraw > uErase) {
+        const pts = slicePolylineByU(WORLD.stair2, uErase, uDraw);
+        drawHatchUnder(ctx, pts, 302, 14, 18);
+        drawSketchPolyline(ctx, pts, { seed: 302, width: 7.5, yOffset: 3.2 });
+      }
+    }
+    // Stair 3: 3.36 -> 3.68s
+    if (t >= 3.36) {
+      const uDraw = invLerp(3.36, 3.68, t);
+      const uErase = clamp01((eraserX - 1840) / 180) * 0.7;
+      if (uDraw > uErase) {
+        const pts = slicePolylineByU(WORLD.stair3, uErase, uDraw);
+        drawHatchUnder(ctx, pts, 303, 14, 18);
+        drawSketchPolyline(ctx, pts, { seed: 303, width: 7.5, yOffset: 3.2 });
+      }
+    }
+    // Launch ramp: 3.68 -> 4.26s
+    if (t >= 3.68) {
+      const uDraw = invLerp(3.68, 4.26, t);
+      const uErase = clamp01((eraserX - 2020) / 400);
+      if (uDraw > uErase) {
+        const pts = slicePolylineByU(WORLD.ramp, uErase, uDraw);
+        drawHatchUnder(ctx, pts, 404, 16, 20);
+        drawSketchPolyline(ctx, pts, { seed: 404, width: 7.8, yOffset: 3.5 });
+      }
+    }
+
+    // Segment D: Landing ledge [3020..3980, y=680] drawn 5.56 -> 6.42s
+    if (t >= 5.56) {
+      const uDraw = invLerp(5.56, 6.42, t);
+      const uErase = clamp01((eraserX - 3020) / (3980 - 3020));
+      if (uDraw > uErase) {
+        const pts = slicePolylineByU(WORLD.segD, uErase, uDraw);
+        drawHatchUnder(ctx, pts, 505, 16, 22);
+        drawSketchPolyline(ctx, pts, { seed: 505, width: 7.8, yOffset: 3.5 });
+      }
+    }
+  }
+
+  function drawRubberCrumbs(ctx, t) {
+    if (t < 0.30) return;
+    const count = Math.min(90, Math.floor((t - 0.25) * 6.5));
+    ctx.save();
+    for (let i = 0; i < count; i++) {
+      const spawnT = 0.28 + i * (15.6 / 95);
+      if (spawnT > t) break;
+      const age = t - spawnT;
+      const sx = getEraserX(spawnT) - 70 + hashSigned(801, i) * 18;
+      const sy = getFloorY(clamp(sx, -400, 3980));
+      const vx = -45 - hash01(802, i) * 65;
+      const hopT = clamp01(age / 0.35);
+      const x = sx + vx * Math.min(age, 0.45);
+      const y = sy - Math.sin(hopT * Math.PI) * (12 + hash01(803, i) * 18) + (hash01(804, i) * 8);
+      const size = 3 + hash01(805, i) * 4.5;
+      ctx.fillStyle = i % 3 === 0 ? '#767074' : '#e88b98';
+      ctx.beginPath();
+      ctx.ellipse(x, y, size, size * 0.55, hashSigned(806, i) * 1.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawRocket(ctx, t, runner) {
+    if (t < 7.55) return;
+    const tf = getRocketTransform(t);
+    ctx.save();
+    ctx.translate(tf.x, tf.y);
+    ctx.rotate(tf.angle);
+    // Shift local coordinates so (0, 0) is rocket base center (ROCKET.x, ROCKET.yBase)
+    ctx.translate(-ROCKET.x, -ROCKET.yBase);
+
+    // Subtle paper fill inside hull so blue rules don't clutter window/body
+    if (t >= 8.05) {
+      ctx.save();
+      ctx.fillStyle = COLORS.paper;
+      ctx.beginPath();
+      ctx.moveTo(ROCKET.x - ROCKET.halfW, ROCKET.bodyBot);
+      ctx.lineTo(ROCKET.x - ROCKET.halfW, ROCKET.bodyTop);
+      ctx.quadraticCurveTo(ROCKET.x - ROCKET.halfW, 438, ROCKET.x, ROCKET.noseY);
+      ctx.quadraticCurveTo(ROCKET.x + ROCKET.halfW, 438, ROCKET.x + ROCKET.halfW, ROCKET.bodyTop);
+      ctx.lineTo(ROCKET.x + ROCKET.halfW, ROCKET.bodyBot);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Hull & nozzle (7.55 -> 8.05)
+    if (t >= 7.55) {
+      const u = invLerp(7.55, 8.05, t);
+      const leftWall = slicePolylineByU([{ x: ROCKET.x - ROCKET.halfW, y: ROCKET.bodyBot }, { x: ROCKET.x - ROCKET.halfW, y: ROCKET.bodyTop }], 0, u);
+      const rightWall = slicePolylineByU([{ x: ROCKET.x + ROCKET.halfW, y: ROCKET.bodyBot }, { x: ROCKET.x + ROCKET.halfW, y: ROCKET.bodyTop }], 0, u);
+      drawSketchPolyline(ctx, leftWall, { seed: 601, width: 6 });
+      drawSketchPolyline(ctx, rightWall, { seed: 602, width: 6 });
+      if (u > 0.25) {
+        drawSketchPolyline(ctx, [{ x: ROCKET.x - ROCKET.halfW, y: ROCKET.bodyBot }, { x: ROCKET.x + ROCKET.halfW, y: ROCKET.bodyBot }], { seed: 603, width: 5.5 });
+      }
+      if (u > 0.65) {
+        drawSketchPolyline(ctx, [
+          { x: ROCKET.x - 30, y: ROCKET.bodyBot },
+          { x: ROCKET.x - 36, y: 668 },
+          { x: ROCKET.x + 36, y: 668 },
+          { x: ROCKET.x + 30, y: ROCKET.bodyBot }
+        ], { seed: 604, width: 5 });
+      }
+    }
+
+    // Nose cone (8.05 -> 8.38)
+    if (t >= 8.05) {
+      const u = invLerp(8.05, 8.38, t);
+      const nosePts = [
+        { x: ROCKET.x - ROCKET.halfW, y: ROCKET.bodyTop },
+        { x: ROCKET.x - 28, y: 446 },
+        { x: ROCKET.x, y: ROCKET.noseY },
+        { x: ROCKET.x + 28, y: 446 },
+        { x: ROCKET.x + ROCKET.halfW, y: ROCKET.bodyTop }
+      ];
+      drawSketchPolyline(ctx, slicePolylineByU(nosePts, 0, u), { seed: 605, width: 6 });
+    }
+
+    // Back / left fin (8.68 -> 8.95)
+    if (t >= 8.68) {
+      const u = invLerp(8.68, 8.95, t);
+      const finL = [
+        { x: ROCKET.x - ROCKET.halfW, y: 596 },
+        { x: ROCKET.x - 104, y: 680 },
+        { x: ROCKET.x - 42, y: 650 }
+      ];
+      drawSketchPolyline(ctx, slicePolylineByU(finL, 0, u), { seed: 606, width: 5.8 });
+    }
+
+    // Near / right fin: partial by pencil (8.95 -> 9.18), finished by runner shard strokes (11.80 -> 13.08)!
+    if (t >= 8.95) {
+      const u0 = invLerp(8.95, 9.18, t);
+      drawSketchPolyline(ctx, slicePolylineByU([ROCKET.p0, ROCKET.pSnap], 0, u0), { seed: 607, width: 5.8 });
+    }
+    if (t >= 11.80) {
+      const u1 = invLerp(11.80, 12.40, t);
+      drawSketchPolyline(ctx, slicePolylineByU([ROCKET.pSnap, ROCKET.p1], 0, u1), { seed: 608, width: 6.2 });
+    }
+    if (t >= 12.52) {
+      const u2 = invLerp(12.52, 13.08, t);
+      drawSketchPolyline(ctx, slicePolylineByU([ROCKET.p1, ROCKET.p2], 0, u2), { seed: 609, width: 6.2 });
+    }
+
+    // Round porthole window (8.38 -> 8.68)
+    if (t >= 8.38) {
+      const u = invLerp(8.38, 8.68, t);
+      drawSketchCircle(ctx, ROCKET.winX, ROCKET.winY, ROCKET.winOuter, 610, { uEnd: u, width: 5.2, fill: COLORS.paper });
+      if (u > 0.7) {
+        drawSketchCircle(ctx, ROCKET.winX, ROCKET.winY, ROCKET.winInner, 611, { width: 3.4 });
+      }
+    }
+
+    // Ignition flame under nozzle
+    if (t >= 13.10) {
+      const flick = 0.8 + 0.35 * Math.sin(t * 48);
+      const len = (t < 15.0 ? lerp(20, 48, invLerp(13.1, 15.0, t)) : 120) * flick;
+      ctx.save();
+      ctx.fillStyle = '#f29e2e';
+      ctx.strokeStyle = COLORS.graphite;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(ROCKET.x - 24, 668);
+      ctx.quadraticCurveTo(ROCKET.x, 668 + len, ROCKET.x + 24, 668);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#ffe074';
+      ctx.beginPath();
+      ctx.moveTo(ROCKET.x - 12, 668);
+      ctx.quadraticCurveTo(ROCKET.x, 668 + len * 0.6, ROCKET.x + 12, 668);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Runner peeking happily & waving inside the round porthole window!
+    if (runner.inRocket) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(ROCKET.winX, ROCKET.winY, ROCKET.winInner - 1, 0, Math.PI * 2);
+      ctx.clip();
+
+      // Red scarf inside window
+      ctx.fillStyle = COLORS.scarf;
+      ctx.beginPath();
+      ctx.ellipse(ROCKET.winX - 4, ROCKET.winY + 20, 22, 10, -0.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Head inside window
+      ctx.fillStyle = COLORS.paper;
+      ctx.strokeStyle = COLORS.graphite;
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.arc(ROCKET.winX, ROCKET.winY + 2, 19, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Happy arc eyes & smile
+      ctx.strokeStyle = COLORS.graphite;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(ROCKET.winX - 6, ROCKET.winY - 2, 4, Math.PI * 1.1, Math.PI * 1.9);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(ROCKET.winX + 7, ROCKET.winY - 2, 4, Math.PI * 1.1, Math.PI * 1.9);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(ROCKET.winX + 1, ROCKET.winY + 5, 6.5, 0.15, Math.PI - 0.15);
+      ctx.stroke();
+      ctx.restore();
+
+      // Waving hand peeking outside the window rim
+      if (runner.wave) {
+        const wAng = Math.sin(t * 14) * 0.45;
+        ctx.save();
+        ctx.translate(ROCKET.winX + 26, ROCKET.winY - 4);
+        ctx.rotate(wAng - 0.5);
+        ctx.strokeStyle = COLORS.graphite;
+        ctx.lineWidth = 6.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(18, -18);
+        ctx.stroke();
+        ctx.fillStyle = COLORS.paper;
+        ctx.beginPath();
+        ctx.arc(20, -20, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    ctx.restore();
+  }
+
+  function drawSmokeTrail(ctx, t) {
+    if (t < 13.10) return;
+    ctx.save();
+    // Sputter puffs before launch
+    if (t >= 13.10 && t < 15.15) {
+      for (let i = 0; i < 4; i++) {
+        const pt = 13.10 + i * 0.35;
+        if (t < pt) continue;
+        const age = t - pt;
+        const r = 10 + age * 28;
+        const alpha = clamp01(1 - age / 1.4) * 0.55;
+        ctx.strokeStyle = `rgba(29,30,36,${alpha})`;
+        ctx.fillStyle = `rgba(245,239,224,${alpha * 0.8})`;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(ROCKET.x - 16 + i * 10 - age * 14, 678 + Math.sin(i) * 4, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+    // Sweeping curling graphite smoke trail along rocket launch path
+    if (t >= 15.0) {
+      const steps = Math.floor((Math.min(t, 17.5) - 15.0) * 18);
+      for (let i = 0; i < steps; i++) {
+        const st = 15.0 + i * (1 / 18);
+        // Eraser lunges and catches a bite of the lower smoke around st < 15.4
+        if (t > 15.55 && i < 6) continue;
+        const tf = getRocketTransform(st);
+        const ex = tf.x - Math.sin(tf.angle) * 20;
+        const ey = tf.y + Math.cos(tf.angle) * 16;
+        const r = 13 + (t - st) * 14 + hash01(910, i) * 6;
+        ctx.fillStyle = 'rgba(236, 230, 214, 0.72)';
+        ctx.strokeStyle = 'rgba(29, 30, 36, 0.52)';
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        ctx.arc(ex + hashSigned(911, i) * 8, ey + hashSigned(912, i) * 8, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawRunner(ctx, t, r) {
+    if (r.inRocket) return;
+    const isRun = r.mode === 'sprint' || r.mode === 'airRun';
+    const cycle = r.mode === 'airRun' ? (t - 4.92) * 18 : t * 14.5;
+    const bob = isRun ? Math.abs(Math.sin(cycle)) * 10 : 0;
+
+    const hipX = r.x;
+    const hipY = r.y - 76 + r.crouch - bob;
+    const shX = hipX + Math.sin(r.lean) * 58;
+    const shY = hipY - Math.cos(r.lean) * 58;
+    const headX = shX + Math.sin(r.lean) * 34;
+    const headY = shY - Math.cos(r.lean) * 34;
+
+    // 1. Bright red scarf ribbon (historical trail + swings forward during low skid!)
+    ctx.save();
+    const nodes = [];
+    for (let k = 0; k < 8; k++) {
+      const kt = Math.max(0, t - k * 0.032);
+      const kr = getRunnerState(kt);
+      const skidSwing = r.mode === 'skid' ? k * 24 : -k * 18 * r.facing;
+      nodes.push({
+        x: kr.x + Math.sin(kr.lean) * 54 + skidSwing,
+        y: kr.y - 126 + kr.crouch + Math.sin(t * 14 + k * 0.9) * (3 + k * 1.6) + k * 2.5
+      });
+    }
+    ctx.strokeStyle = COLORS.scarfDark;
+    ctx.lineWidth = 17;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(shX, shY + 4);
+    for (let i = 1; i < nodes.length; i++) ctx.lineTo(nodes[i].x, nodes[i].y);
+    ctx.stroke();
+
+    ctx.strokeStyle = COLORS.scarf;
+    ctx.lineWidth = 12;
+    ctx.beginPath();
+    ctx.moveTo(shX, shY + 2);
+    for (let i = 1; i < nodes.length; i++) ctx.lineTo(nodes[i].x, nodes[i].y);
+    ctx.stroke();
+    ctx.restore();
+
+    // Foot targets (2-bone IK)
+    let fLX, fLY, fRX, fRY;
+    if (isRun) {
+      const stride = r.mode === 'airRun' ? 38 : 48;
+      fLX = hipX + Math.sin(cycle + Math.PI) * stride;
+      fLY = r.y - Math.max(0, Math.cos(cycle + Math.PI)) * 34;
+      fRX = hipX + Math.sin(cycle) * stride;
+      fRY = r.y - Math.max(0, Math.cos(cycle)) * 34;
+    } else if (r.mode === 'cliffDrop') {
+      fLX = hipX - 24; fLY = r.y - 26;
+      fRX = hipX + 34; fRY = r.y - 14;
+    } else if (r.mode === 'skid') {
+      fLX = hipX - 24; fLY = r.y;
+      fRX = hipX + 36; fRY = r.y;
+    } else {
+      fLX = hipX - 18 * r.facing; fLY = r.y;
+      fRX = hipX + 18 * r.facing; fRY = r.y;
+    }
+
+    const kneeL = solveIK(hipX, hipY, fLX, fLY, 44, 44, r.facing);
+    const kneeR = solveIK(hipX, hipY, fRX, fRY, 44, 44, r.facing);
+
+    // Draw legs + oversized black shoes
+    ctx.save();
+    ctx.strokeStyle = COLORS.graphite;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 9.5;
+    // Back leg
+    ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(kneeL.x, kneeL.y); ctx.lineTo(fLX, fLY); ctx.stroke();
+    // Front leg
+    ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(kneeR.x, kneeR.y); ctx.lineTo(fRX, fRY); ctx.stroke();
+
+    // Oversized chunky black shoes
+    const drawShoe = (fx, fy) => {
+      ctx.save();
+      ctx.translate(fx, fy - 7);
+      ctx.fillStyle = COLORS.graphite;
+      ctx.beginPath();
+      ctx.ellipse(8 * r.facing, 0, 22, 10.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    };
+    drawShoe(fLX, fLY);
+    drawShoe(fRX, fRY);
+
+    // Spine
+    ctx.lineWidth = 10.5;
+    ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(shX, shY); ctx.stroke();
+
+    // Arms (both grip shard when drawing fin!)
+    const shard = getShardState(t);
+    let hLX, hLY, hRX, hRY;
+    if (r.mode === 'drawShard' && shard.visible) {
+      hLX = shard.x; hLY = shard.y;
+      hRX = shard.x + 6; hRY = shard.y - 4;
+    } else if (isRun) {
+      hLX = shX + Math.sin(cycle) * 38; hLY = shY + 28 - Math.cos(cycle) * 14;
+      hRX = shX + Math.sin(cycle + Math.PI) * 38; hRY = shY + 28 - Math.cos(cycle + Math.PI) * 14;
+    } else if (r.mode === 'cliffDrop') {
+      hLX = shX - 38; hLY = shY - 26;
+      hRX = shX + 38; hRY = shY - 30;
+    } else {
+      hLX = shX - 22; hLY = shY + 34;
+      hRX = shX + 26; hRY = shY + 28;
+    }
+    const elbL = solveIK(shX, shY, hLX, hLY, 36, 36, -r.facing);
+    const elbR = solveIK(shX, shY, hRX, hRY, 36, 36, -r.facing);
+    ctx.lineWidth = 8.5;
+    ctx.beginPath(); ctx.moveTo(shX, shY); ctx.lineTo(elbL.x, elbL.y); ctx.lineTo(hLX, hLY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(shX, shY); ctx.lineTo(elbR.x, elbR.y); ctx.lineTo(hRX, hRY); ctx.stroke();
+    ctx.restore();
+
+    // Big round head with warm ivory paper fill
+    drawSketchCircle(ctx, headX, headY, 36, 701, { width: 6.5, fill: COLORS.paper });
+
+    // Expressive eyes (zero text!)
+    const ex = headX + (r.eyeMode === 'lookDownLeft' ? -10 : 8 * r.facing);
+    const ey = headY - (r.eyeMode === 'lookShard' ? -8 : 3);
+    const eyeR = r.eyeMode === 'shock' || r.eyeMode === 'panic' ? 6.2 : 4.6;
+    ctx.save();
+    ctx.fillStyle = COLORS.graphite;
+    ctx.beginPath(); ctx.arc(ex - 9, ey, eyeR, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(ex + 9, ey, eyeR, 0, Math.PI * 2); ctx.fill();
+    // Little white highlight glint
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(ex - 10, ey - 1.5, 1.8, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(ex + 8, ey - 1.5, 1.8, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawShard(ctx, t) {
+    const s = getShardState(t);
+    if (!s.visible) return;
+    ctx.save();
+    ctx.translate(s.x, s.y);
+    ctx.rotate(s.angle);
+    ctx.fillStyle = COLORS.graphite;
+    ctx.strokeStyle = '#0e0f12';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(-14, -22);
+    ctx.lineTo(12, -16);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawSnapBurst(ctx, t) {
+    if (t < 9.18 || t > 9.48) return;
+    const u = invLerp(9.18, 9.48, t);
+    ctx.save();
+    ctx.translate(ROCKET.pSnap.x, ROCKET.pSnap.y);
+    ctx.strokeStyle = `rgba(29,30,36,${1 - u})`;
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      const r0 = 10 + u * 20;
+      const r1 = 26 + u * 44;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0);
+      ctx.lineTo(Math.cos(a) * r1, Math.sin(a) * r1);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawGiantPencil(ctx, t) {
+    const p = getPencilPose(t);
+    if (!p.visible) return;
+
+    // Soft shadow onto notebook paper ONLY for real stationery objects
+    ctx.save();
+    ctx.translate(p.x + 22 + p.elev * 0.25, p.y + 18 + p.elev * 0.25);
+    ctx.rotate(p.angle);
+    ctx.fillStyle = COLORS.shadow;
+    ctx.beginPath();
+    ctx.ellipse(320, 12, 340, 32, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.angle);
+
+    const w = 66;
+    const hw = w * 0.5;
+    // Tip / exposed wood cone
+    if (!p.broken) {
+      ctx.fillStyle = COLORS.pencilWood;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(128, -hw);
+      ctx.lineTo(128, hw);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = COLORS.graphite;
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      // Sharp graphite cone
+      ctx.fillStyle = COLORS.graphite;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(44, -12);
+      ctx.lineTo(44, 12);
+      ctx.closePath();
+      ctx.fill();
+    } else {
+      // Jagged snapped wooden rim + short fractured graphite core
+      ctx.fillStyle = COLORS.pencilWood;
+      ctx.beginPath();
+      ctx.moveTo(26, -8);
+      ctx.lineTo(36, 4);
+      ctx.lineTo(128, -hw);
+      ctx.lineTo(128, hw);
+      ctx.lineTo(34, 10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = COLORS.graphite;
+      ctx.lineWidth = 4;
+      ctx.stroke();
+    }
+
+    // 3 hexagonal yellow shaded facets extending right (+X)
+    ctx.fillStyle = COLORS.pencilTop;
+    ctx.fillRect(128, -hw, 640, w / 3);
+    ctx.fillStyle = COLORS.pencilMid;
+    ctx.fillRect(128, -hw + w / 3, 640, w / 3);
+    ctx.fillStyle = COLORS.pencilDark;
+    ctx.fillRect(128, -hw + (w * 2) / 3, 640, w / 3);
+
+    // Bold dark outline
+    ctx.strokeStyle = COLORS.graphite;
+    ctx.lineWidth = 4.5;
+    ctx.strokeRect(128, -hw, 640, w);
+
+    // Ferrule band
+    ctx.fillStyle = COLORS.ferrule;
+    ctx.fillRect(700, -hw, 68, w);
+    ctx.strokeRect(700, -hw, 68, w);
+    ctx.restore();
+  }
+
+  function drawGiantEraser(ctx, t) {
+    const e = getEraserPose(t);
+
+    // Soft shadow onto notebook paper ONLY for real stationery objects
+    ctx.save();
+    ctx.translate(e.x + 18 + e.elev * 0.25, e.y - 8 + e.elev * 0.25);
+    ctx.rotate(e.angle);
+    ctx.fillStyle = COLORS.shadow;
+    ctx.beginPath();
+    ctx.ellipse(-60, 12, 132, 34, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(e.x, e.y);
+    ctx.rotate(e.angle);
+
+    // Thick beveled pink rubber block with worn slanted front-bottom corner
+    ctx.fillStyle = COLORS.eraserBody;
+    ctx.strokeStyle = COLORS.graphite;
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(-160, -124);
+    ctx.lineTo(68, -124);
+    ctx.lineTo(68, -28);
+    ctx.lineTo(42, 0); // worn slanted scrubbing corner
+    ctx.lineTo(-160, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Light top face
+    ctx.fillStyle = COLORS.eraserTop;
+    ctx.fillRect(-156, -120, 220, 32);
+
+    // Darkened graphite smudge intensifying as it erases
+    const smudgeA = clamp01(0.18 + (t / 15.0) * 0.55);
+    ctx.fillStyle = `rgba(60, 56, 62, ${smudgeA})`;
+    ctx.beginPath();
+    ctx.moveTo(68, -28);
+    ctx.lineTo(42, 0);
+    ctx.lineTo(-4, 0);
+    ctx.lineTo(26, -34);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  /* =========================================================================
+   * 8. STATELESS RENDER FUNCTION & PUBLIC API
+   * ========================================================================= */
+  const mainCanvas = document.getElementById('filmCanvas');
+  let backingW = 1920;
+  let backingH = 1080;
+
+  function renderAtTime(tRaw, targetCanvas) {
+    const t = clamp(Number(tRaw) || 0, 0, DURATION);
+    const canvas = targetCanvas || mainCanvas;
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width;
+    const h = canvas.height;
+
+    ctx.save();
+    ctx.setTransform(w / LOGICAL_W, 0, 0, h / LOGICAL_H, 0, 0);
+
+    const cam = getCamera(t);
+    ctx.translate(LOGICAL_W * 0.5 - cam.x, LOGICAL_H * 0.5 - cam.y);
+
+    // World layers
+    drawPaperAndRules(ctx, cam);
+    drawWorldPath(ctx, t);
+    drawRubberCrumbs(ctx, t);
+
+    const runner = getRunnerState(t);
+    drawSmokeTrail(ctx, t);
+    drawRocket(ctx, t, runner);
+    drawShard(ctx, t);
+    drawRunner(ctx, t, runner);
+    drawSnapBurst(ctx, t);
+
+    // Stationery objects cast soft shadows and sit cleanly in front
+    drawGiantPencil(ctx, t);
+    drawGiantEraser(ctx, t);
+
+    ctx.restore();
+  }
+
+  function renderFrame(frameIndex, targetCanvas) {
+    renderAtTime(clamp(frameIndex, 0, TOTAL_FRAMES) / FPS, targetCanvas);
+  }
+
+  function setRenderResolution(width, height) {
+    backingW = Math.max(320, Math.floor(width));
+    backingH = Math.max(180, Math.floor(height));
+    mainCanvas.width = backingW;
+    mainCanvas.height = backingH;
+    renderAtTime(currentTime);
+  }
+
+  window.DRAW_OR_DIE = {
+    duration: DURATION,
+    fps: FPS,
+    totalFrames: TOTAL_FRAMES,
+    renderAtTime,
+    renderFrame,
+    setRenderResolution
+  };
+
+  /* =========================================================================
+   * 9. QUIET PROCEDURAL WEB AUDIO FOLEY ENGINE
+   * ========================================================================= */
+  let audioCtx = null;
+  let masterGain = null;
+  let lastAudioTime = -1;
+
+  function initAudio() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) {
+        audioCtx = new AC();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.26;
+        const lpf = audioCtx.createBiquadFilter();
+        lpf.type = 'lowpass';
+        lpf.frequency.value = 5200;
+        masterGain.connect(lpf);
+        lpf.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+    } catch (_) {}
+  }
+
+  function playNoiseBurst(dur, freq, q, vol) {
+    if (!audioCtx || !masterGain) return;
+    try {
+      const buf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * dur), audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      const bp = audioCtx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = freq;
+      bp.Q.value = q;
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(vol, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      src.connect(bp);
+      bp.connect(g);
+      g.connect(masterGain);
+      src.start();
+    } catch (_) {}
+  }
+
+  function playTone(f0, f1, dur, vol) {
+    if (!audioCtx || !masterGain) return;
+    try {
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f0, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(f1, audioCtx.currentTime + dur);
+      g.gain.setValueAtTime(vol, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(g);
+      g.connect(masterGain);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (_) {}
+  }
+
+  const AUDIO_EVENTS = [
+    { t: 0.25, fn: () => { playTone(820, 620, 0.16, 0.22); playNoiseBurst(0.14, 1400, 1.8, 0.2); } },
+    { t: 1.04, fn: () => playNoiseBurst(0.32, 3200, 2.2, 0.18) },
+    { t: 1.32, fn: () => playTone(145, 58, 0.08, 0.28) },
+    { t: 2.68, fn: () => playNoiseBurst(0.35, 3400, 2.2, 0.16) },
+    { t: 3.68, fn: () => playNoiseBurst(0.4, 3000, 2.0, 0.18) },
+    { t: 5.56, fn: () => playNoiseBurst(0.42, 3300, 2.2, 0.18) },
+    { t: 6.22, fn: () => { playTone(150, 56, 0.1, 0.3); playNoiseBurst(0.38, 1200, 1.2, 0.2); } },
+    { t: 7.55, fn: () => playNoiseBurst(0.48, 3500, 2.4, 0.18) },
+    { t: 9.18, fn: () => { playTone(2000, 920, 0.09, 0.34); playNoiseBurst(0.06, 4200, 3.0, 0.35); } },
+    { t: 9.62, fn: () => playTone(620, 280, 0.05, 0.16) },
+    { t: 9.88, fn: () => playTone(520, 240, 0.04, 0.12) },
+    { t: 11.80, fn: () => playNoiseBurst(0.38, 2800, 2.1, 0.18) },
+    { t: 12.52, fn: () => playNoiseBurst(0.36, 2900, 2.1, 0.18) },
+    { t: 13.10, fn: () => { playTone(110, 48, 0.12, 0.26); playNoiseBurst(0.14, 900, 1.2, 0.2); } },
+    { t: 13.28, fn: () => { playTone(120, 52, 0.12, 0.26); playNoiseBurst(0.14, 950, 1.2, 0.2); } },
+    { t: 15.00, fn: () => playNoiseBurst(1.1, 520, 0.9, 0.26) },
+    { t: 15.75, fn: () => playTone(1340, 690, 0.42, 0.22) }
+  ];
+
+  function updateAudio(t) {
+    if (!audioCtx) return;
+    for (let i = 0; i < AUDIO_EVENTS.length; i++) {
+      const ev = AUDIO_EVENTS[i];
+      if (ev.t > lastAudioTime && ev.t <= t) {
+        ev.fn();
+      }
+    }
+    lastAudioTime = t;
+  }
+
+  /* =========================================================================
+   * 10. PLAYBACK LOOP & CONTROLS
+   * ========================================================================= */
+  const startBtn = document.getElementById('startBtn');
+  let playing = false;
+  let currentTime = 0;
+  let startPerf = 0;
+  let rafId = 0;
+
+  function tick(now) {
+    if (!playing) return;
+    currentTime = clamp((now - startPerf) / 1000, 0, DURATION);
+    renderAtTime(currentTime);
+    updateAudio(currentTime);
+    if (currentTime < DURATION) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      playing = false; // hold final frame indefinitely
+    }
+  }
+
+  function startFilm() {
+    initAudio();
+    startBtn.classList.add('hidden');
+    if (rafId) cancelAnimationFrame(rafId);
+    playing = true;
+    currentTime = 0;
+    lastAudioTime = -0.01;
+    startPerf = performance.now();
+    renderAtTime(0);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  startBtn.addEventListener('click', startFilm);
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'r' || e.key === 'R') {
+      startFilm();
+    }
+  });
+
+  // Render crisp opening frame immediately on load
+  renderAtTime(0);
+})();
+</script>
+</body>
+</html>
