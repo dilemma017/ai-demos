@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Ravine Express](demos/ravine-express/)
+
+[![A yellow mail plane banking past a waterfall in a red rock canyon](demos/ravine-express/preview.jpg)](demos/ravine-express/)
+
+I made this flight with GPT 6.3 Astra. As soon as the camera swings behind the biplane, I want to take the controls and see how close I can get to the water. [Download the film](https://github.com/dilemma017/ai-demos/releases/download/ravine-express/Ravine-Express-4K60.mp4) · [Read the prompt](demos/ravine-express/prompt.txt) · [Open the source](demos/ravine-express/src/)
+
 ### [Christmas Revolver](demos/christmas-revolver/)
 
 [![Red and green revolver skin with a Santa hat and tiny lights in falling snow](demos/christmas-revolver/preview.jpg)](demos/christmas-revolver/)

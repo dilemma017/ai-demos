@@ -1,0 +1,14 @@
+{
+  "name": "ravine-express",
+  "private": true,
+  "scripts": {
+    "stills": "node src/render.cjs 1280 0 58 365 485 637 836",
+    "score": "node src/sound.cjs",
+    "film": "npm run score && node src/render.cjs film && node src/color.cjs",
+    "verify": "node src/verify.cjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "23.11.1",
+    "three": "0.170.0"
+  }
+}

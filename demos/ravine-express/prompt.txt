@@ -1,0 +1,17 @@
+Ravine Express | GPT 6.3 Astra
+
+English translation of the creative brief
+
+You have creative freedom over the look of this original short film. Finish the standalone MP4, provide reproducible source code and verify the result. Take it beyond the sketch. Aim for striking visuals, creativity and exceptional craftsmanship. No making-of footage, explanation, tutorial, branding, title card, captions, model names or prices. Give it original cinematic action that reads clearly on a phone from the first second, with a memorable twist. Write original code, draw your own graphics and synthesize sounds to match the movement, with subtle music. Take time to refine the details.
+
+At dawn, a yellow mail biplane with fabric wings comes into view, flying incredibly low between waterfalls in a misty red rock canyon covered in moss. Make the pilot’s scarf, the bracing wires, the ribs under the fabric, the spinning propeller disc and the raindrops easy to see. The camera banks with the plane and dives through a curtain of water beneath a stone arch. On the other side, reveal terraced rice fields and wildflowers rising through the clouds, with a dozen colorful hot air balloons looming out of the mist. Give us a dizzying sense of perspective, close passes over the ground, a deliberate flight path a pilot could follow and increasingly warm colors. Design an original setting and aircraft. No text.
+
+About 10–20 seconds, adjusted as needed. For detailed 3D and continuous drawn animation, render at native 3840 × 2160 with 60 distinct frames per second. For pixel art, preserve the original pixel grid. Deliver an H.264 yuv420p BT.709 MP4 with a quiet opening and a mix around −30 LUFS.
+
+Original Hungarian creative brief (personal details and local workflow instructions omitted)
+
+Te most ennek az egy eredeti rövidfilmnek az alkotója vagy, önálló vizuális döntési szabadsággal. Készítsd el ténylegesen a végleges önálló helyi MP4-et, a reprodukálható forrást és az ellenőrzést. Vidd végig, a vázlat után is. [A megrendelő] a látványt, kreativitást és kivételes kidolgozottságot keresi. Nincs werk, magyarázat, tutorial, márka, címkártya, felirat, modell- vagy áradat. Az első másodperctől mutatós, telefonon érthető, eredeti, filmes akció és emlékezetes fordulat legyen. Eredeti kód, saját grafika és szintetizált, mozdulatokhoz illő hang, finom zene. Szánj időt a valódi részletekre és a javításra.
+
+Egy eredeti, sárga, vászonszárnyú kétfedelű postagép kerül elénk hajnalban, ahogy egy ködös, mohás vörös sziklakanyon vízesései közt elképesztő mélyrepülést végez. A pilóta sálja, merevítő huzalok, bordázott textil, légcsavartárcsa és esőfoltok is olvashatóak. A kamera a géppel együtt billen, a sziklaív alatt vízfüggönybe bukik. A túloldalon vadvirágos, felhőket áttörő, teraszos rizsföldek és tucatnyi, párában növekvő színes hőlégballon tárul fel. Szédítő perspektíva, földközeli elsuhanások, szándékos, repülhető ív, egyre mélyülő meleg színek. Eredeti környezet és jármű, semmi szöveg.
+
+Kb. 10–20 mp, igény szerint adaptáld. Részletgazdag 3D-nél és folyamatos rajzanimációnál natív 3840 × 2160 60 valódi fps, pixel artnál a saját tiszta pixelrácsod, H.264 yuv420p BT.709 MP4, halk indulás, kb. −30 LUFS.
