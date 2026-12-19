@@ -1,0 +1,10 @@
+{
+  "name": "blackwater-bloom",
+  "private": true,
+  "scripts": {
+    "stills": "node src/bloom.cjs 178 360 707",
+    "score": "node src/score.cjs",
+    "film": "npm run score && node src/bloom.cjs render",
+    "verify": "pwsh -NoProfile -File src/check.ps1"
+  }
+}

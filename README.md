@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Blackwater Bloom](demos/blackwater-bloom/)
+
+[![Blue, turquoise and gold jellyfish rise above their reflections in black water](demos/blackwater-bloom/preview.jpg)](demos/blackwater-bloom/)
+
+I made a swarm of glowing jellyfish with GPT 6.3 Astra. You only see what they're up to when the camera gets high above the water. [Download the film](https://github.com/dilemma017/ai-demos/releases/download/blackwater-bloom/Blackwater-Bloom-4K60.mp4) · [Read the prompt](demos/blackwater-bloom/prompt.txt) · [Open the source](demos/blackwater-bloom/src/)
+
 ### [The 12 Days Machine · Day 7](demos/the-12-days-machine-day-07/)
 
 [![Seven white swans wearing tiny crowns glide over blue glass keys and their reflections in the ice](demos/the-12-days-machine-day-07/preview.jpg)](demos/the-12-days-machine-day-07/)

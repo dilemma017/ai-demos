@@ -1,0 +1,17 @@
+Blackwater Bloom | GPT 6.3 Astra
+
+English translation of the creative brief
+
+Finish the standalone local MP4, provide reproducible source code and verify the result. Take it beyond the sketch. Aim for striking visuals, creativity and exceptional craftsmanship. No making-of footage, explanation, tutorial, branding, title card, captions, model names or prices. Give it original cinematic action that reads clearly on a phone from the first second, with a memorable twist. Write original code, draw your own graphics and synthesize sounds to match the movement, with subtle music. Take time to refine the details.
+
+Glowing jellyfish rise into the air from beneath a black surface like a liquid mirror. Get so close to the first translucent bell and its pulsing, hair-thin tentacles that they feel like a world of their own. As the bell expands, light runs through millions of bioluminescent threads. Pull back to reveal an entire floating, undulating swarm forming a giant peacock eyespot above the black water. Capture the beauty of deep-sea photography with delicate watercolor and light textures of your own. Give the scene depth and let the tentacles trail the movement of the water. Avoid particle fog as filler. Keep the jellyfish recognizable at every stage.
+
+About 10–20 seconds, adjusted as needed. For detailed 3D and continuous drawn animation, render at native 3840 × 2160 with 60 distinct frames per second. Deliver an H.264 yuv420p BT.709 MP4 with a quiet opening and a mix around −30 LUFS.
+
+Original Hungarian creative brief (personal details and local posting instructions omitted)
+
+Készítsd el ténylegesen a végleges önálló helyi MP4-et, a reprodukálható forrást és az ellenőrzést. Vidd végig, a vázlat után is. […] a látványt, kreativitást és kivételes kidolgozottságot keresi. Nincs werk, magyarázat, tutorial, márka, címkártya, felirat, modell- vagy áradat. Az első másodperctől mutatós, telefonon érthető, eredeti, filmes akció és emlékezetes fordulat legyen. Eredeti kód, saját grafika és szintetizált, mozdulatokhoz illő hang, finom zene. Szánj időt a valódi részletekre és a javításra.
+
+Fekete, szinte folyékony tükörfelület alól foszforeszkáló medúzák emelkednek ki a szabadba. Az első áttetsző ernyőt és minden lüktető hajszálvékony tapogatót mikrovilágként ismerünk meg. Ahogy az ernyő felfújódik, milliónyi biolumineszcens szálban fut végig a fény. A táguló képben egy egész lebegő, hullámzó raj alkot hatalmas pávaszemet a fekete víz felett. Mélytengeri fényképezés szépsége, saját finom akvarell és fénytextúra, hidrodinamikus késleltetés, térbeliség, semmi ködszerű részecsketöltelék. Minden fázisában felismerhető medúzák.
+
+Kb. 10–20 mp, igény szerint adaptáld. Részletgazdag 3D-nél és folyamatos rajzanimációnál natív 3840 × 2160 60 valódi fps, H.264 yuv420p BT.709 MP4, halk indulás, kb. −30 LUFS.
