@@ -1,0 +1,17 @@
+Redline Mirage | GPT 6.3 Astra
+
+English translation of the creative brief
+
+You have creative freedom over the look of this original short film. Finish the standalone MP4, provide reproducible source code and verify the result. Take it beyond the sketch. Aim for striking visuals, creativity and exceptional craftsmanship. No making-of footage, explanation, tutorial, branding, title card, captions, model names or prices. Give it original cinematic action that reads clearly on a phone from the first second, with a memorable twist. Write original code, draw your own graphics and synthesize sounds to match the movement, with subtle music. Take time to refine the details.
+
+An original pearl red racing coupe from the 1970s speeds across a flooded salt flat as smooth as a mirror at sunset. In the opening shot, its distinctive headlight, fender and spinning rim fly past within inches of the camera. The wheel throws up a curtain of water as the car pulls a full, carefully choreographed powerslide. A thousand upside-down suns flash in the droplets. For a moment, the arc of the car’s path draws a glowing eclipse in the reflection of the sky. Give the car detailed bodywork, convincing wheel rotation, weight transfer, a dynamic reflection and a short original engine sound. No captions or logos.
+
+About 10–20 seconds, adjusted as needed. For detailed 3D and continuous drawn animation, render at native 3840 × 2160 with 60 distinct frames per second. For pixel art, preserve the original pixel grid. Deliver an H.264 yuv420p BT.709 MP4 with a quiet opening and a mix around −30 LUFS.
+
+Original Hungarian creative brief (personal details and local workflow instructions omitted)
+
+Te most ennek az egy eredeti rövidfilmnek az alkotója vagy, önálló vizuális döntési szabadsággal. Készítsd el ténylegesen a végleges önálló helyi MP4-et, a reprodukálható forrást és az ellenőrzést. Vidd végig, a vázlat után is. […] a látványt, kreativitást és kivételes kidolgozottságot keresi. Nincs werk, magyarázat, tutorial, márka, címkártya, felirat, modell- vagy áradat. Az első másodperctől mutatós, telefonon érthető, eredeti, filmes akció és emlékezetes fordulat legyen. Eredeti kód, saját grafika és szintetizált, mozdulatokhoz illő hang, finom zene. Szánj időt a valódi részletekre és a javításra.
+
+Egy saját tervezésű, gyöngyházvörös, hetvenes évekbeli versenykupé száguld egy naplementés, tükörsima, vízzel borított sómezőn. Az első képen már centikre repül el a kamera mellett az egyedi fényszóró, a sárvédő és a forgó felni. Egy teljes, filmszerűen koreografált, hiteles erőcsúszás során a kerék vízfüggönyt ver fel. A felvert vízcseppekben ezer fordított nap villan, az autó saját körívén egy pillanatra fényes napfogyatkozást rajzol az ég tükrébe. Részletes karosszéria, hiteles kerékelfordulás, súlyáthelyezés, dinamikus tükörkép és rövid eredeti motorhang. Semmi felirat vagy logó.
+
+Kb. 10–20 mp, igény szerint adaptáld. Részletgazdag 3D-nél és folyamatos rajzanimációnál natív 3840 × 2160 60 valódi fps, pixel artnál a saját tiszta pixelrácsod, H.264 yuv420p BT.709 MP4, halk indulás, kb. −30 LUFS.

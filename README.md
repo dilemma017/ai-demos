@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Redline Mirage](demos/redline-mirage/)
+
+[![A red racing coupe kicks up spray on a flooded salt flat at sunset, with its reflection just below the wheels](demos/redline-mirage/preview.jpg)](demos/redline-mirage/)
+
+I asked GPT 6.3 Astra to turn a powerslide into a solar eclipse. Watch the reflection as the camera pulls up over the red coupe. [Download the film](https://github.com/dilemma017/ai-demos/releases/download/redline-mirage/Redline-Mirage-4K60.mp4) · [Read the prompt](demos/redline-mirage/prompt.txt) · [Open the source](demos/redline-mirage/src/)
+
 ### [The 12 Days Machine · Day 6](demos/the-12-days-machine-day-06/)
 
 [![Six wooden geese in colored scarves and six eggs on a Christmas music box](demos/the-12-days-machine-day-06/preview.jpg)](demos/the-12-days-machine-day-06/)

@@ -1,0 +1,15 @@
+{
+  "name": "redline-mirage",
+  "private": true,
+  "scripts": {
+    "stills": "node src/render.cjs proof 2.62 5.75 10.94",
+    "score": "node src/score.cjs",
+    "film": "npm run score && node src/render.cjs final && node src/color.cjs",
+    "verify": "node src/verify.cjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "23.11.1",
+    "three": "0.170.0",
+    "ws": "8.23.1"
+  }
+}
