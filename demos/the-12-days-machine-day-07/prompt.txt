@@ -1,0 +1,41 @@
+THE 12 DAYS MACHINE · DAY 7
+Seven swans a-swimming
+
+I built this episode with GPT 6.3 Astra in Codex. These are the creative instructions for Day 7 and excerpts from the shared production brief, translated from Hungarian. The original excerpts follow below. I left out local setup, coordination and the plans for later episodes.
+
+ENGLISH
+
+Show the drive mechanism through reflective ice beneath the swans. A small lever under each gliding figure plucks a translucent glass tongue. Follow one swan up close, then reveal the arc of all seven. A milk churn trembles on the shore.
+
+The seven gliding swans in Day 7 pluck glass tongues visible beneath the reflective ice. […]
+
+Check the action, faces, hands, feet, silhouettes and interactions carefully in close-up and on a phone. Make corrections as needed. Make sure we can see and hear the melody pass back to the earlier instruments throughout.
+
+Creative direction
+
+Use bright, festive close-ups. Honey-colored light brushes the painted limewood, with slight wear on the edges of the brass, off-white enamel, deep fir-green leaves and cranberry-red accents. Outside, snow-blue dusk, warm windows and slow snowfall. Indoors, keep the figure distinct from the background. The snow should fall beyond the glass.
+
+Give the tiny mechanisms weight. A spring tightens, a cam lifts, a lever tips, the instrument sounds and its suspension rebounds. Make at least one full sequence easy to follow in a single close-up. The birds' silhouettes, posture, eyes, beaks, layers of wing feathers and mechanical joints should hold up close to the camera.
+
+Use a close-up and then a sideways camera move to show how two details are connected. Emphasize one main movement at a time.
+
+Create the music using the recognizable melody of The Twelve Days of Christmas with your own timbres.
+
+ORIGINAL HUNGARIAN EXCERPTS
+
+EPISODES.md
+**07 · Hét hattyú.** Tükröződő jég és a hattyúk alatt átsejlő hajtás. A sikló figurák talpán kis kar pendít meg egy áttetsző üvegnyelvet. Közelről egy hattyút követünk, aztán kirajzolódik mind a hét íve. A parton egy tejeskanna rezzen.
+
+Production message
+A 07 hét sikló hattyúja a tükröző jég alatt látható üvegnyelveket pendíti meg, […]
+
+Akciót, arcot, kezet, lábat, sziluettet és kölcsönhatást gondosan nézd meg közeli képen és telefonon, szükség szerint javítsd. A dallam visszaadása a korábbi hangszereknek végig ténylegesen látszódjon és hallatsszon.
+
+CREATIVE-DIRECTION.md
+- Világos, ünnepi makrófelvételek. Mézszínű fény simítja a festett hársfát, apró élkopás a sárgarézen, törtfehér zománc, mély fenyőzöld levél és áfonyapiros részlet. Kint hókék alkony, meleg ablakok és lassú hóesés. Bent a figura élesen váljon el a háttértől. A hó az üvegen túl hulljon.
+
+- Az apró szerkezeteknek legyen súlya. Megfeszül a rugó, emel a bütyök, billen a kar, megszólal a hangszer, visszarezdül a felfüggesztés. Egyetlen közeliben is követhető legyen legalább egy ilyen teljes folyamat. A madarak sziluettje, testtartása, szeme, csőre, szárnyrétegei és mechanikus csuklói közelről is állják meg a helyüket.
+
+- Közeli, majd egy oldalirányú kameramozgás mutassa meg, hogyan függ össze két részlet. Egyetlen fő mozdulat kapjon hangsúlyt egyszerre.
+
+- A zenét a The Twelve Days of Christmas felismerhető dallamára saját hangszínekkel készítsük.

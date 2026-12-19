@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [The 12 Days Machine · Day 7](demos/the-12-days-machine-day-07/)
+
+[![Seven white swans wearing tiny crowns glide over blue glass keys and their reflections in the ice](demos/the-12-days-machine-day-07/preview.jpg)](demos/the-12-days-machine-day-07/)
+
+I made seven swans with GPT 6.3 Astra and drew them twice so you can see their reflections. Look under the ice to see the tiny gold balls playing the glass keys. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/the-12-days-machine-day-07/day-07.mp4) · [Read the prompt](demos/the-12-days-machine-day-07/prompt.txt) · [Open the source](demos/the-12-days-machine-day-07/src/)
+
 ### [Redline Mirage](demos/redline-mirage/)
 
 [![A red racing coupe kicks up spray on a flooded salt flat at sunset, with its reflection just below the wheels](demos/redline-mirage/preview.jpg)](demos/redline-mirage/)

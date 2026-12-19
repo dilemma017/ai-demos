@@ -1,0 +1,20 @@
+{
+  "name": "the-12-days-machine-day-07",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "still": "node src/render.cjs still 7 Preview 1280 132",
+    "music": "node src/music.mjs 7 Swans",
+    "render": "node src/render.cjs movie 7 Swans 3840",
+    "test": "node test.mjs",
+    "check": "node src/render.cjs check 7 Motion 1280 0,12,336,444,552,770,840,948,1056,1164,1344,1539"
+  },
+  "dependencies": {
+    "three": "0.170.0",
+    "puppeteer-core": "23.11.1",
+    "ws": "8.23.1"
+  }
+}
