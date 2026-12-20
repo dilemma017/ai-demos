@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Beyond the Blue Hour](demos/beyond-the-blue-hour/)
+
+[![A blue sun and a golden sun joined by a glowing arc above snow-covered peaks, framed by an opening observatory dome](demos/beyond-the-blue-hour/preview.jpg)](demos/beyond-the-blue-hour/)
+
+I asked GPT 6.3 Astra for a sunrise on a planet where one sun was already up. Watch the snow on the peaks as the second one clears the ridge. [Download the film](https://github.com/dilemma017/ai-demos/releases/download/beyond-the-blue-hour/Beyond-the-Blue-Hour-4K60.mp4) · [Read the prompt](demos/beyond-the-blue-hour/prompt.txt) · [Open the source](demos/beyond-the-blue-hour/src/)
+
 ### [Blackwater Bloom](demos/blackwater-bloom/)
 
 [![Blue, turquoise and gold jellyfish rise above their reflections in black water](demos/blackwater-bloom/preview.jpg)](demos/blackwater-bloom/)

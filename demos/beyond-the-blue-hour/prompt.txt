@@ -1,0 +1,21 @@
+Beyond the Blue Hour | GPT 6.3 Astra
+
+English translation of the creative brief
+
+Finish the standalone local MP4, provide reproducible source code and verify the result. Take it beyond the sketch. Aim for striking visuals, creativity and exceptional craftsmanship. No making-of footage, explanation, tutorial, branding, title card, captions, model names or prices. Give it original cinematic action that reads clearly on a phone from the first second, with a memorable twist. Write original code, draw your own graphics and synthesize sounds to match the movement, with subtle music. Take time to refine the details.
+
+The dome of a huge observatory in a dark, snowy mountain pass is already opening. The camera glides up past an enamel railing, maintenance walkways and a copper telescope. As the two halves of the dome slide apart, they reveal something far too big for the sky. We see the sparkling surfaces of a binary star system up close, with a luminous bridge of swirling plasma between the two suns. Keep the dome and the icy ridges in view to give a sense of scale. At the end, the first light from the second sun turns the valley from blue to gold. Create an original, sweeping science fiction scene with a sense of depth, a carefully composed shot and an understated score.
+
+About 10–20 seconds, adjusted as needed. For detailed 3D and continuous drawn animation, render at native 3840 × 2160 with 60 distinct frames per second. Deliver an H.264 yuv420p BT.709 MP4 with a quiet opening and a mix around −30 LUFS.
+
+Look at the actual frames. Check anatomy, depth, occlusion, motion, rhythm and sound. Improve weak spots before delivering the film. Check the finished video with ffprobe, inspect the picture and listen to the audio. Save the creative brief and instructions for running the project. Document the finished files, measurements and any limitations.
+
+Original Hungarian creative brief (personal details, session setup and posting instructions omitted)
+
+Készítsd el ténylegesen a végleges önálló helyi MP4-et, a reprodukálható forrást és az ellenőrzést. Vidd végig, a vázlat után is. […] a látványt, kreativitást és kivételes kidolgozottságot keresi. Nincs werk, magyarázat, tutorial, márka, címkártya, felirat, modell- vagy áradat. Az első másodperctől mutatós, telefonon érthető, eredeti, filmes akció és emlékezetes fordulat legyen. Eredeti kód, saját grafika és szintetizált, mozdulatokhoz illő hang, finom zene. Szánj időt a valódi részletekre és a javításra.
+
+Egy havas, sötét, sziklás hegyszorosban lévő hatalmas csillagvizsgáló kupolája már nyílik. A kamera egy festett zománc korlát, szerelőhidak és a rézcsöves távcső mellett siklik fel. Amint a két kupolafél szétcsúszik, olyasmi tárul fel, ami sehogy sem férne az égboltra. Egy közelről látott, sziporkázó kettőscsillag felülete és a két nap között örvénylő fénylő plazmahíd. A kupola és a jéggel borított gerincek végig valós méretskálát adnak. A végén a második nap első fénye kékből aranyba fordítja a völgyet. Nagyszabású eredeti sci-fi kép, térfogati mélység, professzionális kompozíció és visszafogott zene.
+
+Kb. 10–20 mp, igény szerint adaptáld. Részletgazdag 3D-nél és folyamatos rajzanimációnál natív 3840 × 2160 60 valódi fps, pixel artnál a saját tiszta pixelrácsod, H.264 yuv420p BT.709 MP4, halk indulás, kb. −30 LUFS.
+
+Valóban nézd meg a képkockákat, ellenőrizd az anatómiát, térbeliséget, takarást, mozgást, ritmust és hangot. Iterálj a gyenge részeken, ne adj át nyers változatot. A kész videót ellenőrizd ffprobe-bal, képen és hangban. Mentsd az alkotói feladat szövegét és a futtatási útmutatót, majd írd le a kész fájlokat, a méréseket és az esetleges korlátokat.

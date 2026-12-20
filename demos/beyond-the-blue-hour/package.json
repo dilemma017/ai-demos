@@ -1,0 +1,15 @@
+{
+  "name": "beyond-the-blue-hour",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "stills": "node src/render.cjs 960 0 7 13.95",
+    "score": "node src/score.cjs",
+    "film": "npm run score && node src/assemble.cjs",
+    "verify": "node src/verify.cjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "23.11.1",
+    "three": "0.170.0"
+  }
+}
