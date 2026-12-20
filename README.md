@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [The 12 Days Machine · Day 8](demos/the-12-days-machine-day-08/)
+
+[![Eight milkmaids in two rows tip silver milk cans toward red felt mallets in a snowy shop window](demos/the-12-days-machine-day-08/preview.jpg)](demos/the-12-days-machine-day-08/)
+
+I added eight milkmaids to my Christmas music box with GPT 6.3 Astra. When the swans come back, three milk cans play the bass line. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/the-12-days-machine-day-08/day-08.mp4) · [Read the prompt](demos/the-12-days-machine-day-08/prompt.txt) · [Open the source](demos/the-12-days-machine-day-08/src/)
+
 ### [The Longest Second](demos/the-longest-second/)
 
 [![A skier in a red jacket grabs a ski as an upside-down town glows above him and the northern lights sweep below](demos/the-longest-second/preview.jpg)](demos/the-longest-second/)

@@ -1,0 +1,41 @@
+THE 12 DAYS MACHINE · DAY 8
+Eight maids a-milking
+
+I built this episode with GPT 6.3 Astra in Codex. These are the creative instructions for Day 8 and excerpts from the shared production brief, translated from Hungarian. The original excerpts follow below. I left out local setup, coordination and the plans for later episodes.
+
+ENGLISH
+
+Two groups of four take turns tipping milk cans of different sizes against soft mallets. For a moment we see the wave of motion along the shared row of levers from below. The new bass line accompanies the swans. A colorful skirt turns in the reflection on a milk can.
+
+[…] The eight milkmaids in Day 8 tip their cans in two groups that answer each other. […]
+
+Check the action, faces, hands, feet, silhouettes and interactions carefully in close-up and on a phone. Make corrections as needed. Make sure we can see and hear the melody pass back to the earlier instruments throughout.
+
+Creative direction
+
+Use bright, festive close-ups. Honey-colored light brushes the painted limewood, with slight wear on the edges of the brass, off-white enamel, deep fir-green leaves and cranberry-red accents. Outside, snow-blue dusk, warm windows and slow snowfall. Indoors, keep the figure distinct from the background. The snow should fall beyond the glass.
+
+Give the tiny mechanisms weight. A spring tightens, a cam lifts, a lever tips, the instrument sounds and its suspension rebounds. Make at least one full sequence easy to follow in a single close-up. The birds' silhouettes, posture, eyes, beaks, layers of wing feathers and mechanical joints should hold up close to the camera.
+
+Use a close-up and then a sideways camera move to show how two details are connected. Emphasize one main movement at a time.
+
+Create the music using the recognizable melody of The Twelve Days of Christmas with your own timbres.
+
+ORIGINAL HUNGARIAN EXCERPTS
+
+EPISODES.md
+**08 · Nyolc fejőlány.** Két négyes csoport felváltva billenti a különböző méretű kannákat a puha ütőkhöz. Egy pillanatra alulról látjuk a közös emelősor hullámát. Az új basszus a hattyúkat kíséri. Egy kanna fényében színes szoknya fordul.
+
+Production message
+[…] a 08 nyolc fejőlánya egymásnak válaszoló két csoportban billenti a kannákat, […]
+
+Akciót, arcot, kezet, lábat, sziluettet és kölcsönhatást gondosan nézd meg közeli képen és telefonon, szükség szerint javítsd. A dallam visszaadása a korábbi hangszereknek végig ténylegesen látszódjon és hallatsszon.
+
+CREATIVE-DIRECTION.md
+- Világos, ünnepi makrófelvételek. Mézszínű fény simítja a festett hársfát, apró élkopás a sárgarézen, törtfehér zománc, mély fenyőzöld levél és áfonyapiros részlet. Kint hókék alkony, meleg ablakok és lassú hóesés. Bent a figura élesen váljon el a háttértől. A hó az üvegen túl hulljon.
+
+- Az apró szerkezeteknek legyen súlya. Megfeszül a rugó, emel a bütyök, billen a kar, megszólal a hangszer, visszarezdül a felfüggesztés. Egyetlen közeliben is követhető legyen legalább egy ilyen teljes folyamat. A madarak sziluettje, testtartása, szeme, csőre, szárnyrétegei és mechanikus csuklói közelről is állják meg a helyüket.
+
+- Közeli, majd egy oldalirányú kameramozgás mutassa meg, hogyan függ össze két részlet. Egyetlen fő mozdulat kapjon hangsúlyt egyszerre.
+
+- A zenét a The Twelve Days of Christmas felismerhető dallamára saját hangszínekkel készítsük.
