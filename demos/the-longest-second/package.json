@@ -1,0 +1,15 @@
+{
+  "name": "the-longest-second",
+  "private": true,
+  "scripts": {
+    "stills": "node src/render.cjs test 0 1.56 5.87 9.85 10.11",
+    "motion": "node src/motion.cjs",
+    "score": "node src/score.cjs",
+    "sample": "npm run score && node src/render.cjs sample",
+    "film": "npm run score && node src/render.cjs final",
+    "verify": "node src/verify.cjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "23.11.1"
+  }
+}

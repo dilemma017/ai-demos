@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [The Longest Second](demos/the-longest-second/)
+
+[![A skier in a red jacket grabs a ski as an upside-down town glows above him and the northern lights sweep below](demos/the-longest-second/preview.jpg)](demos/the-longest-second/)
+
+I asked GPT 6.3 Astra to stretch a single ski jump into a 12-second film. Halfway through, the whole town is hanging above the skier’s head. [Download the film](https://github.com/dilemma017/ai-demos/releases/download/the-longest-second/The-Longest-Second-4K60.mp4) · [Read the prompt](demos/the-longest-second/prompt.txt) · [Open the source](demos/the-longest-second/src/)
+
 ### [Beyond the Blue Hour](demos/beyond-the-blue-hour/)
 
 [![A blue sun and a golden sun joined by a glowing arc above snow-covered peaks, framed by an opening observatory dome](demos/beyond-the-blue-hour/preview.jpg)](demos/beyond-the-blue-hour/)

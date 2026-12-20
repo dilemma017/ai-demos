@@ -1,0 +1,20 @@
+The Longest Second | GPT 6.3 Astra
+
+English translation of the creative brief
+
+Finish the standalone local MP4, provide reproducible source code and verify the result. Take it beyond the sketch. Aim for striking visuals, creativity and exceptional craftsmanship. No making-of footage, explanation, tutorial, branding, title card, captions, model names or prices. Give it original cinematic action that reads clearly on a phone from the first second, with a memorable twist. Write original code, draw your own graphics and synthesize sounds to match the movement, with subtle music. Take time to refine the details.
+
+One impossibly long second in a nighttime ski competition under the stars. A freestyle skier in a crimson jacket launches off the lip of a snow jump. The camera rolls with him. Time stretches at the apex, and the glowing town on the mountainside below him tips up above the snowy sky and the green northern lights. The skis find the snow again in a burst of powder. Create an original character. Make the trick easy to follow through the movement of the body and give the landing a convincing sense of weight. Use accurate perspective, rich painted textures and a strong, clear silhouette for a beautifully crafted sports animation.
+
+About 10–20 seconds, adjusted as needed. For detailed 3D and continuous drawn animation, render at native 3840 × 2160 with 60 distinct frames per second. Deliver an H.264 yuv420p BT.709 MP4 with a quiet opening and a mix around −30 LUFS.
+
+Look at the actual frames. Check anatomy, depth, occlusion, motion, rhythm and sound. Improve weak spots before delivering the film. Check the finished video with ffprobe, inspect the picture and listen to the audio. Save the creative brief and instructions for running the project. Document the finished files, measurements and any limitations.
+
+Original Hungarian creative brief (personal details, machine setup and posting instructions omitted)
+
+Készítsd el ténylegesen a végleges önálló helyi MP4-et, a reprodukálható forrást és az ellenőrzést. Vidd végig, a vázlat után is. […] a látványt, kreativitást és kivételes kidolgozottságot keresi. Nincs werk, magyarázat, tutorial, márka, címkártya, felirat, modell- vagy áradat. Az első másodperctől mutatós, telefonon érthető, eredeti, filmes akció és emlékezetes fordulat legyen. Eredeti kód, saját grafika és szintetizált, mozdulatokhoz illő hang, finom zene. Szánj időt a valódi részletekre és a javításra.
+Egy csillagfényes éjszakai síverseny egyetlen lehetetlenül hosszú másodperce. Egy bíbor kabátos szabadstílusú síelő kilövi magát a hóperemről. A kamera együtt fordul vele, az ugrás tetőpontján megnyúlik az idő és az alatta fekvő hegyoldal fénylő kisvárosa a havas, zöld sarki fényes ég fölé billen. A sílécek újra megtalálják a havat, robban a porhó. Eredeti karakter, anatómiailag követhető trükk és hihető földet érés, hiteles térbeli perspektíva, gazdag textúrájú, kézzel festett, csúcsminőségű sportanimáció, erős, tiszta sziluett.
+
+Kb. 10–20 mp, igény szerint adaptáld. Részletgazdag 3D-nél és folyamatos rajzanimációnál natív 3840 × 2160 60 valódi fps, pixel artnál a saját tiszta pixelrácsod, H.264 yuv420p BT.709 MP4, halk indulás, kb. −30 LUFS.
+
+Valóban nézd meg a képkockákat, ellenőrizd az anatómiát, térbeliséget, takarást, mozgást, ritmust és hangot. Iterálj a gyenge részeken, ne adj át nyers változatot. A kész videót ellenőrizd ffprobe-bal, képen és hangban. Mentsd az alkotói feladat szövegét és a futtatási útmutatót, majd írd le a kész fájlokat, a méréseket és az esetleges korlátokat.
