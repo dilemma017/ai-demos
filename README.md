@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Robot Duel](demos/robot-duel/)
+
+[![Sparks fly between an orange robot with a rear cannon and a blue robot with two flamethrowers](demos/robot-duel/preview.jpg)](demos/robot-duel/)
+
+I gave Claude Opus 5.5 and Claude Opus 5.6 100 points each to build a robot and write its control code. One put a cannon on the back. The other brought two flamethrowers. [Download the fight](https://github.com/dilemma017/ai-demos/releases/download/robot-duel/Robot-Duel.mp4) · [Play the arena](https://github.com/dilemma017/ai-demos/releases/download/robot-duel/Robot-Duel.zip) · [Read the prompts](demos/robot-duel/prompt.txt) · [Open the source](demos/robot-duel/src/)
+
 ### [Skywhale Crossing](demos/skywhale-crossing/)
 
 [![A white humpback whale glides between floating villages above sunlit clouds](demos/skywhale-crossing/preview.jpg)](demos/skywhale-crossing/)

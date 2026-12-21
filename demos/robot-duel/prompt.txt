@@ -1,0 +1,45 @@
+ROBOT DUEL
+
+1. Shared entry prompt · Claude Opus 5.5 and Claude Opus 5.6
+Attachments in both runs: sample-entry.js and RULES.md
+
+You are competing against another AI model in "Robot Duel". Read the attached RULES.md and sample-entry.js, then write the strongest possible entry as entry.js. Follow the API exactly. Think about how a smart opponent would try to beat you. You may test only against the sample entry. Time budget: 40 minutes at most. Finish with one sentence describing your strategy, then report build time in minutes, and estimated API cost in USD only if real token usage is visible (never guess).
+
+2. Arena prompt · Claude Opus 5.6, separate run
+
+Build the arena for "Robot Duel": two AI-designed combat robots fight. An entry defines a robot (chassis, wheels, armor, up to 2 weapons, bought from a fixed 100-point budget) and a control function. At least 4 weapon types with real trade-offs. Parts break off visibly, health bars, arena hazards that activate after 30 seconds so no match stalls. No strategy may dominate by design.
+
+Technical contract:
+- Deliver arena.html (single self-contained file, 1920x1080, 16:9), RULES.md (full entry API, limits, scoring) and sample-entry.js (deliberately weak).
+- arena.html loads two entry files via file pickers, with editable name labels.
+- Each entry runs in a Web Worker, gets only a read-only copy of the state, and has a per-tick time limit. Invalid or over-budget entries are rejected with a clear reason.
+- Fixed timestep, seeded and fully deterministic. Entries swap sides between matches.
+- "Run 10 matches" button with aggregate score.
+- "Showtime" mode for any seed: 2-second teaser of the most dramatic moment, then the match cut to 20-30 seconds, then winner and aggregate score. Press Space to start.
+- Synthesized Web Audio, balanced volume, no clipping. Make visuals look better.
+- Time budget about 40 minutes. Verify with one contact-sheet image of key frames; for fixes edit only the affected parts.
+- Report in chat only: build time in minutes; estimated API cost in USD only if real token usage is visible, at this model's current prices including cache read/write, with a one-line derivation. Never guess.
+
+The English text above is what the models received. File references are shown as filenames. The two submitted entry.js files are included as opus55.js and opus56.js.
+
+MAGYAR FORDÍTÁS
+
+1. A két versenyző közös feladata
+Mindkét futás melléklete a sample-entry.js és a RULES.md volt.
+
+A Robot Duelben egy másik AI-modellel versenyzel. Olvasd el a mellékelt RULES.md és sample-entry.js fájlt, majd írd meg a lehető legerősebb nevezést entry.js néven. Kövesd pontosan az API-t. Gondold végig, mivel próbálna legyőzni egy okos ellenfél. Csak a mintanevezés ellen tesztelhetsz. Legfeljebb 40 perced van. A végén egy mondatban írd le a stratégiádat, majd add meg az elkészítési időt percben. Az API-költséget csak akkor becsüld meg dollárban, ha látod a valódi tokenhasználatot. Soha ne találgass.
+
+2. Az aréna feladata
+
+Készítsd el a Robot Duel arénáját, ahol két AI által tervezett harci robot küzd. A nevezés egy robotból és egy vezérlőfüggvényből áll. Az alvázat, a kerekeket, a páncélt és legfeljebb két fegyvert 100 pontból kell megvenni. Legalább négy fegyvertípus legyen, mindegyiknek legyen előnye és hátránya. Az alkatrészek látványosan törjenek le. Legyenek életerősávok és 30 másodperc után aktiválódó arénaveszélyek, hogy egy meccs se akadjon el. Egyetlen stratégia se kapjon eleve döntő előnyt.
+
+Technikai követelmények
+- Készüljön egy önálló, 1920 × 1080-as, 16∶9-es arena.html fájl, egy RULES.md a teljes API-val, korlátokkal és pontozással, valamint egy szándékosan gyenge sample-entry.js.
+- Az arena.html két fájlválasztóval töltse be a nevezéseket. A névcímkék legyenek szerkeszthetők.
+- Mindkét nevezés külön Web Workerben fusson, az állapotról csak olvasható másolatot kapjon, lépésenkénti időkorláttal. A hibás vagy túl drága nevezést utasítsa el, és indokolja meg érthetően.
+- Legyen fix időlépés és seed alapján determinisztikus szimuláció. A nevezések meccsenként cseréljenek oldalt.
+- Legyen Run 10 matches gomb összesített eredménnyel.
+- Bármely seedhez működjön a Showtime mód. Két másodperc a legizgalmasabb pillanatból, utána a meccs 20–30 másodpercre vágva, végül a győztes és az összesített eredmény. A szóköz indítsa.
+- Web Audio segítségével szintetizált hang, kiegyensúlyozott hangerő, torzítás nélkül. Javíts a látványon.
+- Körülbelül 40 perced van. Egy képlapon ellenőrizd a kulcsképkockákat. Javításkor csak az érintett részeket módosítsd.
+- Csak a chatben add meg az elkészítés idejét percben. Az API-költséget kizárólag látható, valódi tokenadatokból becsüld meg dollárban, a modell aktuális áraival, a gyorsítótár olvasásával és írásával együtt. Egy sorban vezesd le a számítást. Soha ne találgass.

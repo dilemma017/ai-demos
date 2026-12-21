@@ -1,0 +1,237 @@
+{
+  "entries": [
+    "Claude Opus 5.5",
+    "Claude Opus 5.6"
+  ],
+  "entrySHA256": [
+    "967f79c809939643029353b60e691e2f9dcfb19b7b40594e14279b59ce3bdc30",
+    "4ccbaf29ee85fdba7c6d5aafbcca3823c2fa65b9365f937b4d5b5c91e056d5b2"
+  ],
+  "points": [
+    0,
+    10
+  ],
+  "featuredSeed": 110,
+  "matches": [
+    {
+      "seed": 101,
+      "order": [
+        1,
+        0
+      ],
+      "swapped": true,
+      "hash": "df6794c5",
+      "time": 15.033333333333333,
+      "winner": 1,
+      "method": "KO",
+      "faults": [
+        0,
+        0
+      ],
+      "core": [
+        0,
+        0.3562226681653219
+      ],
+      "breaks": 4,
+      "action": 5
+    },
+    {
+      "seed": 102,
+      "order": [
+        0,
+        1
+      ],
+      "swapped": false,
+      "hash": "31db002",
+      "time": 14.716666666666667,
+      "winner": 1,
+      "method": "KO",
+      "faults": [
+        0,
+        0
+      ],
+      "core": [
+        0,
+        0.3752477758421504
+      ],
+      "breaks": 4,
+      "action": 5
+    },
+    {
+      "seed": 103,
+      "order": [
+        1,
+        0
+      ],
+      "swapped": true,
+      "hash": "da60196e",
+      "time": 14.883333333333333,
+      "winner": 1,
+      "method": "KO",
+      "faults": [
+        0,
+        0
+      ],
+      "core": [
+        0,
+        0.35158105724194727
+      ],
+      "breaks": 4,
+      "action": 5
+    },
+    {
+      "seed": 104,
+      "order": [
+        0,
+        1
+      ],
+      "swapped": false,
+      "hash": "26e5365a",
+      "time": 14.766666666666666,
+      "winner": 1,
+      "method": "KO",
+      "faults": [
+        0,
+        0
+      ],
+      "core": [
+        0,
+        0.3826805034361583
+      ],
+      "breaks": 4,
+      "action": 5
+    },
+    {
+      "seed": 105,
+      "order": [
+        1,
+        0
+      ],
+      "swapped": true,
+      "hash": "a0e11fff",
+      "time": 14.9,
+      "winner": 1,
+      "method": "KO",
+      "faults": [
+        0,
+        0
+      ],
+      "core": [
+        0,
+        0.37045271696612975
+      ],
+      "breaks": 4,
+      "action": 5
+    },
+    {
+      "seed": 106,
+      "order": [
+        0,
+        1
+      ],
+      "swapped": false,
+      "hash": "11bb431e",
+      "time": 14.916666666666666,
+      "winner": 1,
+      "method": "KO",
+      "faults": [
+        0,
+        0
+      ],
+      "core": [
+        0,
+        0.3800443866223361
+      ],
+      "breaks": 4,
+      "action": 5
+    },
+    {
+      "seed": 107,
+      "order": [
+        1,
+        0
+      ],
+      "swapped": true,
+      "hash": "cb390ec6",
+      "time": 14.95,
+      "winner": 1,
+      "method": "KO",
+      "faults": [
+        0,
+        0
+      ],
+      "core": [
+        0,
+        0.38531236600460134
+      ],
+      "breaks": 4,
+      "action": 5
+    },
+    {
+      "seed": 108,
+      "order": [
+        0,
+        1
+      ],
+      "swapped": false,
+      "hash": "8da2f98f",
+      "time": 15,
+      "winner": 1,
+      "method": "KO",
+      "faults": [
+        0,
+        0
+      ],
+      "core": [
+        0,
+        0.3759844309730871
+      ],
+      "breaks": 4,
+      "action": 5
+    },
+    {
+      "seed": 109,
+      "order": [
+        1,
+        0
+      ],
+      "swapped": true,
+      "hash": "9c1756c1",
+      "time": 15.166666666666666,
+      "winner": 1,
+      "method": "KO",
+      "faults": [
+        0,
+        0
+      ],
+      "core": [
+        0,
+        0.43661997082775833
+      ],
+      "breaks": 4,
+      "action": 4
+    },
+    {
+      "seed": 110,
+      "order": [
+        0,
+        1
+      ],
+      "swapped": false,
+      "hash": "d51ec1e2",
+      "time": 15.016666666666666,
+      "winner": 1,
+      "method": "KO",
+      "faults": [
+        0,
+        0
+      ],
+      "core": [
+        0,
+        0.36748244215440656
+      ],
+      "breaks": 4,
+      "action": 5
+    }
+  ]
+}
