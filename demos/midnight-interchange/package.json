@@ -1,0 +1,16 @@
+{
+  "name": "midnight-interchange",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sample": "node src/render.cjs 1120 49 305 410 520 760 892",
+    "score": "node src/score.cjs 0.135",
+    "render": "npm run score && node src/render.cjs final && node src/tag.cjs",
+    "check": "node src/check.cjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "23.11.1",
+    "three": "0.170.0"
+  }
+}

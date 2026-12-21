@@ -1,0 +1,21 @@
+Midnight Interchange | GPT 6.3 Astra
+
+English translation of the creative brief
+
+Create the finished standalone MP4 locally, provide reproducible source code and verify the result. Take it all the way from sketch to finished film. Aim for striking visuals, creativity and exceptional craftsmanship. No making-of footage, explanation, tutorial, branding, title card, captions, model names or prices. Give it original cinematic action that reads clearly on a phone from the first second, with a memorable twist. Write original code, draw your own graphics and synthesize sounds to match the movement, with subtle music. Take time to refine the details.
+
+A red tram winds between glowing signs in a miniature metropolis at night, soaked in rain. The tracks curve up the side of a skyscraper. The camera follows the tram. Only as it crests the roof do we discover that the whole city continues along both faces of a Möbius strip, with life carrying on upside down below us. Design the geometry and route carefully. Include a lit carriage interior, windows, cross streets, tiny cars and wet asphalt. It should all belong to one continuous world.
+
+Roughly 10–20 seconds. Adapt the length as needed. Native 3840 × 2160 at 60 real frames per second, H.264 yuv420p BT.709 MP4, a quiet opening and about −30 LUFS.
+
+Inspect the frames and check anatomy, depth, occlusion, motion, rhythm and sound. Iterate on weak spots. Check the finished film with ffprobe and review its picture and sound. Save the creative brief and instructions for running it, then report the files, measurements and any limitations.
+
+Magyar alkotói kérés
+A személyes név és a közzétételi utasítás nélkül.
+
+Készítsd el ténylegesen a végleges önálló helyi MP4-et, a reprodukálható forrást és az ellenőrzést. Vidd végig, a vázlat után is. A látványt, kreativitást és kivételes kidolgozottságot keresem. Nincs werk, magyarázat, tutorial, márka, címkártya, felirat, modell- vagy áradat. Az első másodperctől mutatós, telefonon érthető, eredeti, filmes akció és emlékezetes fordulat legyen. Eredeti kód, saját grafika és szintetizált, mozdulatokhoz illő hang, finom zene. Szánj időt a valódi részletekre és a javításra.
+
+Éjszakai, esőáztatta miniatűr megapoliszban egy piros villamos kanyarodik végig a fényreklámok között. A sínpár felcsavarodik egy felhőkarcoló oldalára. A kamera követi, és csak a tetőgerincen átbukva derül ki, hogy a teljes város egy Möbius-szalag mindkét oldalán folytatódik, és alattunk fejjel lefelé is zajlik az élet. Megtervezett, egyedi térgeometria, értelmes vonalvezetés, kivilágított kocsibelső, ablakok, keresztutcák, apró autók, vizes aszfalt. Valóban egyetlen világ legyen.
+
+Kb. 10–20 mp, igény szerint adaptáld. Natív 3840 × 2160 60 valódi fps, H.264 yuv420p BT.709 MP4, halk indulás, kb. −30 LUFS.
+Valóban nézd meg a képkockákat, ellenőrizd az anatómiát, térbeliséget, takarást, mozgást, ritmust és hangot. Iterálj a gyenge részeken, ne adj át nyers változatot. A kész videót ellenőrizd ffprobe-bal, képen és hangban. Mentsd az alkotói feladat szövegét és a futtatási útmutatót, majd írd le a kész fájlokat, a méréseket és az esetleges korlátokat.

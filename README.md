@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Midnight Interchange](demos/midnight-interchange/)
+
+[![A red tram climbs the side of a skyscraper between rows of glowing office windows](demos/midnight-interchange/preview.jpg)](demos/midnight-interchange/)
+
+I asked GPT 6.3 Astra to send a tram up the side of a skyscraper. When it clears the roof, you can see where the rest of the city went. [Download the film](https://github.com/dilemma017/ai-demos/releases/download/midnight-interchange/Midnight-Interchange-4K60.mp4) · [Read the prompt](demos/midnight-interchange/prompt.txt) · [Open the source](demos/midnight-interchange/src/)
+
 ### [The 12 Days Machine · Day 8](demos/the-12-days-machine-day-08/)
 
 [![Eight milkmaids in two rows tip silver milk cans toward red felt mallets in a snowy shop window](demos/the-12-days-machine-day-08/preview.jpg)](demos/the-12-days-machine-day-08/)
