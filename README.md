@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Lanterns Beneath Our Feet](demos/lanterns-beneath-our-feet/)
+
+[![A calico cat reaches for a paper lantern on a pier across from a moonlit festival](demos/lanterns-beneath-our-feet/preview.png)](demos/lanterns-beneath-our-feet/)
+
+I made a 16-second pixel art film with GPT 6.3 Astra. A cat knocks a lantern into the river. Keep an eye on its reflection. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/lanterns-beneath-our-feet/Lanterns-Beneath-Our-Feet.mp4) · [Read the prompt](demos/lanterns-beneath-our-feet/prompt.txt) · [Open the source](demos/lanterns-beneath-our-feet/src/)
+
 ### [Midnight Interchange](demos/midnight-interchange/)
 
 [![A red tram climbs the side of a skyscraper between rows of glowing office windows](demos/midnight-interchange/preview.jpg)](demos/midnight-interchange/)
