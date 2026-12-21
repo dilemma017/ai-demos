@@ -1,0 +1,16 @@
+{
+  "name": "skywhale-crossing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sample": "node src/render.cjs 960 2.4 6.7 6.94 10.55",
+    "score": "node src/score.cjs",
+    "render": "npm run score && node src/produce.cjs",
+    "check": "node src/verify.cjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "23.11.1",
+    "three": "0.170.0"
+  }
+}

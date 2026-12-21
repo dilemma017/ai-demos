@@ -1,0 +1,22 @@
+Skywhale Crossing | GPT 6.3 Astra
+
+English translation of the creative brief
+
+Create the finished standalone MP4 locally, provide reproducible source code and verify the result. Take it all the way from sketch to finished film. Aim for striking visuals, creativity and exceptional craftsmanship. No making-of footage, explanation, tutorial, branding, title card, captions, model names or prices. Give it original cinematic action that reads clearly on a phone from the first second, with a memorable twist. Write original code, draw your own graphics and synthesize sounds to match the movement, with subtle music. Take time to refine the details.
+
+An enormous, lifelike white humpback whale surfaces from a sunlit sea of copper clouds directly above a mountain village suspended in midair. The camera glides between lines of laundry as the wind ripples through them. The whale’s eye passes a balcony. Wisps of cloud fall from its pleated chin. A sweep of its tail hides the sun behind a golden arc of cloud. One impossible, believable moment at dawn. Give priority to the whale’s detailed, convincing anatomy, its movement and its scale relative to the village.
+
+Roughly 10–20 seconds. Adapt the length as needed. Native 3840 × 2160 at 60 real frames per second, H.264 yuv420p BT.709 MP4, a quiet opening and about −30 LUFS.
+
+Inspect the frames and check anatomy, depth, occlusion, motion, rhythm and sound. Refine the weak spots before delivery. Check the finished film with ffprobe and review its picture and sound. Save the creative brief and instructions for running it, then report the files, measurements and any limitations.
+
+Magyar alkotói kérés
+A személyes név, a helyi környezetre és a közzétételre vonatkozó utasítások nélkül.
+
+Készítsd el ténylegesen a végleges önálló helyi MP4-et, a reprodukálható forrást és az ellenőrzést. Vidd végig, a vázlat után is. [Név nélkül] a látványt, kreativitást és kivételes kidolgozottságot keresi. Nincs werk, magyarázat, tutorial, márka, címkártya, felirat, modell- vagy áradat. Az első másodperctől mutatós, telefonon érthető, eredeti, filmes akció és emlékezetes fordulat legyen. Eredeti kód, saját grafika és szintetizált, mozdulatokhoz illő hang, finom zene. Szánj időt a valódi részletekre és a javításra.
+
+Egy rézszínű, napfényes felhőtengerből egy hatalmas, eleven fehér hosszúszárnyú bálna bukik elő közvetlenül egy levegőben függő hegyi falu felett. A kamera a kiteregetett ruhák között suhan, a szél végigszalad rajtuk, a bálna szeme elhalad egy erkély mellett. Felhőfoszlányok hullanak a barázdált állán, a farokcsapás arany felhőívben takarja el a napot. Hajnal egyetlen lehetetlen, hihető pillanata. Elsődleges a bálna részletes, hiteles anatómiája, mozgása és a településhez mért léptéke.
+
+Kb. 10–20 mp, igény szerint adaptáld. Natív 3840 × 2160 60 valódi fps, H.264 yuv420p BT.709 MP4, halk indulás, kb. −30 LUFS.
+
+Valóban nézd meg a képkockákat, ellenőrizd az anatómiát, térbeliséget, takarást, mozgást, ritmust és hangot. Iterálj a gyenge részeken, ne adj át nyers változatot. A kész videót ellenőrizd ffprobe-bal, képen és hangban. Mentsd az alkotói feladat szövegét és a futtatási útmutatót, majd írd le a kész fájlokat, a méréseket és az esetleges korlátokat.

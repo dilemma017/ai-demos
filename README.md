@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Skywhale Crossing](demos/skywhale-crossing/)
+
+[![A white humpback whale glides between floating villages above sunlit clouds](demos/skywhale-crossing/preview.jpg)](demos/skywhale-crossing/)
+
+I asked GPT 6.3 Astra for a whale flying past a balcony. It added a cat to the railing. Watch what happens when they make eye contact. [Download the film](https://github.com/dilemma017/ai-demos/releases/download/skywhale-crossing/Skywhale-Crossing.mp4) · [Read the prompt](demos/skywhale-crossing/prompt.txt) · [Open the source](demos/skywhale-crossing/src/)
+
 ### [Lanterns Beneath Our Feet](demos/lanterns-beneath-our-feet/)
 
 [![A calico cat reaches for a paper lantern on a pier across from a moonlit festival](demos/lanterns-beneath-our-feet/preview.png)](demos/lanterns-beneath-our-feet/)
