@@ -1,0 +1,11 @@
+A 3D Builds használatával készíts egy kézi hajtókaros fateknőst, amely járás közben egy apró várost visz a hátán. A páncélján kis villamos jár körbe, és egy szélmalom forog. Mindent ugyanaz a hajtókar mozgasson.
+
+Technikai keretek
+
+- Valódi, működő szerkezetet tervezz látható fogaskerekekkel és rudazatokkal. Minden mozgó alkatrészt a hajtókar hajtson. Ellenőrizd, hogy mozgás közben ütköznek-e az alkatrészek.
+- Tervezz 3D-ben nyomtatható, nagyjából 25 cm hosszú modellt. Az egyes anyagcsoportok kapjanak jól elkülöníthető, meleg színeket.
+- Legyen részletes, bájos a város. A házaknak legyen tetejük és ablakuk, legyen egy fa, villamossín és szélmalom.
+- Készíts egy „Try it” jelenetet lassú, filmszerű kameramozgással és hanggal. Mutasd meg, ahogy a teknős az asztalon sétál, majd közelíts rá a fogaskerekekre.
+- Javíts a látványon. Ne kérdezz vissza, dönts a legjobb belátásod szerint.
+- Az időkeret körülbelül 40 perc. Későbbi javításkor csak az érintett részeket módosítsd.
+- A végén kizárólag a chatben add meg a teljes elkészítési időt percben. Az API-költséget csak akkor becsüld meg dollárban, ha látod a tényleges tokenhasználatot. A modell aktuális áraival számolj, a gyorsítótár olvasását és írását is beleértve. Egy sorban vezesd le a számítást. Sose találgass.

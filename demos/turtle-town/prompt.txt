@@ -1,0 +1,10 @@
+Using 3D Builds: make a hand-cranked wooden turtle that walks while carrying a tiny town on its back, with a little tram circling the shell and a windmill turning, all driven by the one crank.
+
+Technical frame:
+\- A real working mechanism: visible gears and linkages, every moving part driven by the crank. Test the motion for collisions.
+\- Designed to be 3D printable, about 25 cm long, with a warm, distinct color for each material group.
+\- Detailed and charming town: houses with roofs and windows, a tree, tram rails, the windmill.
+\- Make a "Try it" scene with a slow cinematic camera and sound, showing the turtle walking on a table, then a close-up of the gears.
+\- Make visuals look better. Don't ask questions, make your best choices.
+\- Time budget about 40 minutes. For later fixes edit only the affected parts.
+\- At the end, report in chat only: total build time in minutes; estimated API cost in USD only if real token usage is visible, at this model's current prices including cache read/write, with a one-line derivation. Never guess.

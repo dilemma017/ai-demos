@@ -1,0 +1,5 @@
+parts 85, not watertight 0
+size L 250.8 H 161.9 W 182.2 mm (with crank), min y 0.73
+mass ~309 g (PLA, 62% effective fill), CoM 6.5,69.8,2.2
+stride 74.8 mm per leg cycle = 37.4 mm per crank turn
+static balance margin: worst -8.3 mm, mean 1.2 mm, outside 42.2% of the cycle

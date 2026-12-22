@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Turtle Town](demos/turtle-town/)
+
+[![A wooden turtle carries a tiny village with a tram and windmill across a table](demos/turtle-town/preview.jpg)](demos/turtle-town/)
+
+I asked Claude Opus 5.6 to make a wooden turtle carry a town on its back. One crank moves the legs, runs the tram and turns the windmill. [Try it offline](https://github.com/dilemma017/ai-demos/releases/download/turtle-town/Turtle-Town.zip) · [Download the 4K60 video](https://github.com/dilemma017/ai-demos/releases/download/turtle-town/Turtle-Town-4K60.mp4) · [Read the prompt](demos/turtle-town/prompt.txt) · [Open the source](demos/turtle-town/src/)
+
 ### [The 12 Days Machine · Day 9](demos/the-12-days-machine-day-09/)
 
 [![Nine painted dancers in three rows of red, green and violet skirts with tiny golden harps](demos/the-12-days-machine-day-09/preview.jpg)](demos/the-12-days-machine-day-09/)

@@ -1,0 +1,1 @@
+frames 390, pair tests 70032, colliding pairs 0
