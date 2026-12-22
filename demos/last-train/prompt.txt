@@ -1,0 +1,13 @@
+Make a small open-world Japanese seaside town with a single railway line, where I have to explore and reach the last train before the sun sets and the town lights up around me.
+
+Technical frame:
+\- One self-contained HTML file in 3D, 1920x1080 (16:9), WASD to walk, mouse to look, one run lasts 30-50 seconds.
+\- A compact but dense town: sea wall, narrow sloping streets, shops, a level crossing, a tiny station, and life in it (cats, bicycles, people, birds).
+\- The sky and light change continuously from golden afternoon to blue dusk. No paper lanterns.
+\- Original, fictional town; no real brands or signs.
+\- The first 2 seconds must hook: the train passing right in front of the camera at the crossing with the sea behind it.
+\- Press D for a cinematic demo mode that walks the best route by itself, for screen recording. Press R to restart.
+\- Synthesized Web Audio (waves, crossing bell, train, gentle music), balanced volume, no clipping.
+\- Make visuals look better. Keep it smooth in a normal desktop browser.
+\- Time budget about 40 minutes. Verify with one contact-sheet image of key frames; for later fixes edit only the affected parts.
+\- At the end, report in chat only: total build time in minutes; estimated API cost in USD only if real token usage is visible, at this model's current prices including cache read/write, with a one-line derivation. Never guess.

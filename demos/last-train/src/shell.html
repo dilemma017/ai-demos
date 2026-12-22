@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Last Train</title><meta name="viewport" content="width=device-width">
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#07090f;overflow:hidden}
+#s{position:absolute;inset:0;margin:auto;aspect-ratio:16/9;width:min(100vw,177.778vh);container-type:inline-size;overflow:hidden;color:#fff8ea;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;user-select:none}
+canvas{width:100%;height:100%;display:block;opacity:0;transition:opacity .25s}.ready canvas{opacity:1}.live{cursor:none}
+#title,#end,#hud{position:absolute;pointer-events:none;text-shadow:0 .1cqw .9cqw rgba(20,12,24,.65)}
+#title{left:4.2cqw;bottom:4cqw;opacity:0;transition:opacity .5s}#title.on{opacity:1;transition:opacity .8s 2.3s}
+#title b{display:block;font:700 5.6cqw/1 "Avenir Next","Segoe UI",sans-serif;letter-spacing:-.02em}#title p{font-size:1.35cqw;line-height:1.55;margin-top:1.1cqw}#title kbd{font:600 1.15cqw/1 inherit;font-family:inherit;border:.1cqw solid rgba(255,248,234,.7);border-radius:.35cqw;padding:.12cqw .5cqw;margin-right:.35cqw}#title span{margin-right:1.7cqw;white-space:nowrap}
+#hud{left:0;right:0;bottom:2.4cqw;text-align:center;font-size:1.45cqw;white-space:pre;font-variant-numeric:tabular-nums;opacity:.92}
+#end{left:0;right:0;bottom:9cqw;text-align:center;opacity:0;transition:opacity 1s}#end.on{opacity:1}#end b{display:block;font-weight:600;font-size:3.1cqw;letter-spacing:-.01em}#end i{font-style:normal;font-size:1.3cqw}
+#err{position:absolute;inset:0;display:grid;place-items:center;font-size:1.6cqw;text-align:center;padding:10cqw}#err:empty{display:none}
+</style></head><body><div id="s"><canvas id="c"></canvas><div id="title"><b>Last Train</b><p>Cross the town and reach the station before the lights come on.<br><span><kbd>W A S D</kbd>walk</span><span><kbd>Click + Mouse</kbd>look</span><span><kbd>D</kbd>demo, before you move</span><span><kbd>R</kbd>restart</span><span><kbd>M</kbd>mute</span></p></div><div id="hud"></div><div id="end"></div><div id="err"></div></div>
+<!--
+/*LICENSE*/
+-->
+<script type="module">
+const lib='/*THREE*/';
+try{const u=URL.createObjectURL(new Blob([Uint8Array.from(atob(lib),c=>c.charCodeAt(0))],{type:'text/javascript'}));const THREE=await import(u);
+/*GAME*/
+}catch(e){console.error(e);document.getElementById('err').textContent='This demo needs WebGL 2. '+e.message}
+</script></body></html>

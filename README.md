@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Last Train](demos/last-train/)
+
+[![A cyclist waits as the last train passes a seaside crossing at sunset](demos/last-train/preview.jpg)](demos/last-train/)
+
+You have 47 seconds to catch the last train home. I gave Claude Opus 5.6 about 40 minutes to build a Japanese seaside town you can explore on the way. [Play offline](https://github.com/dilemma017/ai-demos/releases/download/last-train/Last-Train.zip) · [Download the 4K60 video](https://github.com/dilemma017/ai-demos/releases/download/last-train/Last-Train-4K60.mp4) · [Read the prompt](demos/last-train/prompt.txt) · [Open the source](demos/last-train/src/)
+
 ### [Robot Duel](demos/robot-duel/)
 
 [![Sparks fly between an orange robot with a rear cannon and a blue robot with two flamethrowers](demos/robot-duel/preview.jpg)](demos/robot-duel/)

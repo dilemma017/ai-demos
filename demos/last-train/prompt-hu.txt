@@ -1,0 +1,14 @@
+Készíts egy kis, szabadon bejárható japán tengerparti várost egyetlen vasútvonallal. Fel kell fedeznem a várost, és el kell érnem az utolsó vonatot, mielőtt lemegy a nap, és körülöttem kigyúlnak a fények.
+
+Technikai keretek
+
+- Egyetlen önálló HTML-fájl, 3D, 1920 × 1080 (16∶9). A WASD gombokkal sétálok, az egérrel nézek körül. Egy menet 30–50 másodpercig tartson.
+- A kis város legyen tele részletekkel. Legyen benne partfal, szűk, lejtős utcák, boltok, vasúti átjáró és egy apró állomás. Macskák, kerékpárok, emberek és madarak töltsék meg élettel.
+- Az ég és a fények folyamatosan változzanak az aranyló délutántól a kék alkonyatig. Ne legyenek papírlámpások.
+- Eredeti, kitalált várost kérek, valódi márkák és feliratok nélkül.
+- Az első két másodperc ragadja meg a figyelmet. Az átjáróban közvetlenül a kamera előtt haladjon el a vonat, mögötte látszódjon a tenger.
+- A D billentyű indítson filmszerű demómódot a képernyőfelvételhez, amely magától bejárja a legjobb útvonalat. Az R indítson újra.
+- A hullámok, a sorompó csengője, a vonat és a halk zene hangját a Web Audio állítsa elő. A hangerő legyen kiegyensúlyozott, torzítás nélkül.
+- Javíts a látványon. A játék fusson folyamatosan egy átlagos asztali böngészőben.
+- Nagyjából 40 perced van. Az ellenőrzéshez készíts egyetlen montázst a fontos képkockákból. A későbbi javításoknál csak az érintett részeket módosítsd.
+- A végén csak a chatben add meg a teljes elkészítési időt percben. Az API-költséget csak akkor becsüld meg amerikai dollárban, ha látod a tényleges tokenhasználatot. A modell aktuális áraival számolj, beleértve a gyorsítótár olvasását és írását is. Egy sorban vezesd le a számítást. Soha ne találgass.
