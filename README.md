@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Save the Egg](demos/save-the-egg/)
+
+[![Two eggs face an earthquake between wooden trusses on the left and metal plates on the right](demos/save-the-egg/preview.jpg)](demos/save-the-egg/)
+
+I gave Claude Sonnet 5.5 and 5.6 the same budget to protect an egg. Both designs made it to the final press. Which egg lasted longer? [Download the match](https://github.com/dilemma017/ai-demos/releases/download/save-the-egg/Save-the-Egg.mp4) · [Play the arena](https://github.com/dilemma017/ai-demos/releases/download/save-the-egg/Save-the-Egg.zip) · [Read the prompts](demos/save-the-egg/prompt.txt) · [Open the source](demos/save-the-egg/src/)
+
 ### [Turtle Town](demos/turtle-town/)
 
 [![A wooden turtle carries a tiny village with a tram and windmill across a table](demos/turtle-town/preview.jpg)](demos/turtle-town/)

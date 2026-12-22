@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Save the Egg: Arena</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; connect-src 'none'; img-src data: blob:">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b1719;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;font-family:Bahnschrift,"Segoe UI",Arial,sans-serif;color:#f6f0df;overflow:hidden}
+canvas#c{width:1920px;height:1080px;display:block}
+#menu{position:absolute;inset:0;background:rgba(10,27,29,.93);display:grid;grid-template-rows:auto auto auto 1fr;gap:20px;padding:36px 150px 24px}
+h1{font-size:78px;line-height:1;margin:0;letter-spacing:-1px}h1+p{margin:10px 0 0;font-size:27px;color:#b9ccc8}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:36px}.card{background:#183236;border-top:8px solid var(--k);padding:24px 28px;border-radius:10px;display:grid;grid-template-columns:1fr 250px;gap:22px}
+.card input[type=text]{width:100%;font:700 38px Bahnschrift,Arial;background:none;border:0;border-bottom:2px solid #40605f;color:#fff;padding:4px 0}
+.pick{display:inline-block;margin:20px 0 14px;background:var(--k);color:#14181a;font-weight:700;font-size:24px;padding:12px 22px;border-radius:7px;cursor:pointer}
+.pick:focus-within,button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:3px}.pick input{position:absolute;opacity:0;width:1px}
+.st{font-size:22px;line-height:1.35;color:#b9ccc8;min-height:60px;overflow-wrap:anywhere}.st.bad{color:#ff9c86}.st.ok{color:#a6e8b4}
+.bar{display:flex;gap:18px;align-items:center;font-size:25px}.bar input{width:150px;font:700 26px Bahnschrift,Arial;padding:12px;background:#14292c;border:2px solid #40605f;color:#fff;border-radius:7px}
+button{font:700 27px Bahnschrift,Arial;padding:15px 28px;border:0;border-radius:7px;background:#2f5355;color:#fff;cursor:pointer}button.hot{background:#ffc531;color:#1b1a12}button:disabled{opacity:.4;cursor:default}
+#res{font-size:22px;line-height:1.3;overflow:auto}#res table{border-collapse:collapse;width:100%}#res td,#res th{padding:3px 16px 3px 0;text-align:left;font-weight:400}#res th{color:#8fb0ac}#agg{font-size:36px;font-weight:700;margin-bottom:6px}
+#gate{position:absolute;inset:0;display:none;place-items:center;text-align:center;background:rgba(9,24,26,.8);font-size:54px;font-weight:700}#gate small{display:block;font-size:28px;font-weight:400;color:#b9ccc8;margin-top:14px}
+</style></head><body><div id="stage"><canvas id="c"></canvas>
+<div id="menu"><div><h1>Save the Egg</h1><p>Same budget. Same machines. The egg that survives longer wins.</p></div>
+<div class="cards">
+<div class="card" style="--k:#ff7a59"><div><input type="text" id="n0" value="Entry A" maxlength="22" aria-label="Name of entry A"><label class="pick">Load entry A<input type="file" id="f0" accept=".js"></label><div class="st" id="s0">No file loaded</div></div><canvas id="p0" width="250" height="190"></canvas></div>
+<div class="card" style="--k:#b6a1ff"><div><input type="text" id="n1" value="Entry B" maxlength="22" aria-label="Name of entry B"><label class="pick">Load entry B<input type="file" id="f1" accept=".js"></label><div class="st" id="s1">No file loaded</div></div><canvas id="p1" width="250" height="190"></canvas></div></div>
+<div class="bar"><label for="seed">Seed</label><input id="seed" type="number" value="1" min="0" max="4294967295"><button id="bM">Play match</button><button id="b10">Run 10 matches</button><button id="bS" class="hot">Showtime</button><span id="msg" role="status"></span></div>
+<div id="res"></div></div>
+<div id="gate"><div><span id="gt"></span><small id="gs"></small></div></div></div>
+<script>/*SIM*/</script><script>/*APP*/</script></body></html>
