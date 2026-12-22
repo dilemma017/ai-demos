@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [The 12 Days Machine · Day 10](demos/the-12-days-machine-day-10/)
+
+[![Ten painted lords in top hats stand on gold springs in two rows of five](demos/the-12-days-machine-day-10/preview.jpg)](demos/the-12-days-machine-day-10/)
+
+I added ten leaping lords to my Christmas music box with GPT 6.3 Astra. Their boots play the notes. One top hat lands 11 frames late. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/the-12-days-machine-day-10/day-10.mp4) · [Read the prompt](demos/the-12-days-machine-day-10/prompt.txt) · [Open the source](demos/the-12-days-machine-day-10/src/)
+
 ### [Save the Egg](demos/save-the-egg/)
 
 [![Two eggs face an earthquake between wooden trusses on the left and metal plates on the right](demos/save-the-egg/preview.jpg)](demos/save-the-egg/)

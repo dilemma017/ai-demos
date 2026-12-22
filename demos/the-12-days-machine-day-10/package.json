@@ -1,0 +1,20 @@
+{
+  "name": "the-12-days-machine-day-10",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "still": "node src/render.cjs still 10 Preview 1280 336",
+    "music": "node src/music.mjs 10 Lords",
+    "render": "node src/render.cjs movie 10 Lords 3840",
+    "test": "node test.mjs",
+    "check": "node src/render.cjs check 10 Motion 1280 0,12,30,48,102,120,210,264,312,336,390,415,426,437,444,516,552,660,768,876,932,1164,1272,1380,1488,1668,1863"
+  },
+  "dependencies": {
+    "three": "0.170.0",
+    "puppeteer-core": "23.11.1",
+    "ws": "8.23.1"
+  }
+}
