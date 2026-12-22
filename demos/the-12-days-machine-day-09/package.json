@@ -1,0 +1,20 @@
+{
+  "name": "the-12-days-machine-day-09",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "still": "node src/render.cjs still 9 Preview 1280 336",
+    "music": "node src/music.mjs 9 Dancers",
+    "render": "node src/render.cjs movie 9 Dancers 3840",
+    "test": "node test.mjs",
+    "check": "node src/render.cjs check 9 Motion 1280 0,12,48,102,174,336,444,462,498,534,552,660,768,878,1056,1164,1272,1380,1560,1755"
+  },
+  "dependencies": {
+    "three": "0.170.0",
+    "puppeteer-core": "23.11.1",
+    "ws": "8.23.1"
+  }
+}

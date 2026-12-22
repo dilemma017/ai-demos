@@ -2,6 +2,18 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [The 12 Days Machine · Day 9](demos/the-12-days-machine-day-09/)
+
+[![Nine painted dancers in three rows of red, green and violet skirts with tiny golden harps](demos/the-12-days-machine-day-09/preview.jpg)](demos/the-12-days-machine-day-09/)
+
+I added nine dancers to my Christmas music box with GPT 6.3 Astra. A pick under each skirt plucks a harp string once per turn. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/the-12-days-machine-day-09/day-09.mp4) · [Read the prompt](demos/the-12-days-machine-day-09/prompt.txt) · [Open the source](demos/the-12-days-machine-day-09/src/)
+
+### [Territory War](demos/territory-war/)
+
+[![Blue and red armies meet at the central flag with 32 seconds left on the clock](demos/territory-war/preview.jpg)](demos/territory-war/)
+
+I asked Claude Sonnet 5.6 and GPT 6.3 Astra to command an army each. With 32 seconds left, just 1.1 percentage points separated them. [Download the match](https://github.com/dilemma017/ai-demos/releases/download/territory-war/Territory-War.mp4) · [Play the arena](https://github.com/dilemma017/ai-demos/releases/download/territory-war/Territory-War.zip) · [Read the prompts](demos/territory-war/prompt.txt) · [Open the source](demos/territory-war/src/)
+
 ### [Last Train](demos/last-train/)
 
 [![A cyclist waits as the last train passes a seaside crossing at sunset](demos/last-train/preview.jpg)](demos/last-train/)

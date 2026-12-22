@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:">
+<meta name="viewport" content="width=device-width"><title>Territory War</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#080a11;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;color:#fff;font:600 22px Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;background:#0e111b}
+#gl{position:absolute;top:130px;left:0}#hud{position:absolute;inset:0}.off{display:none!important}
+#panel{position:absolute;inset:130px 0 50px;background:rgba(11,14,23,.72);display:grid;place-items:center}
+.box{width:1240px;background:#141824;border-radius:10px;padding:36px 44px;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+h1{font-size:62px;line-height:1;margin:0 0 26px;letter-spacing:-.01em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}.card{background:#1d2232;border-radius:8px;padding:20px 22px;border-top:8px solid var(--c)}
+input,select,button,.pick{font:inherit;color:#fff;background:#2b3147;border:0;border-radius:6px;padding:11px 16px;height:50px}
+input:focus-visible,select:focus-visible,button:focus-visible,.pick:focus-within{outline:3px solid #ffd34d;outline-offset:2px}
+.card input[type=text]{width:100%;font-size:30px;height:58px;font-weight:700}.line{display:flex;gap:14px;align-items:center;margin-top:14px}
+.pick{cursor:pointer;white-space:nowrap}.pick input{position:absolute;opacity:0;width:1px;height:1px;padding:0}.pick:hover,button:hover:not(:disabled){background:#3b4362}
+.fn{color:#aab1c6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.st{margin-top:12px;font-size:19px;line-height:1.3;min-height:50px;overflow-wrap:anywhere}.ok{color:#7fe0b4}.bad{color:#ff9c8a}
+label{color:#aab1c6;display:flex;gap:10px;align-items:center}#seed{width:130px}#vol{padding:0;width:130px;accent-color:#ffd34d}
+.go{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:16px;margin-top:22px}.go button{height:68px;font-size:26px;font-weight:700}#bShow{background:#ffd34d;color:#1b1605}#bShow:hover:not(:disabled){background:#ffe28a}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}
+#msg{min-height:30px;margin-top:18px;font-size:22px;line-height:1.35}
+#agg{margin-top:12px}.tot{display:grid;grid-template-columns:1fr auto auto auto 1fr;gap:18px;align-items:center;font-size:26px}.tot b{font-size:54px;line-height:1}.tot small{display:block;color:#aab1c6;font-size:18px}.tot div:last-child{text-align:right}
+#rows{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin-top:14px}.row{height:auto;padding:8px 4px;background:var(--c);display:grid;gap:2px;text-align:center;font-size:18px}.row:hover:not(:disabled){background:var(--c);filter:brightness(1.15)}.row small{font-size:14px;opacity:.9}
+#ready{position:absolute;inset:0;background:rgba(9,11,19,.8);display:grid;place-content:center;text-align:center;gap:22px}#readyT{font-size:84px;font-weight:700;max-width:1700px}#ready p{margin:0;font-size:40px;color:#ffd34d}
+#tease{position:absolute;left:60px;bottom:96px;font-size:64px;font-weight:700;background:#ffd34d;color:#1b1605;padding:10px 28px 12px;border-radius:6px}
+#card{position:absolute;inset:130px 0 50px;display:grid;place-content:center;justify-items:center;gap:10px;font-size:92px;font-weight:700;line-height:1.1}#card span{padding:8px 44px 14px;border-radius:8px;max-width:1700px}#card i{font-style:normal;font-size:44px;background:#0e111b;padding:4px 20px;border-radius:6px}
+#end{position:absolute;inset:130px 0 50px;display:grid;place-content:center;justify-items:center;background:rgba(9,11,19,.5);text-align:center}
+#win{background:var(--c);padding:30px 90px 34px;border-radius:12px;min-width:900px;box-shadow:0 24px 70px rgba(0,0,0,.5)}#endWho{font-size:112px;font-weight:700;line-height:1.05;max-width:1500px;overflow-wrap:anywhere}#endVerb{font-size:46px}#endPct{font-size:40px;margin-top:10px}
+#endAgg{margin-top:20px;background:#141824;border-radius:12px;padding:20px 50px 24px;min-width:900px}#endLab{color:#aab1c6;font-size:28px;margin-bottom:6px}#endAgg .r{display:grid;grid-template-columns:1fr auto auto 1fr;gap:34px;align-items:center;font-size:34px}#endAgg b{font-size:92px;line-height:1}
+#keys{position:absolute;right:22px;top:986px;font-size:18px;background:rgba(14,17,27,.82);border-radius:6px;padding:7px 14px;color:#cdd3e2}
+</style></head><body><div id="stage"><canvas id="gl" width="1920" height="900"></canvas><canvas id="hud" width="1920" height="1080"></canvas>
+<div id="panel"><div class="box"><h1>Territory War</h1>
+<div class="two"><div class="card" style="--c:#2e6bff"><input type="text" id="name0" maxlength="24" value="Sample A" aria-label="Name of entry A"><div class="line"><span class="pick" onclick="this.firstElementChild.click()">Load entry A<input type="file" id="pick0" accept=".js,.mjs,.txt" onclick="event.stopPropagation()" aria-label="Load entry A"></span><span class="fn" id="file0"></span></div><div id="st0" class="st"></div></div>
+<div class="card" style="--c:#ff5130"><input type="text" id="name1" maxlength="24" value="Sample B" aria-label="Name of entry B"><div class="line"><span class="pick" onclick="this.firstElementChild.click()">Load entry B<input type="file" id="pick1" accept=".js,.mjs,.txt" onclick="event.stopPropagation()" aria-label="Load entry B"></span><span class="fn" id="file1"></span></div><div id="st1" class="st"></div></div></div>
+<div class="line" style="margin-top:22px;gap:26px"><label>Seed <input id="seed" type="number" min="0" value="1"></label><button id="dice">Random seed</button><label>Left side <select id="left"><option value="0">Entry A</option><option value="1">Entry B</option></select></label><label>Volume <input id="vol" type="range" min="0" max="100" value="60"></label></div>
+<div class="go"><button id="bWatch">Watch match</button><button id="bSeries">Run 10 matches</button><button id="bShow">Showtime</button></div><div id="msg" role="status"></div>
+<div id="agg" class="off"><div class="tot"><div><span id="aggN0"></span><small id="aggP0"></small></div><b id="aggS0" style="color:#a9c6ff"></b><span>–</span><b id="aggS1" style="color:#ffc0a8"></b><div><span id="aggN1"></span><small id="aggP1"></small></div></div><div id="rows"></div></div></div></div>
+<div id="tease" class="off">The turning point</div><div id="card" class="off"><span id="cardA"></span><i>vs</i><span id="cardB"></span></div>
+<div id="end" class="off"><div id="win"><div id="endWho"></div><div id="endVerb"></div><div id="endPct"></div></div><div id="endAgg"><div id="endLab"></div><div class="r"><span id="endN0"></span><b id="endS0" style="color:#a9c6ff"></b><b id="endS1" style="color:#ffc0a8"></b><span id="endN1"></span></div></div></div>
+<div id="ready" class="off"><div id="readyT"></div><p>Press Space to start</p></div><div id="keys" class="off">Space pause &nbsp; 1 2 4 8 speed &nbsp; F fog &nbsp; M mute &nbsp; Esc menu</div>
+</div>
+<script type="text/plain" id="sample">
+/*SAMPLE*/
+</script>
+<script>
+'use strict';const $=id=>document.getElementById(id);
+/*ENGINE_JS*/
+/*RENDER_JS*/
+/*APP_JS*/
+</script></body></html>

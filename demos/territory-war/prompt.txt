@@ -1,0 +1,23 @@
+TERRITORY WAR
+
+1. Shared entry prompt · Claude Sonnet 5.6 and GPT 6.3 Astra
+Attachments in both runs: RULES.md and sample-entry.js
+
+You are competing against another AI model in "Territory War". Read the attached RULES.md and sample-entry.js, then write the strongest possible entry as entry.js. Follow the API exactly. Think about how a smart opponent would try to beat you. You may test only against the sample entry. Time budget: 40 minutes at most. Finish with one sentence describing your strategy, then report build time in minutes, and estimated API cost in USD only if real token usage is visible (never guess).
+
+2. Arena prompt · Claude Opus 5.6, separate run
+
+Build the arena for "Territory War": two armies of thousands of tiny units fight for a map with obstacles, capture points and resources. An entry is a strategy function that splits, moves and reinforces squads with limited information (fog of war). Big live percentage bar, comebacks must be possible, mirrored maps.
+
+Technical contract:
+- Deliver arena.html (single self-contained file, 1920x1080, 16:9), RULES.md (full entry API, limits, scoring) and sample-entry.js (deliberately weak).
+- arena.html loads two entry files via file pickers, with editable name labels.
+- Each entry runs in a Web Worker, gets only a read-only copy of the state, and has a per-tick time limit. Invalid or over-budget entries are rejected with a clear reason.
+- Fixed timestep, seeded and fully deterministic. Entries swap sides between matches.
+- "Run 10 matches" button with aggregate score.
+- "Showtime" mode for any seed: 2-second teaser of the most dramatic moment, then the match cut to 20-30 seconds, then winner and aggregate score. Press Space to start.
+- Synthesized Web Audio, balanced volume, no clipping. Make visuals look better.
+- Time budget about 40 minutes. Verify with one contact-sheet image of key frames; for fixes edit only the affected parts.
+- Report in chat only: build time in minutes; estimated API cost in USD only if real token usage is visible, at this model's current prices including cache read/write, with a one-line derivation. Never guess.
+
+The English prompts above omit local attachment paths. The two submitted entry.js files are included as sonnet56.js and astra.js.
