@@ -1,0 +1,35 @@
+# 06 · The potato launch film
+
+First read `claude/00-audio-kit.md` in this project and start its setup in the background.
+
+Make a 15–20 second launch film for a potato, produced with the money, drama and total seriousness of the biggest phone launch of the year. The joke only works if the craft is flawless and nobody winks at the camera.
+
+## The film
+- Frame 1: extreme close-up, a rim of light slides along a dark curved edge. It looks like a premium device. Within two seconds the light opens up and it is plainly a potato.
+- Then hard, fast, precise launch-film grammar: macro moves over the skin as if it were titanium, the potato spinning into place, giant type cutting to the beat.
+- The centrepiece: an exploded view. The potato separates into perfect floating layers: skin, flesh, core, one eye. Each gets the respect of a camera module.
+- A short row of features in huge type, each true of every potato and funny because it is said so seriously. For example "Unibody." "All-day starch." "Now with eyes." Write at least ten, keep the best three or four. No line longer than four words.
+- Ending: three finishes side by side (yellow, red, purple), the product name, and one last tiny detail that gets the final laugh. Find it yourself.
+
+## Look
+- Photoreal potato: uneven shape, pores, small scars, a trace of soil, soft light going slightly into the surface. It has to look good enough to touch. This one object gets most of your time.
+- Black studio, large soft lights, controlled reflections, shallow depth of field, real motion blur.
+- Typography is half of the film: one confident sans-serif with a free licence, big sizes, tight timing, every movement with weight. No default fades, no text sliding in from the side for no reason.
+- An original brand and layout. Do not copy any real company's logo, font, slogans, product shots or a specific existing ad.
+
+## Sound
+Real recordings from the audio kit: deep hits, tight whooshes, small precise clicks, one dry vegetable knock on wood. Original music with drums and low strings, every cut on the beat, half a second of silence before the exploded view.
+
+## Delivery
+- 1920x1080, 60 fps, H.264 MP4 with AAC. You have 2 CPU cores and no GPU. Rendering one object well is realistic: plan the frame budget first and reuse still backgrounds.
+- Show Dávid the list of feature lines and three finished stills first (opening, potato reveal, exploded view), then continue without waiting.
+- Build it so that another object can replace the potato later: object, layers, finishes and lines live in one settings file.
+- Send the MP4 and a zip with the source and this prompt, without raw sound files.
+
+## Working rules
+- Talk to Dávid in Hungarian, briefly. Work alone, without extra agents.
+- If you are not Claude Opus 5.6, stop and ask him to switch the model.
+- Save a working first version early, then improve it. Compare your key frames with high-end product films and fix the weakest thing first.
+- Verify with one contact sheet of key frames instead of separate screenshots. For later fixes, edit only the affected parts instead of rewriting the whole file.
+- No model names, real logos, real brands or voiceover on screen. Do not publish or upload anything. Do not change project files.
+- At the end report: what is good, what is still weak, total time from first build to last fix, number of fix rounds, and the estimated API cost in USD only if real token usage is visible. Otherwise UNKNOWN. Never guess.

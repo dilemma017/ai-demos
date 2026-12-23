@@ -1,0 +1,44 @@
+{
+  "_comment": "Everything that makes this film a potato lives here. Swap object, layers, finishes and lines to launch something else.",
+  "object": {
+    "seed": 41, "half_width": 0.70, "half_depth": 0.56, "half_height": 1.0, "squareness": 2.18, "lumpiness": 0.085,
+    "_eyes": "direction x,y,z (front is -y, up is +z), size, depth, tilt. The first one is the hero eye that gets its own module.",
+    "eyes": [
+      [ 0.20,-0.90, 0.40, 0.150, 0.034, 0.22],
+      [-0.55,-0.78,-0.16, 0.105, 0.022,-0.45],
+      [ 0.36,-0.74,-0.66, 0.118, 0.024, 0.55],
+      [-0.42,-0.55, 0.80, 0.095, 0.022,-0.30],
+      [ 0.93,-0.20, 0.12, 0.120, 0.024, 0.35],
+      [-0.95, 0.10, 0.36, 0.120, 0.024,-0.20],
+      [ 0.10, 0.92, 0.25, 0.130, 0.028, 0.30],
+      [-0.35, 0.80,-0.48, 0.110, 0.024, 0.40],
+      [ 0.60, 0.62, 0.62, 0.100, 0.022,-0.30],
+      [ 0.10,-0.12, 0.99, 0.100, 0.022, 0.00],
+      [-0.72, 0.10,-0.72, 0.110, 0.022, 0.20]
+    ],
+    "texture_size": [12288, 6144]
+  },
+  "layers": {
+    "skin_thickness": 0.030, "core_scale": 0.46, "eye_module_radius": 0.172, "eye_module_depth": 0.34,
+    "_explode": "how far each layer travels along the depth axis (front is negative)",
+    "explode": {"eye": -2.12, "skin_front": -1.30, "flesh_front": -0.46, "core": 0.24, "flesh_back": 1.00, "skin_back": 1.82},
+    "flesh": {"color": "#F2DDA2", "ring": "#D8AF5C", "core": "#E6CC8E", "inside_skin": "#E7CD8C"}
+  },
+  "finishes": [
+    {"name": "Yellow", "rough": 0.50, "net": 1.0, "lenticels": 1.0, "soil": 0.75, "scab": 0.8, "blush": 0.0, "fine": 1.0,
+     "colors": {"light": "#DDB675", "dark": "#B98A4C", "russet": "#8A5C31", "lenticel": "#9C6F3E", "soil": "#46301F", "blush": "#C98B5A", "scar": "#E6CD98", "bud": "#B98C62"}},
+    {"name": "Red", "rough": 0.44, "net": 0.45, "lenticels": 0.9, "soil": 0.5, "scab": 0.35, "blush": 0.35, "fine": 0.85,
+     "colors": {"light": "#A9443F", "dark": "#70212A", "russet": "#7A4630", "lenticel": "#C08F70", "soil": "#2E2018", "blush": "#C4605A", "scar": "#D9A48C", "bud": "#8E3346"}},
+    {"name": "Purple", "rough": 0.42, "net": 0.35, "lenticels": 0.8, "soil": 0.5, "scab": 0.25, "blush": 0.3, "fine": 0.95,
+     "colors": {"light": "#50375F", "dark": "#2A1D3A", "russet": "#5C4334", "lenticel": "#86708A", "soil": "#2A1F1A", "blush": "#6A3E70", "scar": "#A58AA8", "bud": "#5C3A6E"}}
+  ],
+  "copy": {
+    "name": "Potato",
+    "edge": ["Edge-to-edge", "skin."],
+    "eyes": ["All eyes.", "No camera."],
+    "ports": ["Zero", "ports."],
+    "body": ["Uni", "body."],
+    "layers": {"skin_front": ["Skin", "0.1 mm"], "flesh_back": ["Flesh", "79% water"], "core": ["Core", "Single"], "eye": ["Eye", "0 megapixels"]},
+    "_unused": ["All-day starch.", "Grown. Not assembled.", "Fully unlocked.", "Works in airplane mode.", "Chips sold separately.", "Never needs updating.", "Charges in soil.", "Zero notifications."]
+  }
+}

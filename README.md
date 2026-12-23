@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Potato](demos/potato-launch-film/)
+
+[![A potato in an exploded view with labels for its skin, single core and flesh](demos/potato-launch-film/preview.jpg)](demos/potato-launch-film/)
+
+What if Apple launched a potato? I made this parody with Claude Opus 5.6. The potato comes in three colors and runs on a single core. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/potato-launch-film/potato_launch_film.mp4) · [Read the prompt](demos/potato-launch-film/prompt.txt) · [Open the source](demos/potato-launch-film/src/)
+
 ### [Ten Years Per Hit](demos/ten-years-per-hit/)
 
 [![A blue car crosses from low-poly 1996 into 1986 pixel art as the road breaks apart](demos/ten-years-per-hit/preview.jpg)](demos/ten-years-per-hit/)
