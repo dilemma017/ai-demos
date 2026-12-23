@@ -1,0 +1,20 @@
+{
+  "name": "the-12-days-machine-day-11",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "still": "node src/render.cjs still 11 Preview 1280 336",
+    "music": "node src/music.mjs 11 Pipers",
+    "render": "node src/render.cjs movie 11 Pipers 3840",
+    "test": "node test.mjs",
+    "check": "node src/render.cjs check 11 Motion 1280 0,9,10,12,43,48,76,99,192,210,264,300,318,336,390,444,552,660,768,876,984,1272,1380,1488,1596,1776,1840,1920,1921,1922,1971"
+  },
+  "dependencies": {
+    "three": "0.170.0",
+    "puppeteer-core": "23.11.1",
+    "ws": "8.23.1"
+  }
+}

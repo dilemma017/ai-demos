@@ -1,0 +1,37 @@
+THE 12 DAYS MACHINE · DAY 11
+Eleven pipers piping
+
+I made this episode with GPT 6.3 Astra in Codex. These are excerpts from the original production instructions. The English translation comes first, followed by the Hungarian text. I left out local setup, coordination and the brief for the next episode.
+
+ENGLISH
+
+Eleven pipers. The large shared bellows draw in air and the pipers straighten up together. The melody travels down the row and blends with the little bird whistles. The camera turns back just before the full reveal. Two drumsticks meet.
+
+Start Day 11 with the ribbon on the pipe from the end of Day 10. Let the viewer follow the shared bellows, the eleven distinct pipers, the way they straighten up together, their fingers and the path of the air. Let the pipes and the birds answer each other. Keep the whole clock hidden for now. Two drumsticks can meet at the end.
+
+Creative direction
+
+Use bright, festive close-ups. Honey-colored light brushes the painted limewood, with slight wear on the edges of the brass, off-white enamel, deep fir-green leaves and cranberry-red accents. Outside, snow-blue dusk, warm windows and slow snowfall. Indoors, keep the figure distinct from the background. The snow should fall beyond the glass.
+
+Give the tiny mechanisms weight. A spring tightens, a cam lifts, a lever tips, the instrument sounds and its suspension rebounds. Make at least one full sequence easy to follow in a single close-up. The birds' silhouettes, posture, eyes, beaks, layers of wing feathers and mechanical joints should hold up close to the camera.
+
+Use a close-up and then a sideways camera move to show how two details are connected. Emphasize one main movement at a time.
+
+Create the music using the recognizable melody of The Twelve Days of Christmas with your own timbres.
+
+ORIGINAL HUNGARIAN EXCERPTS
+
+EPISODES.md
+**11 · Tizenegy sípos.** A hatalmas közös fújtató belélegzik, a síposok egyszerre felegyenesednek. A szólam végigfut a soron, majd összesimul a kis madársípokkal. A kamera éppen a teljes leleplezés előtt fordul vissza. Két dobverő összeér.
+
+Production message
+A 10. rész záró sípszalagjából induljon a 11. A közös fújtató, tizenegy egyéni sípos, az egyszerre felegyenesedő testek, az ujjak és a levegő útja legyenek követhetők. A sípszó és a madarak válaszoljanak egymásnak. A teljes órát még rejtsd el, a zárásban két dobverő összeérhet.
+
+CREATIVE-DIRECTION.md
+- Világos, ünnepi makrófelvételek. Mézszínű fény simítja a festett hársfát, apró élkopás a sárgarézen, törtfehér zománc, mély fenyőzöld levél és áfonyapiros részlet. Kint hókék alkony, meleg ablakok és lassú hóesés. Bent a figura élesen váljon el a háttértől. A hó az üvegen túl hulljon.
+
+- Az apró szerkezeteknek legyen súlya. Megfeszül a rugó, emel a bütyök, billen a kar, megszólal a hangszer, visszarezdül a felfüggesztés. Egyetlen közeliben is követhető legyen legalább egy ilyen teljes folyamat. A madarak sziluettje, testtartása, szeme, csőre, szárnyrétegei és mechanikus csuklói közelről is állják meg a helyüket.
+
+- Közeli, majd egy oldalirányú kameramozgás mutassa meg, hogyan függ össze két részlet. Egyetlen fő mozdulat kapjon hangsúlyt egyszerre.
+
+- A zenét a The Twelve Days of Christmas felismerhető dallamára saját hangszínekkel készítsük.

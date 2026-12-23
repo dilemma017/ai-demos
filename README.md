@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [The 12 Days Machine · Day 11](demos/the-12-days-machine-day-11/)
+
+[![Eleven wooden pipers in two rows above red bellows, with a snowy village behind them](demos/the-12-days-machine-day-11/preview.jpg)](demos/the-12-days-machine-day-11/)
+
+I added eleven pipers to my Christmas music box with GPT 6.3 Astra. They share one set of bellows. Watch for the little birds answering them. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/the-12-days-machine-day-11/day-11.mp4) · [Read the prompt](demos/the-12-days-machine-day-11/prompt.txt) · [Open the source](demos/the-12-days-machine-day-11/src/)
+
 ### [Potato](demos/potato-launch-film/)
 
 [![A potato in an exploded view with labels for its skin, single core and flesh](demos/potato-launch-film/preview.jpg)](demos/potato-launch-film/)
