@@ -1,0 +1,37 @@
+# 04 · Every hit costs you ten years of graphics
+
+First read `claude/00-audio-kit.md` in this project and start its setup in the background.
+
+Build a browser driving game with one rule anyone understands in a second: you start in photoreal 2026, and every crash throws the whole world back a decade of video game graphics.
+
+## The game
+- Start in motion: a fast car on a wet coastal road at sunset, traffic ahead, no menu before the first playable second.
+- Each crash drops the entire world one era: 2026 photoreal → 2016 clean HD → 2006 brown bloom and stiff shadows → 1996 low-poly with wobbling textures → 1986 pixel sprites with a fake-3D road → 1976 a few white blocks on black. One more crash and only green text is left, still playable for a few seconds, then the run ends.
+- Same road, same traffic, same position before and after the change. The player must recognise the same scene in every era.
+- Clean driving earns time back. A long clean stretch or a near miss moves you one era forward, and the return to a better era must feel like a reward.
+- Big year counter as the only main display, drawn in the style of the current era. The end screen says the year you ended up in and the best year you held. R restarts at once. Keyboard, mouse and touch.
+- Fair and learnable: crashes are the player's fault, and a new player sees at least three eras in the first minute.
+
+## The change of era
+This is the star of the film. The crash freezes for a blink, then the old graphics break off the world in a wave that runs down the road from the point of impact. No plain fade, no simple filter over the same picture: geometry, textures, light, resolution, frame rate, interface and sound all change to what that era could really do. Each era has to look like a loving, accurate piece of its time.
+
+## Look
+The 2026 stage carries the first second of the video, so spend the most work there: wet asphalt reflections, believable car paint, depth, spray, motion blur, warm low light. It has to pass as a modern commercial game. Invented car, no real brands, no copies of existing games, characters or console logos.
+
+## Sound
+In the game use only `cc0_` files and VSCO samples for the modern eras. The older eras may use generated chip sounds on purpose, this is the one exception to the no-synthesis rule. The same melody plays in every era, arranged for that era: real strings and piano at the top, two beeps at the bottom.
+
+## Delivery
+- One self-contained HTML file, no network requests. Smooth at 1080p60 on an RTX 4060, with a lighter setting for phones.
+- A 25–35 second gameplay video, 1920x1080, 60 fps, H.264 with AAC, recorded from the real game with scripted inputs under its normal rules. First second: photoreal at speed. First crash before second 5. Reach the text stage once, then climb back up for the ending.
+- You have no GPU, so record deterministically, frame by frame.
+- Test three full scripted runs, restart, touch, and every era change in both directions. Report frame times honestly as software-rendered.
+- Send the HTML, the MP4 and a zip with the source and this prompt, without raw sound files. I will play it myself before anything is posted.
+
+## Working rules
+- Talk to me in Hungarian, briefly. Work alone, without extra agents.
+- If you are not Claude Opus 5.6, stop and ask him to switch the model.
+- Save a working first version early, then improve it. Compare your key frames with real games of each era and fix the weakest one first.
+- Verify with one contact sheet of key frames instead of separate screenshots. For later fixes, edit only the affected parts instead of rewriting the whole file.
+- No model names, logos, real brands or voiceover on screen. Do not publish or upload anything. Do not change project files.
+- At the end report: what is good, what is still weak, total time from first build to last fix, number of fix rounds, and the estimated API cost in USD only if real token usage is visible. Otherwise UNKNOWN. Never guess.

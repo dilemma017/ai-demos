@@ -1,0 +1,6 @@
+audio-kit/
+assets/snd/
+out/
+seg/
+node_modules/
+__pycache__/

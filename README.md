@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Ten Years Per Hit](demos/ten-years-per-hit/)
+
+[![A blue car crosses from low-poly 1996 into 1986 pixel art as the road breaks apart](demos/ten-years-per-hit/preview.jpg)](demos/ten-years-per-hit/)
+
+Claude Opus 5.6 made a driving game that punishes you by taking away the graphics. Every crash costs you ten years, all the way down to a car made of text. [Play offline](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/ten-years-per-hit/Ten-Years-Per-Hit.zip) · [Watch the run](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/ten-years-per-hit/ten-years-per-hit.mp4) · [Read the prompt](demos/ten-years-per-hit/prompt.txt) · [Open the source](demos/ten-years-per-hit/src/)
+
 ### [The 12 Days Machine · Day 10](demos/the-12-days-machine-day-10/)
 
 [![Ten painted lords in top hats stand on gold springs in two rows of five](demos/the-12-days-machine-day-10/preview.jpg)](demos/the-12-days-machine-day-10/)

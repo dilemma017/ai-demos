@@ -1,0 +1,12 @@
+import {createRequire} from 'module';const require=createRequire('./node_modules/');const {chromium}=require('playwright');import fs from 'fs';import {spawn} from 'child_process';
+const run=JSON.parse(fs.readFileSync('run.json')),N=run.steer.length,SEG=90,n=Math.ceil(N/SEG);fs.mkdirSync('seg',{recursive:true});
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-web-security','--disable-background-networking','--disable-component-update']});
+const only=process.argv[2]?process.argv[2].split(',').map(Number):null;
+const p=await b.newPage({viewport:{width:1920,height:1080}});p.on('pageerror',e=>console.log('PAGEERR',e.message));await p.addInitScript(()=>{window.__REC=1});await p.goto('file://'+process.cwd()+'/out/rec.html');await p.waitForFunction(()=>window.__READY,null,{timeout:180000});
+await p.evaluate(()=>{window.cap=async(run,a)=>{const A=__game.App;if(window.F===undefined||F>a||F<a-0){A.g.reset(run.seed);A.g.gid++;A.fx=new A.fx.constructor;A.last={};window.F=0}}});
+for(let s=0;s<n;s++){if(only&&!only.includes(s))continue;const f=`seg/${String(s).padStart(3,'0')}.mp4`,lock=f+'.lock';if(fs.existsSync(f))continue;try{fs.writeFileSync(lock,'',{flag:'wx'})}catch{continue}
+  const t0=Date.now(),a=s*SEG,e=Math.min(N,a+SEG);await p.evaluate(([run,a])=>cap(run,a),[run,a]);
+  const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','60','-c:v','mjpeg','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','medium','-crf','15','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-video_track_timescale','15360','-f','mp4',f+'.tmp']);const done=new Promise(r=>ff.on('close',r));
+  for(let i=a;i<e;i++){const j=await p.evaluate(async([run,i])=>{const A=__game.App;while(F<=i){__game.frame(run.steer[F]||0,0);F++;if(i-F<6)__game.draw()}const bl=await new Promise(r=>A.cv.toBlob(r,'image/jpeg',.96));const u=new Uint8Array(await bl.arrayBuffer());let s='';for(let k=0;k<u.length;k+=32768)s+=String.fromCharCode(...u.subarray(k,k+32768));return btoa(s)},[run,i]);if(!ff.stdin.write(Buffer.from(j,'base64')))await new Promise(r=>ff.stdin.once('drain',r))}
+  ff.stdin.end();const c=await done;if(c==0)fs.renameSync(f+'.tmp',f);fs.unlinkSync(lock);console.log(s,'/',n,((Date.now()-t0)/1000).toFixed(0)+'s')}
+await b.close();
