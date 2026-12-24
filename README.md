@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Gift Shake](demos/gift-shake/)
+
+[![A machine in a Santa hat shakes a wrapped present under Christmas lights](demos/gift-shake/preview.jpg)](demos/gift-shake/)
+
+Can you tell what's inside a present by shaking it? Claude Opus 5.6 built a machine that tries. It never missed the socks until one jingle bell went into the box. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/gift-shake/gift-shake.mp4) · [Read the prompt](demos/gift-shake/prompt.txt) · [See the results](demos/gift-shake/#results)
+
 ### [Suitcase POV](demos/suitcase-pov/)
 
 [![An airport X-ray of a suitcase with a garden gnome in sunglasses inside](demos/suitcase-pov/preview.jpg)](demos/suitcase-pov/)

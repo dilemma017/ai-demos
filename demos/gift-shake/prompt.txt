@@ -1,0 +1,33 @@
+# 01 · Can you tell what's inside a present by shaking it?
+
+Deadline: has to be ready for posting on December 23 in the evening, December 24 morning at the latest.
+
+First read `claude/00-audio-kit.md` in this project and start its setup in the background.
+
+Make a finished 20–25 second video that answers one very serious question: can you tell what's inside a Christmas present by shaking it?
+
+## The experiment (must be real)
+- Write a seeded 3D rigid-body simulation in C. Eight gifts in identical wrapped boxes: socks, a book, a mug, a jigsaw puzzle, building bricks, headphones, a candle, a box of chocolates. Give each a plausible mass, shape, loose parts, friction and bounce.
+- Shake every box many times, thousands of shakes in total, with varied grip, strength and direction. Record only what a person outside could notice: rattle, weight shift, timing of impacts.
+- Train a simple classifier on part of the shakes and test it on shakes it has never seen. Report how often it guesses each gift.
+- Then test which cheap trick hides the easiest gift best, for example adding socks, tissue paper or a second box.
+- Never invent, round up or pre-decide a result. Every number on screen comes from saved output. If the result is boring, tell me before building the video.
+
+## The video
+- Frame 1: a beautifully wrapped present already being shaken hard by a ridiculous, over-engineered lab machine. Clear without sound within one second.
+- Then the wrapping turns see-through and we watch the actual simulated contents fly around. Quick cuts through the gifts with the machine's guess for each. Show the most obvious gift, the hardest one, then the best disguise as the punchline. The last shot should be the funniest.
+- Look: glossy paper, satin ribbon, warm Christmas lights against a serious laboratory. Real depth, soft shadows, motion blur. No flat dashboard look. On-screen text very short and readable on a phone.
+- Sound: impact times and strengths come from the simulation, the sounds from the audio kit. Every gift needs its own recognisable rattle, built by layering recordings. If a gift has no fitting recording, say so. Light Christmas music on real glockenspiel, harp and sleigh bells, public-domain or original melody.
+
+## Delivery
+1920x1080, 60 fps, H.264 MP4 with AAC. You have 2 CPU cores and no GPU, so pick a renderer that finishes every frame in reasonable time.
+Show me the results and one finished still first, then continue without waiting unless the result is boring.
+Send the MP4 and a zip with the source, the saved results and this prompt, without raw sound files.
+
+## Working rules
+- Talk to me in Hungarian, briefly. Work alone, without extra agents.
+- If you are not Claude Opus 5.6, stop and ask me to switch the model.
+- Save a working first version early, then improve it. Compare your key frames with what a real camera or a commercial game would show and fix the weakest thing first.
+- Verify with one contact sheet of key frames instead of separate screenshots. For later fixes, edit only the affected parts instead of rewriting the whole file.
+- No model names, logos, real brands or voiceover on screen. Do not publish or upload anything. Do not change project files.
+- At the end report: what is good, what is still weak, total time from first build to last fix, number of fix rounds, and the estimated API cost in USD only if real token usage is visible. Otherwise UNKNOWN. Never guess.
