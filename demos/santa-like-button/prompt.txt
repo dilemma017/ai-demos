@@ -1,0 +1,54 @@
+# 13 · Santa works behind the like button
+
+Deadline: ready for posting TONIGHT, December 24, by about 22:30 Budapest time. The joke is only fresh for a day or two. A finished, simple film tonight beats a richer one tomorrow. Time budget: about 100 minutes. If you fall behind, use the cut list below instead of asking.
+
+First read `claude/00-audio-kit.md` in this project and start its setup in the background.
+
+## Why this works
+This week X shows a small reindeer popping out of the heart when you like a post that says "Christmas". Everybody is liking posts just to see it. Our film shows what really happens behind that heart: the reindeer are all out tonight, so Santa has to do it himself, by hand, with a cardboard reindeer on a stick. Every like drags him away from the presents. The viewer then likes the post, the reindeer pops up, and they know who is holding it.
+
+## The film, 11–13 seconds
+One set, one character, two sides of one wall. It must be clear without sound.
+
+1. **Front, 0–2 s.** Frame 1 is already bright and funny: a festive cream and red wall fills the screen, with a big heart-shaped hole in the middle, and a home-made cardboard reindeer is popped out of it, slightly crooked, with a silly grin. A counter under the heart flips up by one with a "ding". The reindeer jerks back down.
+2. **Behind, 2–5 s.** The camera swings around the edge of the wall in one move. There is Santa on a wooden crate, out of breath, holding the cardboard reindeer on a stick. Around him a cramped backstage corner: a mountain of wrapped presents, an open door with snow and a waiting sleigh outside, a wall clock near midnight, a chalkboard that says DELIVERED: 0. He puts the reindeer down and picks up one present.
+3. **The gag, 5–9 s.** DING. He drops the present, runs back, pops the reindeer up. Picks up the present again. DING. Every round is shorter and he gets less far. The heart counter keeps climbing, the chalkboard stays at 0. Each round needs one new small detail, not a copy of the last one.
+4. **The rush, 9–11 s.** Dings with no pause. He is only a blur of arms, hat over his eyes, the reindeer hammering up and down.
+5. **The end, last 3 s.** Silence. He waits. Nothing. On tiptoe, hugging one present, he sneaks to the door and puts one boot over the threshold. Then he notices us. He turns, looks straight into the camera and slowly puts one mitten finger to his beard: shh, please don't. Hold that look for about a second in complete silence and end there. NO ding at the end: the viewer has to deliver it by liking the post. The film loops on X, and its first frame is the next ding, so the loop is the punchline too. Make the cut from the last frame to the first one feel exactly like that.
+
+You may improve any beat if you find something funnier, but keep: Santa behind the heart, 0 delivered, the "shh" into the camera, no ding at the end.
+
+## Look
+- A lavish hand-made stop-motion film: felt coat, wool beard with visible curls, wooden crate, painted cardboard, paper-wrapped presents, warm string lights, cool blue snow light from the door. Tiny imperfections, soft shadows, shallow depth of field. Never plain plastic shapes.
+- Animate on twos: 12 different poses per second, camera included. This is the style and it also saves most of the render time. About 160 unique frames. Deliver the MP4 at 24 or 60 fps by holding frames, without blending.
+- Santa is the film. Spend most of the time on him: round body, short legs, big mittens, big nose, heavy eyebrows, small bright eyes. The beard hides the mouth, so he acts with eyebrows, eyes, shoulders and speed. Use anticipation, overshoot and squash. A tired, stubborn, likeable man, not a clown.
+- Your own Santa, your own reindeer drawing, your own heart. Do not copy the look of the real app, its reindeer animation, its logo or its layout, and no known film or advertising Santa.
+- On-screen text: only the heart counter and the chalkboard. Both must be readable on a phone.
+
+## Technique
+2 CPU cores, no GPU. Start from the ray tracer that made our Gift Shake film: `https://github.com/dilemma017/ai-demos`, folder `demos/gift-shake/src/render` (clone it with `--filter=blob:none --sparse`, the full repo is large). It already has wrapped presents, ribbons, fur, knitted mittens, a Santa hat, string lights, glow, depth of field and denoising. It needs Embree 4.3.3 and Open Image Denoise 2.3.3 from their official GitHub releases. Tested today: it builds, and a 1920x1080 frame at 8 samples takes about 11–15 seconds, so 160 frames are about 40 minutes. Reuse what fits, build Santa and the set new. If you know a faster way to the same quality, use it.
+
+## Order of work
+1. Santa, standing, one finished still. Fix him until he is charming.
+2. The whole film as a rough low-resolution version with final timing. The gag has to be funny here already.
+3. Send me two stills (frame 1 and Santa behind the wall) and this rough version, then continue without waiting.
+4. Final render, sound, one contact sheet, only the necessary fixes.
+
+**Cut list if time runs out, in this order:** snow outside, sleigh (keep only the open door), extra props, one of the middle rounds. Never cut: Santa's quality, the first frame, the ending.
+
+## Sound
+Event times come from the animation data. A small clear bell for every like, the same bell every time so that it becomes the enemy. Cardboard flap, boots on wood, a present dropped on wood, cloth, wind from the door. Light pizzicato or harp and glockenspiel music, own or public-domain melody, that gets faster with the gag and stops dead before the tiptoe ending. The ending stays silent except for wind and one creaking floorboard. No voice. If a sound is missing from the kit, leave the moment quiet and say so.
+
+## Delivery
+- 1920x1080 H.264 MP4 with AAC, 11–13 seconds, looping cleanly.
+- The first 2 seconds must be bright, sharp and readable in every frame, because X takes the cover from there.
+- A separate 1920x1080 PNG cover: the crooked cardboard reindeer in the heart with Santa's tired eyes visible just behind or below it.
+- A zip with the source and this prompt, without raw sound files.
+
+## Working rules
+- Talk to me in Hungarian, briefly. Work alone, without extra agents.
+- If you are not Claude Opus 5.6, stop and ask me to switch the model.
+- Compare your key frames with a high-end stop-motion short and fix the weakest thing first.
+- Verify with one contact sheet of key frames instead of separate screenshots. For later fixes, edit only the affected parts instead of rewriting the whole file.
+- No model names, real logos, real brands or voiceover on screen. Do not publish or upload anything. Do not change project files.
+- At the end report: what is good, what is still weak, total time from first build to last fix, number of fix rounds, and the estimated API cost in USD only if real token usage is visible. Otherwise UNKNOWN. Never guess.

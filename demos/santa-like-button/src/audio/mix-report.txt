@@ -1,0 +1,9 @@
+integrated -30.0 LUFS, true peak -10.5 dBTP, length 13.000 s
+front 0-1.3 s              -35.2 dB RMS
+first try 2.7-5 s          -36.1 dB RMS
+round 2 5.2-6.8 s          -32.8 dB RMS
+rush 8.8-9.8 s             -28.7 dB RMS
+silence 10.1-10.9 s        -47.4 dB RMS
+creak 11.0-11.4 s          -44.8 dB RMS
+shh 12-13 s                -43.2 dB RMS
+events: 0 ding, 16 card, 42 boot, 43 boot, 45 boot, 53 boot, 55 boot, 57 boot, 58 boot, 60 ding, 63 present, 64 boot, 65 present, 66 boot, 69 boot, 69 boot, 69 card, 73 card, 75 boot, 77 boot, 78 boot, 82 ding, 88 card, 89 boot, 89 boot, 92 card, 93 present, 95 boot, 95 boot, 96 ding, 99 boot, 99 boot, 103 card, 104 card, 105 card, 105 ding, 106 card, 106 present, 107 card, 107 ding, 108 card, 109 ding, 111 ding, 112 card, 112 ding, 113 card, 113 ding, 114 card, 114 ding, 115 ding, 116 card, 116 ding, 117 card, 117 ding, 122 card, 132 creak
