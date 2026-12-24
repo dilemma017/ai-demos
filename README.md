@@ -12,13 +12,13 @@ Here is the whole Christmas music box I made with GPT 6.3 Astra. It is a clock w
 
 [![A machine in a Santa hat shakes a wrapped present under Christmas lights](demos/gift-shake/preview.jpg)](demos/gift-shake/)
 
-Can you tell what's inside a present by shaking it? Claude Opus 5.6 built a machine that tries. It never missed the socks until one jingle bell went into the box. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/gift-shake/gift-shake.mp4) · [Read the prompt](demos/gift-shake/prompt.txt) · [See the results](demos/gift-shake/#results)
+Can you tell what's inside a present by shaking it? Claude Opus 5.6 built a machine that tries. It never missed the socks until one jingle bell went into the box. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/gift-shake/gift-shake.mp4) · [Read the prompt](demos/gift-shake/prompt.txt) · [See the results](demos/gift-shake/#results) · [Open the source](demos/gift-shake/src/)
 
 ### [Suitcase POV](demos/suitcase-pov/)
 
 [![An airport X-ray of a suitcase with a garden gnome in sunglasses inside](demos/suitcase-pov/preview.jpg)](demos/suitcase-pov/)
 
-I asked Claude Opus 5.6 to show an airport through the eyes of a suitcase. The X-ray finds a garden gnome in sunglasses. Everything you see is code, rendered in Blender. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/suitcase-pov/suitcase-pov.mp4) · [Read the prompt](demos/suitcase-pov/prompt.txt)
+I asked Claude Opus 5.6 to show an airport through the eyes of a suitcase. The X-ray finds a garden gnome in sunglasses. Everything you see is code, rendered in Blender. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/suitcase-pov/suitcase-pov.mp4) · [Read the prompt](demos/suitcase-pov/prompt.txt) · [Open the source](demos/suitcase-pov/src/)
 
 ### [The 12 Days Machine · Day 11](demos/the-12-days-machine-day-11/)
 
