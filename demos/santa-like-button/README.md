@@ -1,6 +1,6 @@
 # Santa Works Behind the Like Button
 
-This Christmas, liking a post on X makes a little reindeer pop out of the heart. I asked Claude Opus 5.6 to show who is holding it. Santa is stuck behind the wall with a cardboard reindeer on a stick, and every like drags him away from the presents. By the end he has delivered 0.
+This week, liking a post about Christmas on X makes a little reindeer pop out of the heart. I asked Claude Opus 5.6 to show who is holding it. Santa is stuck behind the wall with a cardboard reindeer on a stick, and every like drags him away from the presents. By the end he has delivered 0.
 
 [Watch the film (13 seconds, 1080p, 13 MB)](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/santa-like-button/santa-like-button.mp4) · [Original prompt](prompt.txt) · [Source](src/)
 

@@ -6,7 +6,7 @@ Games, animations, and visual experiments I made with AI.
 
 [![Santa with tired eyes looks out of a heart-shaped hole next to a cardboard reindeer](demos/santa-like-button/preview.jpg)](demos/santa-like-button/)
 
-Every like on X makes a reindeer pop out of the heart this Christmas. Claude Opus 5.6 made a short film about who is holding it. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/santa-like-button/santa-like-button.mp4) · [Read the prompt](demos/santa-like-button/prompt.txt) · [Open the source](demos/santa-like-button/src/)
+Like a Christmas post on X this week and a reindeer pops out of the heart. Claude Opus 5.6 made a short film about who is holding it. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/santa-like-button/santa-like-button.mp4) · [Read the prompt](demos/santa-like-button/prompt.txt) · [Open the source](demos/santa-like-button/src/)
 
 ### [The 12 Days Machine · Day 12](demos/the-12-days-machine-day-12/)
 
