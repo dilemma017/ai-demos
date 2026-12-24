@@ -1,0 +1,36 @@
+THE 12 DAYS MACHINE · DAY 12
+Twelve drummers drumming
+
+I made this episode with GPT 6.3 Astra in Codex. These are excerpts from the original production instructions. The English translation comes first, followed by the Hungarian text. I left out local setup and coordination.
+
+ENGLISH
+
+Twelve drummers. We see the strike on the skin of a single drum, then the roll runs through all twelve figures. The camera rises. For the first time the whole clock fits in the picture, with its twelve groups and the hand. The hand steps back from 12 to 1 on the gift phrases and waits at five. Keep the full view on screen long enough to read. After the last note, which returns to the partridge, everyone bows together and the rings answer with a tilt. At the end the first pear stops swinging.
+
+We are filming a single handmade musical Christmas toy in the window of a toy shop in a snowy town. For the first eleven days the viewer gets to know it up close. On the twelfth the rising camera shows the full dial for the first time. The twelve groups of gifts are the twelve hours of the clock. In the finale the hand follows the gifts of the song in reverse order. The first bird gets the last note and the bow, and then the others bow too.
+
+The finale should have a real shared musical moment with all twelve instruments, alongside the solos timed to the hand and the first bird's own last note. Keep the voices and the movements that belong to them separately controllable.
+
+Creative direction
+
+Use bright, festive close-ups. Honey-colored light brushes the painted limewood, with slight wear on the edges of the brass, off-white enamel, deep fir-green leaves and cranberry-red accents. Outside, snow-blue dusk, warm windows and slow snowfall. Indoors, keep the figure distinct from the background. The snow should fall beyond the glass.
+
+Show a clear movement and its consequence within the first second. No opening title card and no captions about the model, price or time.
+
+Create the music using the recognizable melody of The Twelve Days of Christmas with your own timbres. One voice plays in front and the others leave room for the melody. The first four episodes are a delicate music box, the sound opens up in the fifth, and then the deeper rhythm and the dances build the orchestra up to the finale. Keep the mechanism quietly audible.
+
+ORIGINAL HUNGARIAN EXCERPTS
+
+EPISODES.md
+**12 · Tizenkét dobos.** Egyetlen dob bőrén látszik az ütés, majd végigfut a pergés mind a tizenkét figurán. A kamera felemelkedik. Először fér bele a teljes óra, a tizenkét csoport és a mutató. A mutató az ajándékfrázisokra visszalép 12-től 1-ig, az ötösnél kivár. Elegendő ideig maradjon olvasható a teljes kép. A fogolyhoz visszatérő utolsó hang után közös meghajlás, a gyűrűk billenéssel válaszolnak. A zárásban az első körte rezgése ül el.
+
+CREATIVE-DIRECTION.md
+Egyetlen kézzel készített, zenélő karácsonyi játékot filmezünk egy havas város játékboltjának kirakatában. A néző az első tizenegy napon közelről ismeri meg a játékot. A tizenkettediken az emelkedő kamera mutatja meg először a teljes számlapot. A tizenkét ajándékcsoport az óra tizenkét órája. A fináléban a mutató a dal ajándékainak fordított sorrendjét követi. Az első madáré az utolsó hang és a meghajlás, utána a többiek is meghajolnak.
+
+A fináléban legyen valóban közös zenei pillanat mind a tizenkét hangszerrel, a mutatóhoz időzített szólók és az első madár önálló utolsó hangja mellett. Ehhez maradjanak külön vezérelhetők a szólamok és a hozzájuk tartozó mozdulatok.
+
+- Világos, ünnepi makrófelvételek. Mézszínű fény simítja a festett hársfát, apró élkopás a sárgarézen, törtfehér zománc, mély fenyőzöld levél és áfonyapiros részlet. Kint hókék alkony, meleg ablakok és lassú hóesés. Bent a figura élesen váljon el a háttértől. A hó az üvegen túl hulljon.
+
+- Már az első másodpercben látszódjon egy érthető mozdulat és következménye. Sem bevezető címkártya, sem modell-, ár- vagy időfelirat.
+
+- A zenét a The Twelve Days of Christmas felismerhető dallamára saját hangszínekkel készítsük. Egy előtérben játszó szólam mellett a többi hagyjon helyet a dallamnak. Az első négy rész finom zenélődoboz, az ötödikben kitágul a hangzás, majd a mélyebb ritmus és a táncok a fináléig építik a zenekart. A mechanika halkan hallható maradjon.

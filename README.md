@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [The 12 Days Machine · Day 12](demos/the-12-days-machine-day-12/)
+
+[![A Christmas clock seen from above, with twelve groups of figures lit up around the dial](demos/the-12-days-machine-day-12/preview.jpg)](demos/the-12-days-machine-day-12/)
+
+Here is the whole Christmas music box I made with GPT 6.3 Astra. It is a clock with 78 gifts on it, and at 0:31 all 12 instruments play together. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/the-12-days-machine-day-12/day-12.mp4) · [Read the prompt](demos/the-12-days-machine-day-12/prompt.txt) · [Open the source](demos/the-12-days-machine-day-12/src/)
+
 ### [Gift Shake](demos/gift-shake/)
 
 [![A machine in a Santa hat shakes a wrapped present under Christmas lights](demos/gift-shake/preview.jpg)](demos/gift-shake/)
