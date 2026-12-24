@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Suitcase POV](demos/suitcase-pov/)
+
+[![An airport X-ray of a suitcase with a garden gnome in sunglasses inside](demos/suitcase-pov/preview.jpg)](demos/suitcase-pov/)
+
+I asked Claude Opus 5.6 to show an airport through the eyes of a suitcase. The X-ray finds a garden gnome in sunglasses. Everything you see is code, rendered in Blender. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/suitcase-pov/suitcase-pov.mp4) · [Read the prompt](demos/suitcase-pov/prompt.txt)
+
 ### [The 12 Days Machine · Day 11](demos/the-12-days-machine-day-11/)
 
 [![Eleven wooden pipers in two rows above red bellows, with a snowy village behind them](demos/the-12-days-machine-day-11/preview.jpg)](demos/the-12-days-machine-day-11/)

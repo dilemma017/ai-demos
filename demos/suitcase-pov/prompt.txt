@@ -1,0 +1,39 @@
+# 03 · POV: you are a suitcase at the airport
+
+First read `claude/00-audio-kit.md` in this project and start its setup in the background.
+
+Make a photorealistic 18–22 second first-person film, built entirely in Blender from code. We see the airport through the eyes of a suitcase. It should look like footage from a tiny camera hidden in the handle, and people should need a moment to believe it is a render.
+
+## The shot
+One continuous journey, hidden cuts only where a real camera would go dark.
+- 0–2 s: already on the check-in belt, rubber flaps rushing towards us. A human hand sticks a tag over half the lens.
+- 2–7 s: through the flaps into the belly of the airport. Long conveyor lines, warm work lamps, other suitcases ahead. One of them topples.
+- 7–10 s: the X-ray tunnel. For a moment we see ourselves as an X-ray, with one embarrassing item inside. Choose something funny and harmless.
+- 10–14 s: daylight. We are thrown, really thrown, into the hold. A short upside-down flight, a hard landing, the door closes to black.
+- 14–end: the flaps open on the arrivals carousel. We go round, hopeful. The sign above belongs to the wrong city, nobody is waiting. Last beat: a stranger reaches for us, confidently. Black.
+
+## Craft
+- Camera: wide lens in a 40 cm high object. Weight, rattling over rollers, late exposure changes, slight lens dirt, natural motion blur. Never a smooth drone move.
+- Materials carry the realism: scuffed rubber, scratched steel, dusty lamps, worn floor paint, fingerprints on plastic. Break every clean edge and every repeated texture.
+- Keep people to hands, legs and blurred backs. No visible faces.
+- All signs and airlines are invented. No real airport or brand.
+- Everything is procedural or modelled by your code. No downloaded assets, no AI video or images.
+
+## How to render it
+This workspace has no GPU, a 1080p Cycles frame can take minutes here. My PC has an RTX 4060 and Blender, last known version 4.1.
+- Develop here with small test frames: Python 3.11 through `uv`, `bpy==4.2.0` from PyPI. Use only features that also work in Blender 4.1.
+- Judge the look on at least eight 960x540 key frames and one full 1920x1080 frame. Fix them until they hold up as photographs.
+- Send these frames to me first and wait for my yes before preparing the final render.
+- Then deliver one zip: the scene script, the finished mixed WAV and `RENDER.bat`. One double click finds Blender (4.1 or newer), renders 1920x1080 at 30 fps with Cycles and OptiX plus denoising, skips finished frames after an interruption, and joins the frames with the WAV into the final MP4. If ffmpeg is not on PATH, look in my local tools folder. Output goes next to the .bat file. Aim for under 20 seconds per frame on the RTX 4060 and print the estimated time after the first ten frames.
+- Say clearly that the .bat was not tested on my PC.
+
+## Sound
+Belt motors, rollers, rubber flaps, muffled announcements without words, the drop into the hold, sudden outdoor wind. Heard from inside a hard shell: dull and close. Almost no music, a small sad-funny phrase on real cello or piano for the ending.
+
+## Working rules
+- Talk to me in Hungarian, briefly. Work alone, without extra agents.
+- If you are not Claude Opus 5.6, stop and ask me to switch the model.
+- Save a working first version early, then improve it. Compare your key frames with what a real camera or a commercial game would show and fix the weakest thing first.
+- Verify with one contact sheet of key frames instead of separate screenshots. For later fixes, edit only the affected parts instead of rewriting the whole file.
+- No model names, logos, real brands or voiceover on screen. Do not publish or upload anything. Do not change project files.
+- At the end report: what is good, what is still weak, total time from first build to last fix, number of fix rounds, and the estimated API cost in USD only if real token usage is visible. Otherwise UNKNOWN. Never guess.
