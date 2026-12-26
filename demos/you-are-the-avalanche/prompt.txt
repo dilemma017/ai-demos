@@ -1,0 +1,41 @@
+Original message
+
+Olvasd el a projekt claude/02-you-are-the-avalanche.md dokumentumát, és csináld végig az elejétől a kész játékig és videóig. A hangokhoz a claude/00-audio-kit.md leírását használd.
+
+Game brief · claude/02-you-are-the-avalanche.md
+
+# 02 · You are the avalanche
+
+Why now: on December 22, 2026 several games appeared on X where you run from an avalanche. Here you ARE the avalanche. Speed matters, aim for a strong version in one session.
+
+First read `claude/00-audio-kit.md` in this project and start its setup in the background.
+
+Build a browser game that looks like a commercial release in its very first frame. The player steers an avalanche down an endless mountain and chases skiers.
+
+## The game
+- Start in motion: no menu before the first playable second. A small ridge breaks off and you are already sliding.
+- Steer left and right. Everything you swallow makes you wider, taller and faster: trees, fences, ski lifts, snowmobiles, a hot-tub cabin. Flat ground and rock walls make you lose mass. When the mass is gone the run ends.
+- Skiers look back, panic, jump, hide behind trees and sometimes ski better than expected. Swallowed skiers pop out on top of the snow, dizzy and unharmed. Keep it funny, never gory.
+- Three sizes that feel different: a snow slide, a roaring wall, a mountain-sized monster. The camera pulls back at each step and the sound gets deeper.
+- One clear score, "skiers caught", and one line at the end that people want to share. R restarts at once. Keyboard, mouse and touch.
+
+## Look
+Low golden sun, long blue shadows, glittering powder, thick volumetric snow dust with light in it, chunks tumbling at the front, trees bending before they snap. The front of the avalanche is the star of the picture. It must never look like white blobs. Smooth on a mid-range gaming PC (RTX 4060) at 1080p60, with a lighter setting for phones.
+
+## Sound
+In the game use only `cc0_` files and VSCO samples, embedded in the page. The rumble grows with mass. Trees, wood and metal get their own recorded hits. Music on low strings and drums that adds a layer at each size.
+
+## Delivery
+- One self-contained HTML file, no network requests.
+- A 25–35 second gameplay video, 1920x1080, 60 fps, H.264 with AAC, recorded from the real game with scripted inputs played by its normal rules. Nothing on screen that the game cannot do. The first second already shows the avalanche chasing a skier. End on the biggest size.
+- You have no GPU, so make the recording deterministic and frame by frame.
+- Test it: play three full runs with scripted input, check restart, touch input, and that no run gets stuck. Report frame times honestly as software-rendered.
+- Send the HTML, the MP4 and a zip with the source and this prompt. [name] will play it himself before anything is posted.
+
+## Working rules
+- Talk to [name] in Hungarian, briefly. Work alone, without extra agents.
+- If you are not Claude Opus 5.6, stop and ask him to switch the model.
+- Save a working first version early, then improve it. Compare your key frames with what a real camera or a commercial game would show and fix the weakest thing first.
+- Verify with one contact sheet of key frames instead of separate screenshots. For later fixes, edit only the affected parts instead of rewriting the whole file.
+- No model names, logos, real brands or voiceover on screen. Do not publish or upload anything. Do not change project files.
+- At the end report: what is good, what is still weak, total time from first build to last fix, number of fix rounds, and the estimated API cost in USD only if real token usage is visible. Otherwise UNKNOWN. Never guess.

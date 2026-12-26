@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [You Are the Avalanche](demos/you-are-the-avalanche/)
+
+[![Three skiers race downhill with a wall of snow close behind them](demos/you-are-the-avalanche/preview.jpg)](demos/you-are-the-avalanche/)
+
+In this browser game by Claude Opus 5.6, you steer the avalanche. Sweep up skiers, trees and ski lifts to grow. Hit a rocky patch or a flat stretch and you start losing snow. [Download the game](https://github.com/dilemma017/ai-demos/raw/refs/heads/main/demos/you-are-the-avalanche/you-are-the-avalanche.html) · [Watch the run](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/you-are-the-avalanche/you-are-the-avalanche.mp4) · [Read the prompt](demos/you-are-the-avalanche/prompt.txt) · [Open the source](demos/you-are-the-avalanche/you-are-the-avalanche.html)
+
 ### [Santa Works Behind the Like Button](demos/santa-like-button/)
 
 [![Santa with tired eyes looks out of a heart-shaped hole next to a cardboard reindeer](demos/santa-like-button/preview.jpg)](demos/santa-like-button/)
