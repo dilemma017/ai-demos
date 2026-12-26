@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Pencil from the Sky](demos/pencil-from-the-sky/)
+
+[![A giant red pencil draws a mountain above a tiny traveler in a red scarf](demos/pencil-from-the-sky/preview.jpg)](demos/pencil-from-the-sky/)
+
+Draw a mountain on paper and watch it rise above a little traveler in a red scarf. In this browser game by Claude Opus 5.6, your job is to draw him a way home. [Download the game](https://github.com/dilemma017/ai-demos/raw/refs/heads/main/demos/pencil-from-the-sky/pencil-from-the-sky.html) · [Watch the video](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/pencil-from-the-sky/pencil-from-the-sky.mp4) · [Read the prompt](demos/pencil-from-the-sky/prompt.txt) · [Open the source](demos/pencil-from-the-sky/src/)
+
 ### [You Are the Avalanche](demos/you-are-the-avalanche/)
 
 [![Three skiers race downhill with a wall of snow close behind them](demos/you-are-the-avalanche/preview.jpg)](demos/you-are-the-avalanche/)

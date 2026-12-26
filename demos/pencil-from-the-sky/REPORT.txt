@@ -1,0 +1,15 @@
+Pencil from the Sky
+Release notes assembled from the final game, video and production conversation.
+
+The game uses WebGL 2. Drawing and walking share one landscape, so the camera can move between the desk and the valley without changing scenes. The puzzles introduce the boat, wind and darkness in turn. A fourth page lets you walk around a drawing without a puzzle to solve.
+
+The film uses timed strokes and camera moves. In the first part of the recording the trees lack some of the shadows visible in the finished game. The playable version also has a different sound mix. Water can spread widely over level ground.
+
+The game and recording were made with Claude Opus 5.6. The reported active production time was about 3 hours and 25 minutes.
+
+Release packaging
+The original single-file HTML, cover PNG, MP4, game brief and audio guide are supplied unchanged. The gallery still is from the MP4. This archive was assembled from individual files. The editable source was extracted from the bundled game and formatted for reading. These notes were written for the release. They are separate from the original production archive.
+
+The original game could pass an undefined pressure into Web Audio after a page change. The main HTML starts pencil pressure and speed at zero. The same change is present in the editable source.
+
+Offline checks in headless Chromium covered drawing, switching views, restarting a page, opening the blank page, toggling sound and drawing with the blue pencil. Both the main file and a local rebuild passed the same checks. Puzzle completion and mobile controls were not tested in this release check.

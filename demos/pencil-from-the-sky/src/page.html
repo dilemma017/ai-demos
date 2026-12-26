@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>The pencil from the sky</title>
+<style>@font-face{font-family:Reenie;src:url(__PENCIL_ASSET_0__)}
+:root{--ink:#2c2a28;--paper:#fbf8f0}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#b9c6cf;font-family:Reenie,"Comic Sans MS",cursive;color:var(--ink);-webkit-user-select:none;user-select:none;touch-action:none}
+[hidden]{display:none!important}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:none;touch-action:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:3px solid #2f6fc0;outline-offset:4px;border-radius:6px}
+#cup{position:fixed;left:max(22px,env(safe-area-inset-left));bottom:-6px;display:flex;gap:9px;align-items:flex-end}
+.pc{position:relative;width:26px;height:calc(var(--l) + 34px);transition:transform .22s cubic-bezier(.3,1.5,.6,1);transform:translateY(12px);filter:drop-shadow(0 3px 4px rgba(20,24,30,.35))}
+.pc.sel{transform:translateY(-10px)}
+.pc i{position:absolute;left:0;right:0;display:block}
+.pc .lead{top:0;height:16px;background:var(--c);clip-path:polygon(50% 0,68% 100%,32% 100%)}
+.pc.hard .lead{clip-path:polygon(30% 10%,70% 0,78% 100%,22% 100%)}
+.pc .cone{top:13px;height:24px;background:linear-gradient(90deg,#e9c690,#f6dfb6 40%,#cda36b);clip-path:polygon(33% 0,67% 0,100% 100%,83% 84%,66% 100%,50% 84%,33% 100%,16% 84%,0 100%)}
+.pc .body{top:32px;bottom:0;background:linear-gradient(90deg,color-mix(in srgb,var(--b) 70%,#000) 0 20%,var(--b) 20% 72%,color-mix(in srgb,var(--b) 62%,#000) 72%);-webkit-mask:linear-gradient(#000 0 0);clip-path:polygon(0 4px,16% 0,33% 4px,50% 0,66% 4px,83% 0,100% 4px,100% 100%,0 100%)}
+.p0{--c:#4a4b4f;--b:#c5352a}.p1{--c:#2b6cc4;--b:#3f86dc}.p2{--c:#3b8a3a;--b:#4fa34b}.p3{--c:#e2ad14;--b:#f3c832}
+.pc.out .lead{opacity:.25}.pc.nope{animation:nope .32s}@keyframes nope{25%{margin-left:-6px;margin-right:6px}75%{margin-left:6px;margin-right:-6px}}
+#title{position:fixed;left:0;right:0;top:9vh;text-align:center;font-size:clamp(44px,8vh,92px);line-height:1;color:#fff;text-shadow:0 2px 18px rgba(20,30,45,.55),0 1px 2px rgba(20,30,45,.5);opacity:0;transition:opacity .9s;pointer-events:none}
+#title.on{opacity:1}
+#tools{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:18px;display:flex;gap:18px;align-items:center;color:#fff;font-size:27px;line-height:1;text-shadow:0 1px 6px rgba(20,25,35,.75),0 0 2px rgba(20,25,35,.7)}
+#switch{width:74px;height:58px;position:relative}
+#switch svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 5px rgba(20,25,35,.5))}
+#switch[data-v="0"] .w,#switch[data-v="1"] .d{display:none}
+#walk{position:fixed;right:20px;bottom:92px;width:84px;height:84px;border-radius:50%;background:rgba(251,248,240,.9);font-size:30px;box-shadow:0 3px 10px rgba(20,25,35,.4);touch-action:none}
+#top{z-index:3;position:fixed;right:20px;top:14px;color:#fff;font-size:25px;line-height:1.15;text-shadow:0 1px 6px rgba(20,25,35,.75)}
+#top{display:flex;flex-direction:column;align-items:flex-end;gap:7px}#top summary{list-style:none;cursor:pointer;text-align:right}#top button:hover,#top summary:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}#pages{display:flex;flex-direction:column;align-items:flex-end;gap:7px;padding-top:9px}
+#end{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%) rotate(-.5deg);max-width:calc(100vw - 24px);width:max-content;background:var(--paper);padding:13px 28px 15px;box-shadow:0 10px 30px rgba(25,18,10,.42),0 1px 2px rgba(25,18,10,.4);display:flex;flex-direction:column;gap:9px;align-items:center;text-align:center}
+#end:not([hidden])~#cup,#end:not([hidden])~#tools{display:none}
+#end h1{margin:0;font-weight:400;font-size:36px;line-height:1}#end p{margin:3px 0 0;font-size:25px;line-height:1;color:#5b554c}#end p:empty{display:none}
+#end .row{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:center}#end .row button{font-size:29px;border-bottom:3px solid #4a4b4f;line-height:1;padding:3px 1px 3px}#end .row button:hover{border-color:#c5352a}
+@media (max-width:640px){#end{padding:12px 16px}#end h1{font-size:31px}#end .row button{font-size:26px}#cup{left:12px;gap:6px}}
+</style></head><body><canvas id="c"></canvas><div id="title" role="status"></div>
+<section id="end" hidden><div><h1></h1><p></p></div><div class="row"><button id="again">Draw again</button><button id="next">Next page</button><button id="send">Send it to a friend</button></div></section><nav id="top"><button id="restart" title="R">Start over</button><button id="send2" hidden>Send it to a friend</button><details id="pg"><summary>Pages</summary><div id="pages"></div></details></nav>
+<div id="cup" role="toolbar" aria-label="Pencils"></div>
+<button id="walk" hidden>Walk</button><div id="tools"><button id="switch" title="Space" aria-label="Step into the drawing or back to the desk"><svg viewBox="0 0 74 58"><g class="w"><path d="M6 12 66 7l3 40-60 5z" fill="#fbf8f0"/><path d="M14 40c7-2 9-15 14-15s6 13 12 12 6-7 10-7 6 7 13 6" fill="none" stroke="#4a4b4f" stroke-width="2.6" stroke-linecap="round"/><path d="M54 6v14m-6-6 6 7 6-7" fill="none" stroke="#d2352c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g class="d"><path d="M6 12 66 7l3 40-60 5z" fill="#fbf8f0"/><path d="M14 40c7-2 9-15 14-15s6 13 12 12 6-7 10-7 6 7 13 6" fill="none" stroke="#4a4b4f" stroke-width="2.6" stroke-linecap="round"/><path d="M54 21V6m-6 7 6-7 6 7" fill="none" stroke="#d2352c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg></button></div>
+
+<script>
+/* GAME_SCRIPT */
+</script></body></html>
