@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [The Rectangle Final](demos/the-rectangle-final/)
+
+[![A white rectangle with an orange towel on its head takes a break while a tiny square brings water](demos/the-rectangle-final/preview.jpg)](demos/the-rectangle-final/)
+
+Claude Opus 5.6 turned two white rectangles and a square ball into a televised tennis final. Take the left side of the court and race to five points. [Download the game](https://github.com/dilemma017/ai-demos/raw/refs/heads/main/demos/the-rectangle-final/the-rectangle-final.html) · [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/the-rectangle-final/the-rectangle-final.mp4) · [Read the prompt](demos/the-rectangle-final/prompt.txt) · [Open the source](demos/the-rectangle-final/src/)
+
 ### [Pencil from the Sky](demos/pencil-from-the-sky/)
 
 [![A giant red pencil draws a mountain above a tiny traveler in a red scarf](demos/pencil-from-the-sky/preview.jpg)](demos/pencil-from-the-sky/)
