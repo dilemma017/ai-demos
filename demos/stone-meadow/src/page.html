@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>The Stone Meadow</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#d9dccf;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:none}
+#w,#m{position:fixed;inset:0;pointer-events:none}#w{background:#fff6e2;display:flex;align-items:center;justify-content:center;color:#6b5637;font:400 22px/1.7 Georgia,"Times New Roman",serif;text-align:center}#m{opacity:0;background:radial-gradient(ellipse 34% 26% at 12% 92%,#2a1d11 60%,transparent 72%),radial-gradient(ellipse 22% 30% at 88% 86%,#2f2113 58%,transparent 70%),radial-gradient(ellipse 9% 7% at 30% 74%,#33241580 60%,transparent 75%),radial-gradient(ellipse 7% 11% at 70% 22%,#2f2113 55%,transparent 72%),radial-gradient(ellipse 5% 4% at 58% 66%,#3a2a19 55%,transparent 75%),radial-gradient(ellipse 14% 10% at 6% 18%,#2f2113 58%,transparent 72%)}
+#f{position:fixed;left:calc(22px + env(safe-area-inset-left));top:calc(18px + env(safe-area-inset-top));display:flex;gap:9px;align-items:center;color:#fffdf4;font:600 21px/1 Georgia,"Times New Roman",serif;text-shadow:0 1px 5px #1c2114cc;transition:opacity .5s;pointer-events:none}
+#f svg{width:17px;height:23px;filter:drop-shadow(0 1px 3px #1c2114aa)}
+#h{position:fixed;left:0;right:0;bottom:calc(6vh + env(safe-area-inset-bottom));text-align:center;color:#fffdf4;font:400 17px/1.55 Georgia,"Times New Roman",serif;text-shadow:0 1px 6px #14180fdd,0 0 18px #14180f99;transition:opacity 1.2s;pointer-events:none;padding:0 24px}
+.fail #w{opacity:0!important}
+</style></head><body><canvas id="c"></canvas><div id="m"></div><div id="w"><span id="t"></span></div>
+<div id="f"><svg viewBox="0 0 17 23"><path d="M3 1v21" stroke="#fffdf4" stroke-width="2" stroke-linecap="round"/><path d="M4 2c4-1.600 7 1.800 12 .4v8c-5 1.400-8-2-12-.4z" fill="#c8452e"/></svg><span id="n"></span></div>
+<div id="h"></div>
+<script>document.getElementById('h').innerHTML=matchMedia('(pointer:coarse)').matches?'Hold a stone to lift your foot over it. Let go to step. Slide down to take it back.<br>Tap a stone to plant a flag.':'Hold the button to lift your foot. Let go to step. Pull back to change your mind.<br>Right button plants a flag.';</script>
+<script>/* INSERT_GAME_HERE */</script></body></html>

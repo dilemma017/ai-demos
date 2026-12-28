@@ -1,0 +1,120 @@
+Original request
+
+Olvasd el a projekt claude/20-minesweeper-on-foot.md dokumentumát, és csináld végig a kész játékig és videóig. A hangokhoz a claude/00-audio-kit.md leírását használd.
+
+Second cut
+
+The game is great, but the film does not sell it. For 28 seconds the viewer does not know what is at stake, never sees the whole field and only watches slow steps. Make a new film from the same game. Do not change the game itself. New film, 22-26 seconds, fast and funny, clear to somebody who has never played this puzzle:
+
+1. 0-5 s, the rule. Frame 1 is as clear as now: eye level, numbers in the stone, our boot already coming down. About 1 s: click. Short silence. About 2 s: we fly. From above we see the WHOLE field and every mine, long enough to understand it (at least 1.5 s). Splash into the mud, up again.
+2. 5-17 s, the game. Quick cuts with a clear rhythm, no shot longer than 2 s. Each of the three fields opens with a short high view that shows its full size and the gate, then drops into the player's eyes. Show how it is played: a number and its neighbours in the same picture, a flag planted for that reason, a confident step, the big wave of turning slabs. Between them two or three more wrong steps with flights that look different each time, each one shorter and funnier. The sheep calmly walks through the background of several shots.
+3. 17-25 s, the payoff. The largest field, one slab away from the gate. Everything becomes quiet. The foot hovers over one slab, then the other. The sheep stands on a slab next to us and stares. We choose the other one. Click. One full second of silence. We fly, and from above we see that the sheep was standing on the only safe slab. It looks up at us. Cut.
+
+Rules:
+- Reuse finished frames where they fit: the wave, the sheep in the gate, the hovering foot. Render only what is new.
+- Real gameplay under the normal rules. Seeds, sheep path and cuts may be chosen for the film.
+- Sound follows the cuts: dry clicks, stone, launch, mud. Real silence only before the last click. About -30 LUFS, peak below -7 dBTP.
+- No text on screen except what the game already shows.
+- The first second is bright and sharp in every frame. First send me a rough small version with final timing, and WAIT for my answer. Judge it yourself before sending: is it funny, is the rule clear after 5 seconds, is any shot boring? Fix that first. After my OK: final render at 1920x1080, 60 fps, under 95 MB, and a new cover: our boots in the air with the whole field and all mines below.
+
+Picture lock
+
+The rough cut is approved. Two small fixes, then go straight to the final render:
+
+1. The stepping leg reads as a thin grey tube, most of all in the very first frame. Make it clearly a green rubber boot, the same boots we see during the flight: bigger in frame, readable toe and sole, visible at phone size. Apply it to every first person stepping shot. Check one still of frame 0 before rendering.
+2. Hold the last shot about 0.5 s longer, after the sheep looks up at us.
+
+Keep everything else: the cut, the timing, the second of silence, the sound. Final film: 1920x1080, 60 fps, under 95 MB, about -30 LUFS. Also make the new 1920x1080 cover.
+
+Sound revision
+
+The picture is final, do not render anything again. Only the sound changes. The birds are almost continuous and very annoying, and the film sounds like a nature documentary instead of a funny game.
+
+BIRDS: remove the continuous birdsong. Keep only two or three short, distant chirps in the whole film, clearly quieter than now, never in a quiet moment and not in the last 8 seconds.
+
+GAME SOUND, playful and warm, made from real instrument samples such as pizzicato strings, marimba and wood block:
+- Each number stone that turns over plays a short soft note. Higher number, higher note.
+- The big wave of turning stones becomes a quick rising run of notes that follows the picture exactly.
+- The flag gets a small, satisfied "tok".
+- A sneaky, light pizzicato rhythm runs under the game part, from about 5 to 18.5 s. It stumbles and stops for a moment at every wrong step, then starts again as if nothing had happened.
+- After each flight, one short comical low note on landing.
+- The sheep gets its own tiny two-note motif whenever it is clearly in the picture.
+
+KEEP: the dry click, the launch, the mud, the stone, and the complete silence before the last flight. From about 18.5 s the music is gone and everything is quiet, so the last click stays the strongest moment.
+
+ENDING: when the sheep looks up at us at the end, play its two-note motif once more, very dry. Nothing after it.
+
+Nothing cheap or 8-bit, no loud jingles. Every sound in sync within two frames. About -30 LUFS, peak below -7 dBTP. Copy the video stream without re-encoding. Send me the new film and list where each sound plays. Update the source zip with the new film too.
+
+Original brief · claude/20-minesweeper-on-foot.md
+
+
+# 20 · The old mine puzzle, but you have to walk
+
+First read `claude/00-audio-kit.md` in this project and start its setup in the background.
+
+Build a browser game: the puzzle that came with every old computer, at full size, in first person. A misty green meadow at sunrise, a field of large stone slabs, numbers carved into the stone. You are standing on it. Every guess is now a step.
+
+**The feeling:** the rules are known, so nobody needs a tutorial. What is new is your own foot. Standing in front of a slab and thinking for ten seconds must be exciting.
+
+## Rules of play
+- The field is a grid of slabs, about 2 m each. You start on the near side, a stone gate with warm light stands on the far side. Reach it.
+- You can only step onto a neighbouring slab, diagonals included. Hold to lift your foot over a slab, release forward to step, pull back to change your mind. This hesitation is the heart of the game, so make it feel perfect.
+- A safe slab sinks a little under your weight, turns over and shows its number: how many of the eight neighbours are mined. A slab with zero opens its neighbours in a wave of turning stone that runs away through the mist.
+- You can plant a small flag on a slab you do not trust. You cannot step on a flagged slab.
+- **Never unfair:** every field is checked by a solver, so it can always be crossed by logic alone, without guessing. The first step is always safe.
+- **A wrong step:** a click under your foot. One full second of silence in which you know it. Then the ground throws you high into the air, spinning, with earth and grass, no blood, no injury. From up there you see the whole field from above, and for the first time all the mines are visible. You see exactly what you got wrong. You land in soft mud at the start. New try within three seconds.
+- Three fields: 7×9, 9×13 and 11×17, each with a new place in the meadow and denser mist. Best time and number of flights are remembered on this device.
+
+## The sheep
+One sheep lives on the field. It walks wherever it likes, stops to graze, and nothing ever happens to it. It only ever stands on safe slabs, so a clever player learns to watch it. Never explain this. It looks at you while you think.
+It needs believable wool, weight and legs. If it looks cheap, keep it further away in the mist and fix it before adding any other feature.
+
+## Look
+- A photograph of a real meadow at sunrise: low sun through mist, wet grass, dew, spider webs, old stone with moss, worn carved numbers. Compare with real landscape photographs, not with browser demos.
+- Your own boots are visible when you look down. The foot you lift casts a shadow on the next slab.
+- The numbers are readable at a glance, also on a phone. Carved, with a slight trace of old paint in a different colour for each number.
+- No war, no soldiers, no weapons, no warning signs with skulls. It is an old, strange garden.
+- Almost no interface: a small flag counter and nothing else. Do not write the name of the old game anywhere in the picture or the page.
+
+## Sound
+Very quiet, so every step counts: wet grass, birds, far wind, your own breath only when you lift the foot. Stone grinds when a slab turns. The wave of opening slabs runs away from you like dominoes. The click is tiny and terrible. In the page embed only `cc0_` files and VSCO samples. The film may use the whole kit. If a sound is missing, leave the moment quiet and say so. If no fitting sheep recording exists, the sheep stays silent.
+
+## The film, 28–35 seconds, recorded from the real game
+1. **0–3 s.** Looking across the bright, misty field from eye height, numbers in the stone, our own boots at the lower edge. Anyone who used an old computer understands it in one second. The first step is already happening: the slab turns, a 1.
+2. **3–10 s.** A zero. The wave of turning slabs runs across half the field. Beautiful.
+3. **10–18 s.** A hard spot. 2, 3, 2. The foot goes out over one slab, hovers, goes back. Over the other one. Back. A flag is planted. Total silence.
+4. **18–22 s.** We decide. The foot comes down. The slab holds. Breath out.
+5. **22–28 s.** The sheep walks past us, straight across the whole unopened field, one slab after the other, and out through the gate. It stops and looks back.
+6. **28–33 s.** We follow with one confident step. *Click.* One second of silence, looking down at our boot. Then we fly, and the whole board lies below us with every mine visible. The sheep looks up. Cut.
+
+## Technique
+- One self-contained HTML file, no network requests, no login. Smooth at 1080p60 on an RTX 4060, with a lighter setting for phones and laptops chosen automatically. Mouse and keyboard, and touch.
+- You have 2 CPU cores and no GPU. Record the film from the real game, deterministically, frame by frame, with scripted inputs under its normal rules. Test a few frames first and choose a technique for grass and mist that finishes in reasonable time. Say honestly that frame rates were not measured on a real graphics card.
+- Use procedural materials or CC0 textures only. You may download these and open-source packages without asking me.
+- Test the solver on at least 1000 fields of each size, and play all three fields through with scripted runs, including flags, a wrong step, restart and touch.
+
+## Order of work
+1. Grey boxes: the three fields, the hovering foot, the click, the flight. It has to be exciting with ugly graphics. **Do not make anything beautiful before that.** If it is not exciting, change the design and tell me what you changed.
+2. One finished still of the first film frame. Fix it until it could pass as a photograph for a moment.
+3. Send me the grey-box version as a playable HTML and the still, then continue without waiting. If I answer, my remarks come first.
+4. The sheep, the full look, sound, the film, one contact sheet, only the necessary fixes.
+
+## The bar
+This is a portfolio piece. Somebody who hires people to make AI games should want to send the link to a colleague. One idea, finished, beats many features.
+
+## Delivery
+- The game as one HTML file.
+- The film as MP4: 1920x1080, 60 fps, H.264 with AAC 192k, under 95 MB, about -30 LUFS, peak below -7 dBTP. The first 2 seconds are bright, sharp and readable in every frame, because X takes the cover from there.
+- A 1920x1080 PNG cover: the boot hovering over a slab, with the sheep watching.
+- A zip under 100 MB with all of the above, the source, this prompt and a short `REPORT.txt`, without raw sound files, personal names or local paths.
+
+**Cut list if time runs out, in this order:** the third field, spider webs, best times. Never cut: the hovering foot, the wave, the second of silence, the flight over the board, the sheep.
+
+## Working rules
+- Talk to me in Hungarian, briefly. Work alone, without extra agents. Start right away and do not wait for approvals.
+- If you are not Claude Opus 5.6, stop and ask me to switch the model.
+- Keep a short `PROGRESS.md`. If the work stops at a usage limit, I will write "folytasd". Then go on from there without starting over.
+- Verify with one contact sheet of key frames instead of separate screenshots. For later fixes, edit only the affected parts and render only the changed frames again.
+- No model names on screen. Do not publish or upload anything. Do not change project files.
+- At the end report: what is good, what is still weak, total time from first build to last fix, number of fix rounds, and the estimated API cost in USD only if real token usage is visible. Otherwise UNKNOWN. Never guess.

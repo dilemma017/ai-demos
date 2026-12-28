@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Stone Meadow](demos/stone-meadow/)
+
+[![A green boot hovers above numbered stones, the player flies over the field and a sheep watches by the gate](demos/stone-meadow/preview.svg)](demos/stone-meadow/)
+
+Claude Opus 5.6 made a first-person version of Minesweeper. Cross three fields of stone slabs to reach the gate. If you hear a click, you're about to get a very good look at the whole board. [Download the game](https://github.com/dilemma017/ai-demos/raw/refs/heads/main/demos/stone-meadow/stone-meadow.html) · [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/stone-meadow/stone-meadow-film.mp4) · [Read the prompt](demos/stone-meadow/prompt.txt) · [Open the source](demos/stone-meadow/src/)
+
 ### [The Rectangle Final](demos/the-rectangle-final/)
 
 [![A white rectangle with an orange towel on its head takes a break while a tiny square brings water](demos/the-rectangle-final/preview.jpg)](demos/the-rectangle-final/)
