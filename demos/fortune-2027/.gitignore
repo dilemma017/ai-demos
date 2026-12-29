@@ -1,0 +1,14 @@
+node_modules/
+__pycache__/
+/src/sounds/
+/src/stage/
+/src/return/
+/src/timings-*.json
+/src/figure/render/
+/src/figure/*.wav
+/src/figure/film-cues.json
+/src/film/work/
+/src/film/*.wav
+/src/film/*.mp4
+/src/film/score.json
+/src/film/cover.png

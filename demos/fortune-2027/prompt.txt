@@ -1,0 +1,56 @@
+FORTUNE 2027 | GPT 6.3 Astra
+
+Direct a 12-second looping film for someone watching on a phone. A viewer pauses the video and gets a fortune worth sharing in a reply. Deliver a film only. No game, custom controls, cursor or simulated pause. Speak to me in Hungarian. All lettering in the film is English.
+
+Post copy for context only. Never put this on screen or read it aloud.
+"GPT 6.3 Astra built a fortune machine. Pause the video, that's your 2027"
+
+FIRST RESPONSE | THE DECK
+
+Before building anything, show me all 105 numbered fortunes in their exact proposed wording and line breaks. Wait for my approval. No code, assets or renders yet.
+
+Write each as a tiny scene from the viewer's 2027. Aim for the moment someone thinks “how did this machine know that?” Use ordinary words, specific details and gentle humor. Vary the rhythm, subjects and punchlines. Cut filler, generic advice, near duplicates and jokes at the viewer's expense. Exclude death, illness, politics and promises of money. Use these as voice references.
+
+“You finally answer that text from March”
+“A dog will choose you”
+“You will be right, and nobody will be there to see it”
+
+THE SHOT
+
+One locked, straight-on close-up at a seaside arcade just after sunset. Fill the frame with the cabinet. A sliver of cool pier light catches the curved glass. Warm bulbs pick out tarnished brass, chipped sea-green paint on carved wood and the rubbed nap of burgundy velvet. A little brass swallow on the card feeder dips its beak with each change.
+
+An original mechanical fortune teller sits to one side of the window. Hand-painted eyes, a knowing half-smile, jointed fingers and a velvet sleeve. Let us see the slight delay between her wrist turning and her fingers following. Give her the air of someone who already knows which card we'll get. Keep her inviting and a little mysterious, never frightening. Reserve the broad upper middle of the frame for the card face.
+
+0.00–1.50 s | Frames 0–44. Open bright, clear and already alive. The figure, cabinet and deck are instantly recognizable. A small enamel sign lights up once and stays legible: “PAUSE FOR YOUR 2027”. Her hand sweeps over a fan of cards below the reading window. A fingertip releases the catch. One small bell rings as the first fortune lands.
+
+1.50–12.00 s | Frames 45–359. Deal ten fortunes a second. Sell the speed with the feeder, flexing paper edges outside the window, the swallow and soft flutter. Inside the aperture, swap the entire printed face in a single cut. Each face is flat, stationary, perfectly sharp and complete for all three frames. No motion blur, half turns, blends, ghost letters, blank frames or obstructions. Keep paper brightness and border placement steady to avoid flashing.
+
+Shuffle the approved 105 cards once with a recorded seed. For slot k = 0…104, show that card on frames 45 + 3k through 47 + 3k inclusive. Each appears exactly once, with equal screen time. Save the frame map. No extra hold on a favorite or the last card.
+
+During the last few deals, return her hand, the mechanism and the lighting smoothly to their opening positions. Let the sign settle back to its starting glow. Frame 359 still holds the complete last fortune. On the next mechanical beat, cut directly to the opening deck. The machine and sound must run continuously across the join. No fade, duplicated endpoint or end slate.
+
+DESIGN FOR PAUSE
+
+Make each fortune look printed on warm ivory stock in large, heavy, dark ink. Use real typeset lettering with generous spacing. Keep all words in the upper middle, clear of the top edge, center play button and bottom controls. Prefer one or two balanced lines. Set a common readable size using the longest card. Rewrite awkward lines before deck approval instead of shrinking individual cards. Keep reflections, fingers and ornament off the words. No other captions, branding or model labels.
+
+PRODUCTION ORDER AFTER DECK APPROVAL
+
+Work locally in assets/fortune-2027/ with existing tools. Use scripts/Invoke-VideoTask.ps1 for renders and frame extraction. No uploads, publishing, installs or paid services without my explicit permission.
+
+1. Estimate first. Time several real final-quality frames on this computer, including the hand sweep, a card change and the busiest lighting. Separate startup from steady rendering. Weight the measured times across 45 opening and 315 dealing frames, including compositing and encoding overhead. Report the sample timings, calculation and estimated total range before rendering the preview. If the total exceeds four hours, cache the static cabinet, reuse lighting or optimize expensive effects. Compare matching frames, remeasure and report a revised estimate within budget before proceeding. Preserve the look, resolution, cadence and type quality. If that proves impossible, report the constraint before committing to a longer run.
+
+2. First look. Render and show only frames 0–89 as a three-second MP4 with final lighting, materials, typography, timing, sound and encode settings. Include the opening and the first 15 complete fortunes. Let me watch it. Stop and wait for my explicit OK before rendering the rest.
+
+3. After that OK, finish the approved film, cover, checks and necessary fixes without further routine stops. Preserve the approved opening and deck. Keep all permission boundaries in force.
+
+SOUND AND DELIVERY
+
+A soft clockwork bed, close paper flutter in sync with the feeder and one delicate bell per loop. No music or narration. Let the bell decay naturally. Match the clockwork phase across the seam and listen to consecutive loops for clicks or gaps.
+
+Deliver fortune-2027.mp4, exactly 360 frames at constant 30 fps, native 1920 × 1080, progressive H.264, yuv420p, AAC stereo, under 95,000,000 bytes. Measure the encoded audio at about −30 LUFS integrated and strictly below −7 dBTP. Deliver cover.png at 1920 × 1080 from the strongest bright opening moment with the lit sign, face and hand clearly visible.
+
+VERIFY THE ACTUAL EXPORT
+
+Decode the delivered MP4 in presentation order. Check every one of the 315 fortune frames against the approved text and frame map. View each full frame at 360 × 203 pixels without zoom, with representative paused-player controls overlaid. Read every word. Check sharpness, contrast, clipping, interference, compression damage and traces of the preceding card. If already available, use Pixelmatch to flag differences from clean text references. Visually inspect all frames, including all three frames of every hold. Sampling or checking source artwork alone is insufficient.
+
+Fix failures, re-encode and repeat the full check. Verify the bright first frame, sign, exact timing, equal exposure, file properties, measured loudness, true peak and cover dimensions. Watch and listen through three consecutive loops. Report the local files, verified frame count, measurements, actual render time and total measured build time in Hungarian. Estimate API cost in USD from available usage and pricing data. Identify missing data and any unverified checks honestly. Keep production statistics off screen.

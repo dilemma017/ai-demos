@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Fortune 2027](demos/fortune-2027/)
+
+[![A mechanical fortune teller in a green turban sits beside a sign that says Pause for your 2027](demos/fortune-2027/preview.jpg)](demos/fortune-2027/)
+
+Pause the video and the card you land on is your 2027. GPT 6.3 Astra built this fortune teller with 105 cards based on real fortune machines and fortune cookies. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/fortune-2027/fortune-2027.mp4) · [Read the prompt](demos/fortune-2027/prompt.txt) · [Open the source](demos/fortune-2027/src/)
+
 ### [Last Two Kings III](demos/last-two-kings-iii/)
 
 [![The white and black kings cross swords above a chessboard littered with fallen pieces](demos/last-two-kings-iii/preview.png)](demos/last-two-kings-iii/)
