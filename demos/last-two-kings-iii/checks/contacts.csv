@@ -1,0 +1,22 @@
+﻿frame,seconds,cue,first_touch,last_touch,beat_during_contact,onset_minus_beat,foley_vs_beat,mix_vs_beat,geometry
+75,1.25,crown strike,75,77,True,0,0.01,0.01,crown impact / Coronet leaf
+165,2.75,first bind,165,169,True,0,0.0,0.22,sword bind
+195,3.25,white splits rook,194,195,True,-1,0.77,0.16,W blade vs rook B
+210,3.5,black splits rook,209,211,True,-1,0.27,0.46,B blade vs rook W
+255,4.25,black chips marble,253,255,True,-2,-0.01,0.47,B edge vs opponent / Carved scale
+285,4.75,bishop launched,284,285,True,-1,-0.02,0.88,B blade vs bishop
+330,5.5,bishop shattered,328,332,True,-2,0.09,0.68,W blade vs bishop
+360,6.0,knight catapult,359,360,True,-1,0.06,0.31,B blade vs knight
+405,6.75,knight banks off rook,405,405,True,0,0.06,0.12,knight vs stationary rook
+435,7.25,knight hits white,435,437,True,0,-0.01,0.87,knight vs W / Carved scale
+480,8.0,disarm,480,480,True,0,0.0,0.48,sword bind
+555,9.25,makeshift shield,555,558,True,0,0.06,-0.15,W blade vs shield
+600,10.0,shield breaks,598,600,True,-2,0.03,1.07,W blade vs shield
+810,13.5,return thrust,810,811,True,0,0.14,1.08,sword bind
+960,16.0,steel bind,960,964,True,0,0.06,1.09,sword bind
+990,16.5,white plate breaks,990,990,True,0,0.08,0.35,B edge vs opponent / Chipped stone 1
+1005,16.75,black plate breaks,1005,1005,True,0,-0.07,1.07,W edge vs opponent / Chipped stone 1
+1035,17.25,double recoil,1035,1037,True,0,-0.01,0.75,sword bind
+1290,21.5,lift,1288,1317,True,-2,0.11,0.11,thumb touches W
+1500,25.0,third clash,1500,1522,True,0,-0.01,-0.01,last edges meet
+1530,25.5,finger latch,1530,1559,True,0,0.13,0.13,finger locks lid

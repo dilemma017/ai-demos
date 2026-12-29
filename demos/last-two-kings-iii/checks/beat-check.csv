@@ -1,0 +1,45 @@
+﻿frame,seconds,action,peak_offset_frames,aac_delta_samples,match
+15,0.25,both points catch,0.03,0,0.998963
+45,0.75,both upright,-0.04,0,0.999696
+75,1.25,crown strike,0.01,0,0.999891
+105,1.75,white plates lock,0.53,0,0.999771
+120,2.0,black plates lock,-0.88,0,0.999753
+135,2.25,guard,-0.38,0,0.999937
+165,2.75,first bind,0.0,0,0.9997
+195,3.25,white splits rook,0.77,0,0.999711
+210,3.5,black splits rook,0.27,0,0.99894
+255,4.25,black chips marble,-0.01,0,0.999786
+285,4.75,bishop launched,-0.02,0,0.999933
+330,5.5,bishop shattered,0.09,0,0.998381
+360,6.0,knight catapult,0.06,0,0.999942
+405,6.75,knight banks off rook,0.06,0,0.999887
+435,7.25,knight hits white,-0.01,0,0.999913
+480,8.0,disarm,0.0,0,0.999938
+510,8.5,blade skips,-0.07,0,0.999466
+525,8.75,sword in corner,-0.12,0,0.999952
+555,9.25,makeshift shield,0.06,0,0.999952
+600,10.0,shield breaks,0.03,0,0.999577
+660,11.0,hilt under foot,0.04,0,0.999916
+705,11.75,white lowers guard,-0.63,0,0.992055
+735,12.25,blade revealed,0.11,0,0.983797
+750,12.5,point braces,0.03,0,0.999356
+780,13.0,spring,-0.04,0,0.999874
+810,13.5,return thrust,0.14,0,0.998738
+960,16.0,steel bind,0.06,0,0.99789
+990,16.5,white plate breaks,0.08,0,0.999847
+1005,16.75,black plate breaks,-0.07,0,0.999751
+1035,17.25,double recoil,-0.01,0,0.999644
+1065,17.75,stop in corners,-0.15,0,0.999425
+1080,18.0,launch,0.04,0,0.999769
+1140,19.0,absolute silence,-1.75,0,0.99992
+1200,20.0,first fracture,0.15,0,0.999828
+1215,20.25,board breaks,0.12,0,0.999806
+1245,20.75,halves settle,-0.79,0,0.999838
+1260,21.0,blades release,-0.52,0,0.999875
+1290,21.5,lift,0.11,0,0.9999
+1365,22.75,felt,0.01,0,0.999799
+1425,23.75,lid shuts,0.03,0,0.99988
+1470,24.5,clash inside,-0.04,0,0.999819
+1485,24.75,second clash,0.26,0,0.999628
+1500,25.0,third clash,-0.01,0,0.999596
+1530,25.5,finger latch,0.13,0,0.999902

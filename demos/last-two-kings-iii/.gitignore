@@ -1,0 +1,9 @@
+/work/
+/sounds/
+__pycache__/
+/audio/pass*/
+/audio/*.wav
+/audio/orchestration.json
+/checks/*.json
+/checks/*/
+/rebuilt.mp4

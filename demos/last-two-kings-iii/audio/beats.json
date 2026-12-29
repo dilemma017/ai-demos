@@ -1,0 +1,379 @@
+{
+  "bpm": 120,
+  "fps": 60,
+  "sampleRate": 48000,
+  "pulseFrames": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330,
+    360,
+    390,
+    420,
+    450,
+    480,
+    510,
+    540,
+    570,
+    600,
+    630,
+    660,
+    690,
+    720,
+    750,
+    780,
+    810,
+    840,
+    870,
+    900,
+    930,
+    960,
+    990,
+    1020,
+    1050,
+    1080,
+    1110,
+    1140,
+    1170,
+    1200,
+    1230,
+    1260,
+    1290,
+    1320,
+    1350,
+    1380,
+    1410,
+    1440,
+    1470,
+    1500,
+    1530
+  ],
+  "cues": [
+    {
+      "frame": 0,
+      "seconds": 0.0,
+      "sample": 0,
+      "action": "the fingers let go"
+    },
+    {
+      "frame": 15,
+      "seconds": 0.25,
+      "sample": 12000,
+      "action": "both points catch"
+    },
+    {
+      "frame": 45,
+      "seconds": 0.75,
+      "sample": 36000,
+      "action": "both upright"
+    },
+    {
+      "frame": 75,
+      "seconds": 1.25,
+      "sample": 60000,
+      "action": "crown strike"
+    },
+    {
+      "frame": 90,
+      "seconds": 1.5,
+      "sample": 72000,
+      "action": "the field rises"
+    },
+    {
+      "frame": 105,
+      "seconds": 1.75,
+      "sample": 84000,
+      "action": "white plates lock"
+    },
+    {
+      "frame": 120,
+      "seconds": 2.0,
+      "sample": 96000,
+      "action": "black plates lock"
+    },
+    {
+      "frame": 123,
+      "seconds": 2.05,
+      "sample": 98400,
+      "action": "pawn skims lens"
+    },
+    {
+      "frame": 135,
+      "seconds": 2.25,
+      "sample": 108000,
+      "action": "guard"
+    },
+    {
+      "frame": 165,
+      "seconds": 2.75,
+      "sample": 132000,
+      "action": "first bind"
+    },
+    {
+      "frame": 195,
+      "seconds": 3.25,
+      "sample": 156000,
+      "action": "white splits rook"
+    },
+    {
+      "frame": 210,
+      "seconds": 3.5,
+      "sample": 168000,
+      "action": "black splits rook"
+    },
+    {
+      "frame": 255,
+      "seconds": 4.25,
+      "sample": 204000,
+      "action": "black chips marble"
+    },
+    {
+      "frame": 285,
+      "seconds": 4.75,
+      "sample": 228000,
+      "action": "bishop launched"
+    },
+    {
+      "frame": 330,
+      "seconds": 5.5,
+      "sample": 264000,
+      "action": "bishop shattered"
+    },
+    {
+      "frame": 360,
+      "seconds": 6.0,
+      "sample": 288000,
+      "action": "knight catapult"
+    },
+    {
+      "frame": 390,
+      "seconds": 6.5,
+      "sample": 312000,
+      "action": "duck"
+    },
+    {
+      "frame": 405,
+      "seconds": 6.75,
+      "sample": 324000,
+      "action": "knight banks off rook"
+    },
+    {
+      "frame": 435,
+      "seconds": 7.25,
+      "sample": 348000,
+      "action": "knight hits white"
+    },
+    {
+      "frame": 480,
+      "seconds": 8.0,
+      "sample": 384000,
+      "action": "disarm"
+    },
+    {
+      "frame": 510,
+      "seconds": 8.5,
+      "sample": 408000,
+      "action": "blade skips"
+    },
+    {
+      "frame": 525,
+      "seconds": 8.75,
+      "sample": 420000,
+      "action": "sword in corner"
+    },
+    {
+      "frame": 555,
+      "seconds": 9.25,
+      "sample": 444000,
+      "action": "makeshift shield"
+    },
+    {
+      "frame": 600,
+      "seconds": 10.0,
+      "sample": 480000,
+      "action": "shield breaks"
+    },
+    {
+      "frame": 645,
+      "seconds": 10.75,
+      "sample": 516000,
+      "action": "last feint"
+    },
+    {
+      "frame": 660,
+      "seconds": 11.0,
+      "sample": 528000,
+      "action": "hilt under foot"
+    },
+    {
+      "frame": 675,
+      "seconds": 11.25,
+      "sample": 540000,
+      "action": "surrender"
+    },
+    {
+      "frame": 705,
+      "seconds": 11.75,
+      "sample": 564000,
+      "action": "white lowers guard"
+    },
+    {
+      "frame": 735,
+      "seconds": 12.25,
+      "sample": 588000,
+      "action": "blade revealed"
+    },
+    {
+      "frame": 750,
+      "seconds": 12.5,
+      "sample": 600000,
+      "action": "point braces"
+    },
+    {
+      "frame": 780,
+      "seconds": 13.0,
+      "sample": 624000,
+      "action": "spring"
+    },
+    {
+      "frame": 810,
+      "seconds": 13.5,
+      "sample": 648000,
+      "action": "return thrust"
+    },
+    {
+      "frame": 819,
+      "seconds": 13.65,
+      "sample": 655200,
+      "action": "orbit"
+    },
+    {
+      "frame": 885,
+      "seconds": 14.75,
+      "sample": 708000,
+      "action": "near misses"
+    },
+    {
+      "frame": 960,
+      "seconds": 16.0,
+      "sample": 768000,
+      "action": "steel bind"
+    },
+    {
+      "frame": 990,
+      "seconds": 16.5,
+      "sample": 792000,
+      "action": "white plate breaks"
+    },
+    {
+      "frame": 1005,
+      "seconds": 16.75,
+      "sample": 804000,
+      "action": "black plate breaks"
+    },
+    {
+      "frame": 1035,
+      "seconds": 17.25,
+      "sample": 828000,
+      "action": "double recoil"
+    },
+    {
+      "frame": 1065,
+      "seconds": 17.75,
+      "sample": 852000,
+      "action": "stop in corners"
+    },
+    {
+      "frame": 1080,
+      "seconds": 18.0,
+      "sample": 864000,
+      "action": "launch"
+    },
+    {
+      "frame": 1125,
+      "seconds": 18.75,
+      "sample": 900000,
+      "action": "last drum"
+    },
+    {
+      "frame": 1140,
+      "seconds": 19.0,
+      "sample": 912000,
+      "action": "absolute silence"
+    },
+    {
+      "frame": 1200,
+      "seconds": 20.0,
+      "sample": 960000,
+      "action": "first fracture"
+    },
+    {
+      "frame": 1215,
+      "seconds": 20.25,
+      "sample": 972000,
+      "action": "board breaks"
+    },
+    {
+      "frame": 1245,
+      "seconds": 20.75,
+      "sample": 996000,
+      "action": "halves settle"
+    },
+    {
+      "frame": 1260,
+      "seconds": 21.0,
+      "sample": 1008000,
+      "action": "blades release"
+    },
+    {
+      "frame": 1290,
+      "seconds": 21.5,
+      "sample": 1032000,
+      "action": "lift"
+    },
+    {
+      "frame": 1365,
+      "seconds": 22.75,
+      "sample": 1092000,
+      "action": "felt"
+    },
+    {
+      "frame": 1425,
+      "seconds": 23.75,
+      "sample": 1140000,
+      "action": "lid shuts"
+    },
+    {
+      "frame": 1470,
+      "seconds": 24.5,
+      "sample": 1176000,
+      "action": "clash inside"
+    },
+    {
+      "frame": 1485,
+      "seconds": 24.75,
+      "sample": 1188000,
+      "action": "second clash"
+    },
+    {
+      "frame": 1500,
+      "seconds": 25.0,
+      "sample": 1200000,
+      "action": "third clash"
+    },
+    {
+      "frame": 1530,
+      "seconds": 25.5,
+      "sample": 1224000,
+      "action": "finger latch"
+    }
+  ]
+}

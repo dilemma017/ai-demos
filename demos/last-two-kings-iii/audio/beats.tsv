@@ -1,0 +1,54 @@
+time_s	frame60	sample48k	cue
+0.0000	0	0	the fingers let go
+0.2500	15	12000	both points catch
+0.7500	45	36000	both upright
+1.2500	75	60000	crown strike
+1.5000	90	72000	the field rises
+1.7500	105	84000	white plates lock
+2.0000	120	96000	black plates lock
+2.0500	123	98400	pawn skims lens
+2.2500	135	108000	guard
+2.7500	165	132000	first bind
+3.2500	195	156000	white splits rook
+3.5000	210	168000	black splits rook
+4.2500	255	204000	black chips marble
+4.7500	285	228000	bishop launched
+5.5000	330	264000	bishop shattered
+6.0000	360	288000	knight catapult
+6.5000	390	312000	duck
+6.7500	405	324000	knight banks off rook
+7.2500	435	348000	knight hits white
+8.0000	480	384000	disarm
+8.5000	510	408000	blade skips
+8.7500	525	420000	sword in corner
+9.2500	555	444000	makeshift shield
+10.0000	600	480000	shield breaks
+10.7500	645	516000	last feint
+11.0000	660	528000	hilt under foot
+11.2500	675	540000	surrender
+11.7500	705	564000	white lowers guard
+12.2500	735	588000	blade revealed
+12.5000	750	600000	point braces
+13.0000	780	624000	spring
+13.5000	810	648000	return thrust
+13.6500	819	655200	orbit
+14.7500	885	708000	near misses
+16.0000	960	768000	steel bind
+16.5000	990	792000	white plate breaks
+16.7500	1005	804000	black plate breaks
+17.2500	1035	828000	double recoil
+17.7500	1065	852000	stop in corners
+18.0000	1080	864000	launch
+18.7500	1125	900000	last drum
+19.0000	1140	912000	absolute silence
+20.0000	1200	960000	first fracture
+20.2500	1215	972000	board breaks
+20.7500	1245	996000	halves settle
+21.0000	1260	1008000	blades release
+21.5000	1290	1032000	lift
+22.7500	1365	1092000	felt
+23.7500	1425	1140000	lid shuts
+24.5000	1470	1176000	clash inside
+24.7500	1485	1188000	second clash
+25.0000	1500	1200000	third clash
+25.5000	1530	1224000	finger latch

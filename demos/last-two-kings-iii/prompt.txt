@@ -1,0 +1,25 @@
+THE LAST TWO KINGS    /    THEY REFUSE THE DRAW
+Third cut. An original macro action comedy. 26.00 seconds, 1,560 exposures, 60 frames per second, 16:9. Make it work even on a silent phone. No dialogue, captions, titles, credits, labels, logos or post text.
+
+The film in a single image
+Two human fingertips have just tipped the last two kings over. On the way down, each king fires a sword out of its base and uses the point to stay upright. The audience learns one physical rule for free. When Black is disarmed and begins to fall again, everyone knows exactly what he has lost.
+
+Direction
+Start in focus with the movement already under way. Big readable crosses, white left and black right, opposing slopes in silhouette and the receding human fingertips. The first blade tips meet stone in a quarter of a second. Pause under the load, then let both kings snap upright in sync. Let the violence grow far beyond the scale of a tabletop. End with a human finger having to hold a box shut. Keep a little deadpan time both before and after the last joke. Make the last downward gesture echo the first one.
+
+Objects and light
+Use the original film's physical set. Hand-turned veined marble, dark polished obsidian, thin chased gold and articulated armour. Brass carriage joints, silver and blued steel, thin highlights on the edges. Keep the cross finials readable and the kings unmistakably chess pieces. Carve away actual stone and retain the damage. One raking shaft, cool negative space, airborne dust, hard highlights on chipped edges, felt and real wood grain. The balance of very dark and very light should still read as two distinct opponents at 360 pixels across. Keep the faces of the swords clear against the board, the important contact sharp, and the rear army subordinate. Fracture the entire laminated board physically along its other diagonal. Do not fake the split with a dark line. No screen-space text, pointers or trajectory lines.
+
+Cut, cause and effect
+0.00–1.25   No preamble. The tips arrest the falls at 0.25, the fingers vanish, both kings vault upright, skid towards each other and strike crowns at 1.25.
+1.25–2.75   A wave kicks all thirty defeated chessmen up. A pawn grazes the lens. While the pieces are in flight the two sets of armour open, the weapons pivot into guard and steel catches steel.
+2.75–6.00   White goes through obstacles on the shortest line. Black slips around them and counters. Sever two rooks. Chip White. Black scoops a bishop into a javelin and White cuts it out of the air. Let the next attack begin on the recoil of the last one.
+6.00–8.00   A knight clears the ducking crown. Follow it into a right-angle bank off a rook. The second leg of its L catches White as he rises. One disgusted, perfectly straight reply shears the clasp off Black's weapon.
+8.00–11.00  Follow the sword skipping to the far corner. Black keeps circling, using a rook as a shield. White cuts that apart too. As Black backs up, the hilt disappears under the foot. The audience may just beat White to the trick.
+11.00–13.50 Reprise the first image, this time apparently without a weapon. White lowers his guard. Black is going over. When the point reappears it arrests the fall on the same stone accent as in the opening. The braced blade becomes a spring. The counter drives White backwards into a parry.
+13.50–19.00 Unbroken travelling orbit through two narrow misses. Stretch time and the music. Recover the axis. Take a chunk out of each crown. Recoil into opposing corners. Read the full distance, then let the final charge rush the camera.
+19.00–20.80 Twin points at twin throats. A full beat of absolute silence. Dust drifts. The stored force opens a crack and pulls the two halves of the board and their armies apart.
+20.80–26.00 A giant hand calmly takes both kings together. The same velvet-lined case. A first wooden closure. Wait. Muffled steel from INSIDE. The lid kicks up and leaks gold sparks. The case bucks. A single returning fingertip pushes down and keeps it there. One decisive wooden click. Hold.
+
+Sound and verification
+Compose an original cue locally first. Write every decisive contact down as a 60 Hz frame and 48 kHz sample. Match the first catch and the last recovery by ear as well as by framing. Low strings, accelerating stone taps and deep skins. Make room for one small clack in the feint. Pull every stem to zero on the mutual check. Keep the final physical punchline unscored. Review a complete monochrome animatic with this music, time the contacts and examine the turnarounds in detail. Finish frames from every important setup, measure the heaviest, then choose a native render schedule under four hours. Use resumable sections and no interpolated frames. Check the actual H.264 and AAC, a contact sheet, the fast hits and a small-screen copy. 1920 x 1080/60, under 95 MB, close to -30 LUFS and below -7 dBTP, plus a clean 1920 x 1080 cover. No installs, services, publication or uploads. Preserve both older cuts.

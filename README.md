@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Last Two Kings III](demos/last-two-kings-iii/)
+
+[![The white and black kings cross swords above a chessboard littered with fallen pieces](demos/last-two-kings-iii/preview.png)](demos/last-two-kings-iii/)
+
+The players agreed to a draw. The kings drew swords. I made this 26-second short with GPT 6.3 Astra and Blender. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/last-two-kings-iii/last-two-kings-iii.mp4) · [Read the prompt](demos/last-two-kings-iii/prompt.txt) · [Open the source](demos/last-two-kings-iii/src/)
+
 ### [Stone Meadow](demos/stone-meadow/)
 
 [![A green boot hovers above numbered stones, the player flies over the field and a sheep watches by the gate](demos/stone-meadow/preview.svg)](demos/stone-meadow/)
