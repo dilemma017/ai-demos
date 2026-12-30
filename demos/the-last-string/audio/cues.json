@@ -1,0 +1,632 @@
+[
+ {
+  "moment": "close pass",
+  "source": "mixkit__cinematic-wind-swoosh-1471.flac",
+  "at": 0.241,
+  "take": [
+   0.12,
+   1.0
+  ],
+  "rate": 1.4,
+  "gain_dB": -30,
+  "dry_peak_db": -20.359,
+  "start": 0.041,
+  "attack": 0.141,
+  "accent": 0.241,
+  "release": 0.176,
+  "pan": 0.17,
+  "room": false
+ },
+ {
+  "moment": "taut pith",
+  "source": "mixkit__duct-tape-bandage-3102.flac",
+  "at": 0.318,
+  "take": [
+   0.33,
+   0.655
+  ],
+  "rate": 1.08,
+  "gain_dB": -25.1,
+  "dry_peak_db": -5.335,
+  "start": 0.208,
+  "attack": 0.268,
+  "accent": 0.318,
+  "release": 0.084,
+  "pan": -0.12,
+  "room": false
+ },
+ {
+  "moment": "juice flick",
+  "source": "mixkit__water-hit-3216.flac",
+  "at": 0.336,
+  "take": [
+   0.171,
+   0.565
+  ],
+  "rate": 1.45,
+  "gain_dB": -28,
+  "dry_peak_db": -15.124,
+  "start": 0.186,
+  "attack": 0.221,
+  "accent": 0.336,
+  "release": 0.081,
+  "pan": 0.24,
+  "room": false
+ },
+ {
+  "moment": "droplets drift off",
+  "source": "mixkit__heavy-rain-drops-2399.flac",
+  "at": 0.719,
+  "take": [
+   5.405,
+   6.097
+  ],
+  "rate": 1.35,
+  "gain_dB": -39.8,
+  "dry_peak_db": -21.947,
+  "start": 0.444,
+  "attack": 0.444,
+  "accent": 0.719,
+  "release": 0.211,
+  "pan": 0.31,
+  "room": false
+ },
+ {
+  "moment": "gather",
+  "source": "mixkit__paper-quick-slice-2384.flac",
+  "at": 1.281,
+  "take": [
+   0.04,
+   0.348
+  ],
+  "rate": 0.888,
+  "gain_dB": -38.7,
+  "dry_peak_db": -25.628,
+  "start": 1.146,
+  "attack": 1.151,
+  "accent": 1.281,
+  "release": 0.081,
+  "pan": 0.15,
+  "room": false
+ },
+ {
+  "moment": "return",
+  "source": "mixkit__quick-swoosh-1462.flac",
+  "at": 1.669,
+  "take": [
+   0.0,
+   0.409
+  ],
+  "rate": 0.78,
+  "gain_dB": -31.6,
+  "dry_peak_db": -22.465,
+  "start": 1.469,
+  "attack": 1.489,
+  "accent": 1.669,
+  "release": 0.162,
+  "pan": -0.26,
+  "room": false
+ },
+ {
+  "moment": "skin rebounds",
+  "source": "mixkit__water-hit-3216.flac",
+  "at": 1.817,
+  "take": [
+   0.277,
+   0.958
+  ],
+  "rate": 0.93,
+  "gain_dB": -24.6,
+  "dry_peak_db": -11.394,
+  "start": 1.487,
+  "attack": 1.487,
+  "accent": 1.817,
+  "release": 0.18,
+  "pan": -0.19,
+  "room": false
+ },
+ {
+  "moment": "first break",
+  "source": "cc0_paper-rip.flac",
+  "at": 1.846,
+  "take": [
+   0.01,
+   0.5
+  ],
+  "rate": 1.17,
+  "gain_dB": -26.3,
+  "dry_peak_db": -15.216,
+  "start": 1.551,
+  "attack": 1.746,
+  "accent": 1.846,
+  "release": 0.053,
+  "pan": -0.23,
+  "room": false
+ },
+ {
+  "moment": "stem comes free",
+  "source": "mixkit__quick-paper-crumple-sound-2996.flac",
+  "at": 2.185,
+  "take": [
+   0.121,
+   0.502
+  ],
+  "rate": 1.21,
+  "gain_dB": -33.5,
+  "dry_peak_db": -15.509,
+  "start": 2.185,
+  "attack": 2.185,
+  "accent": 2.3,
+  "release": 0.065,
+  "pan": -0.4,
+  "room": false
+ },
+ {
+  "moment": "spiral I",
+  "source": "mixkit__paper-crumble-2382.flac",
+  "at": 2.401,
+  "take": [
+   0.145,
+   0.673
+  ],
+  "rate": 0.915,
+  "gain_dB": -33.1,
+  "dry_peak_db": -15.25,
+  "start": 2.186,
+  "attack": 2.186,
+  "accent": 2.401,
+  "release": 0.115,
+  "pan": 0.11,
+  "room": false
+ },
+ {
+  "moment": "peel oils",
+  "source": "mixkit__rain-splashing-1264.flac",
+  "at": 2.64,
+  "take": [
+   1.78,
+   2.77
+  ],
+  "rate": 0.82,
+  "gain_dB": -35,
+  "dry_peak_db": -21.667,
+  "start": 2.64,
+  "attack": 2.64,
+  "accent": 3.13,
+  "release": 0.159,
+  "pan": -0.3,
+  "room": false
+ },
+ {
+  "moment": "spiral II",
+  "source": "mixkit__paper-crinkle-2385.flac",
+  "at": 3.015,
+  "take": [
+   1.32,
+   2.21
+  ],
+  "rate": 1.18,
+  "gain_dB": -30.8,
+  "dry_peak_db": -9.946,
+  "start": 2.86,
+  "attack": 3.015,
+  "accent": 3.585,
+  "release": 0.114,
+  "pan": -0.25,
+  "room": false
+ },
+ {
+  "moment": "spiral III",
+  "source": "mixkit__paper-crumpled-up-2387.flac",
+  "at": 3.503,
+  "take": [
+   0.524,
+   1.29
+  ],
+  "rate": 0.94,
+  "gain_dB": -31.2,
+  "dry_peak_db": -10.188,
+  "start": 3.013,
+  "attack": 3.158,
+  "accent": 3.503,
+  "release": 0.154,
+  "pan": 0.28,
+  "room": false
+ },
+ {
+  "moment": "last fold",
+  "source": "mixkit__crumpled-paper-2389.flac",
+  "at": 4.006,
+  "take": [
+   0.627,
+   1.116
+  ],
+  "rate": 0.963,
+  "gain_dB": -31.1,
+  "dry_peak_db": -8.648,
+  "start": 3.636,
+  "attack": 3.696,
+  "accent": 4.006,
+  "release": 0.086,
+  "pan": -0.22,
+  "room": false
+ },
+ {
+  "moment": "rind sails past",
+  "source": "mixkit__arrow-whoosh-1491.flac",
+  "at": 4.34,
+  "take": [
+   0.166,
+   0.782
+  ],
+  "rate": 0.72,
+  "gain_dB": -30.8,
+  "dry_peak_db": -20.133,
+  "start": 4.16,
+  "attack": 4.26,
+  "accent": 4.34,
+  "release": 0.23,
+  "pan": 0.27,
+  "room": true
+ },
+ {
+  "moment": "petals open",
+  "source": "mixkit__air-woosh-1489.flac",
+  "at": 4.755,
+  "take": [
+   0.373,
+   1.762
+  ],
+  "rate": 0.793,
+  "gain_dB": -36.8,
+  "dry_peak_db": -26.979,
+  "start": 4.375,
+  "attack": 4.525,
+  "accent": 4.755,
+  "release": 0.481,
+  "pan": -0.18,
+  "room": true
+ },
+ {
+  "moment": "individual beads",
+  "source": "mixkit__typewriter-soft-click-1125.flac",
+  "at": 5.31,
+  "take": [
+   0.025,
+   0.225
+  ],
+  "rate": 1.28,
+  "gain_dB": -40.2,
+  "dry_peak_db": -18.728,
+  "start": 5.245,
+  "attack": 5.305,
+  "accent": 5.31,
+  "release": 0.041,
+  "pan": 0.39,
+  "room": true
+ },
+ {
+  "moment": "slipstream",
+  "source": "mixkit__deep-air-woosh-2604.flac",
+  "at": 6.951,
+  "take": [
+   0.024,
+   1.856
+  ],
+  "rate": 0.899,
+  "gain_dB": -32.3,
+  "dry_peak_db": -22.745,
+  "start": 6.436,
+  "attack": 6.596,
+  "accent": 6.951,
+  "release": 0.45,
+  "pan": 0.13,
+  "room": true
+ },
+ {
+  "moment": "gorge lip",
+  "source": "mixkit__transition-windy-swoosh-1474.flac",
+  "at": 7.834,
+  "take": [
+   0.629,
+   1.986
+  ],
+  "rate": 1.478,
+  "gain_dB": -31.6,
+  "dry_peak_db": -22.463,
+  "start": 7.449,
+  "attack": 7.454,
+  "accent": 7.834,
+  "release": 0.256,
+  "pan": 0.077,
+  "room": false
+ },
+ {
+  "moment": "wet wall left",
+  "source": "mixkit__large-pour-of-water-with-ice-cubes-156.flac",
+  "at": 8.185,
+  "take": [
+   0.21,
+   1.279
+  ],
+  "rate": 0.963,
+  "gain_dB": -36.8,
+  "dry_peak_db": -21.186,
+  "start": 8.185,
+  "attack": 8.185,
+  "accent": 9.16,
+  "release": 0.241,
+  "pan": -0.45,
+  "room": false
+ },
+ {
+  "moment": "wet wall right",
+  "source": "mixkit__pouring-water-in-a-glass-2826.flac",
+  "at": 8.616,
+  "take": [
+   1.418,
+   1.976
+  ],
+  "rate": 1.32,
+  "gain_dB": -38.7,
+  "dry_peak_db": -25.355,
+  "start": 8.616,
+  "attack": 8.616,
+  "accent": 8.851,
+  "release": 0.131,
+  "pan": 0.49,
+  "room": false
+ },
+ {
+  "moment": "stretch",
+  "source": "cc0_paper-crumple.flac",
+  "at": 9.186,
+  "take": [
+   0.408,
+   0.762
+  ],
+  "rate": 0.76,
+  "gain_dB": -36.8,
+  "dry_peak_db": -18.628,
+  "start": 9.136,
+  "attack": 9.136,
+  "accent": 9.186,
+  "release": 0.091,
+  "pan": -0.21,
+  "room": false
+ },
+ {
+  "moment": "vesicle opens",
+  "source": "mixkit__squishing-a-soggy-cloth-shirt-3167.flac",
+  "at": 9.489,
+  "take": [
+   0.084,
+   0.783
+  ],
+  "rate": 1.16,
+  "gain_dB": -28.61,
+  "dry_peak_db": -13.608,
+  "start": 9.299,
+  "attack": 9.309,
+  "accent": 9.489,
+  "release": 0.153,
+  "pan": -0.04,
+  "room": false
+ },
+ {
+  "moment": "juice pearls",
+  "source": "cc0_pop-1.flac",
+  "at": 9.521,
+  "take": [
+   0.0,
+   0.184
+  ],
+  "rate": 0.871,
+  "gain_dB": -38.4,
+  "dry_peak_db": -29.945,
+  "start": 9.516,
+  "attack": 9.516,
+  "accent": 9.521,
+  "release": 0.094,
+  "pan": 0.13,
+  "room": false
+ },
+ {
+  "moment": "liquid hangs",
+  "source": "mixkit__pouring-soda-in-a-glass-2833.flac",
+  "at": 9.964,
+  "take": [
+   1.238,
+   1.662
+  ],
+  "rate": 1.326,
+  "gain_dB": -37.9,
+  "dry_peak_db": -24.43,
+  "start": 9.964,
+  "attack": 9.964,
+  "accent": 9.984,
+  "release": 0.146,
+  "pan": -0.1,
+  "room": true
+ },
+ {
+  "moment": "through the meniscus",
+  "source": "mixkit__pouring-water-to-glass-1324.flac",
+  "at": 11.081,
+  "take": [
+   1.52,
+   2.411
+  ],
+  "rate": 0.712,
+  "gain_dB": -34.9,
+  "dry_peak_db": -24.52,
+  "start": 10.291,
+  "attack": 10.321,
+  "accent": 11.081,
+  "release": 0.381,
+  "pan": 0.0,
+  "room": true
+ },
+ {
+  "moment": "prism left",
+  "source": "mixkit__dropping-ice-into-a-glass-2834.flac",
+  "at": 12.357,
+  "take": [
+   0.004,
+   0.482
+  ],
+  "rate": 0.68,
+  "gain_dB": -36.1,
+  "dry_peak_db": -26.515,
+  "start": 11.817,
+  "attack": 11.832,
+  "accent": 12.357,
+  "release": 0.263,
+  "pan": -0.42,
+  "room": true
+ },
+ {
+  "moment": "prism right",
+  "source": "mixkit__glasses-clinking-2836.flac",
+  "at": 13.681,
+  "take": [
+   0.11,
+   0.953
+  ],
+  "rate": 0.925,
+  "gain_dB": -42.2,
+  "dry_peak_db": -24.723,
+  "start": 13.546,
+  "attack": 13.681,
+  "accent": 13.681,
+  "release": 0.294,
+  "pan": 0.41,
+  "room": true
+ },
+ {
+  "moment": "skim the surface",
+  "source": "mixkit__quick-air-woosh-2605.flac",
+  "at": 16.27,
+  "take": [
+   0.007,
+   1.267
+  ],
+  "rate": 0.571,
+  "gain_dB": -35.1,
+  "dry_peak_db": -23.911,
+  "start": 15.86,
+  "attack": 15.96,
+  "accent": 16.27,
+  "release": 0.45,
+  "pan": -0.26,
+  "room": true
+ },
+ {
+  "moment": "dew field",
+  "source": "mixkit__large-pour-of-water-with-ice-cubes-156.flac",
+  "at": 16.38,
+  "take": [
+   3.96,
+   5.536
+  ],
+  "rate": 0.724,
+  "gain_dB": -38.7,
+  "dry_peak_db": -21.455,
+  "start": 16.38,
+  "attack": 16.38,
+  "accent": 18.22,
+  "release": 0.49,
+  "pan": 0.32,
+  "room": true
+ },
+ {
+  "moment": "escaping orbit",
+  "source": "mixkit__martial-arts-kick-2163.flac",
+  "at": 18.507,
+  "take": [
+   0.548,
+   1.79
+  ],
+  "rate": 0.587,
+  "gain_dB": -36.1,
+  "dry_peak_db": -26.251,
+  "start": 18.462,
+  "attack": 18.462,
+  "accent": 18.507,
+  "release": 0.44,
+  "pan": 0.17,
+  "room": true
+ },
+ {
+  "moment": "satellite",
+  "source": "mixkit__karate-fighter-hit-2154.flac",
+  "at": 20.916,
+  "take": [
+   0.008,
+   0.484
+  ],
+  "rate": 0.919,
+  "gain_dB": -37.4,
+  "dry_peak_db": -23.322,
+  "start": 20.786,
+  "attack": 20.841,
+  "accent": 20.916,
+  "release": 0.101,
+  "pan": 0.26,
+  "room": true
+ },
+ {
+  "moment": "familiar thread",
+  "source": "mixkit__duct-tape-bandage-3102.flac",
+  "at": 21.601,
+  "take": [
+   0.322,
+   0.592
+  ],
+  "rate": 0.76,
+  "gain_dB": -34.5,
+  "dry_peak_db": -13.671,
+  "start": 21.436,
+  "attack": 21.531,
+  "accent": 21.601,
+  "release": 0.086,
+  "pan": 0.19,
+  "room": false
+ },
+ {
+  "moment": "orbit tightens",
+  "source": "mixkit__paper-quick-movement-2380.flac",
+  "at": 22.861,
+  "take": [
+   0.245,
+   0.691
+  ],
+  "rate": 0.959,
+  "gain_dB": -40.2,
+  "dry_peak_db": -24.331,
+  "start": 22.786,
+  "attack": 22.786,
+  "accent": 22.861,
+  "release": 0.099,
+  "pan": 0.27,
+  "room": false
+ },
+ {
+  "moment": "wind to zero",
+  "source": "mixkit__cinematic-whoosh-fast-transition-1492.flac",
+  "at": 23.796,
+  "take": [
+   0.33,
+   1.32
+  ],
+  "rate": 0.951,
+  "gain_dB": -37.2,
+  "dry_peak_db": -26.429,
+  "start": 23.016,
+  "attack": 23.441,
+  "accent": 23.796,
+  "release": 0.17,
+  "pan": 0.19,
+  "room": true
+ }
+]

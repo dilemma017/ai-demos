@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [The Last String](demos/the-last-string/)
+
+[![A tangerine with a green leaf floats in front of a nebula with rings of ice around it](demos/the-last-string/preview.jpg)](demos/the-last-string/)
+
+GPT 6.3 Astra peeled a tangerine and flew between the slices until it came out in space. The little white string made it there too. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/the-last-string/the-last-string.mp4) · [Read the prompt](demos/the-last-string/prompt.txt) · [Open the source](demos/the-last-string/src/)
+
 ### [Fortune 2027](demos/fortune-2027/)
 
 [![A mechanical fortune teller in a green turban sits beside a sign that says Pause for your 2027](demos/fortune-2027/preview.jpg)](demos/fortune-2027/)

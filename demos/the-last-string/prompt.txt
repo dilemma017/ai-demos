@@ -1,0 +1,15 @@
+The Last String | GPT 6.3 Astra
+
+This is the brief for the first, 13-second version of the film. The 24-second version came later in the same project. For that one I picked an ending where the white string never lets go, and asked for lifelike fruit and movement from the very first second.
+
+English translation of the creative brief
+
+You are the creator of this one original short film, free to make your own visual decisions. Finish the standalone local MP4, provide reproducible source code and verify the result. Take it beyond the sketch. Aim for striking visuals, creativity and exceptional craftsmanship. No making-of footage, explanation, tutorial, branding, title card, captions, model names or prices. Give it original cinematic action that reads clearly on a phone from the first second, with a memorable twist. Write original code, draw your own graphics and synthesize sounds to match the movement, with subtle music. Take time to refine the details.
+
+A photographic product film with no brand or captions, in a clean pairing of tangerine orange and deep cobalt blue. In the opening image, a whole tangerine so lifelike you can almost smell it is already scattering millions of beads of dew. Its orange peel unwinds in a single springy spiral. The separate segments form a solar corona. The camera races between fibers and translucent pulp, and the light-bending drops hanging in the air come together in one perfectly ordered, surprising composition. Real materials with depth, believable momentum, microtexture, perfect light and fitting, delicate sound. Only artistic action, no production steps.
+
+Original Hungarian creative brief (personal details and session setup omitted)
+
+[…] Te most ennek az egy eredeti rövidfilmnek az alkotója vagy, önálló vizuális döntési szabadsággal. Készítsd el ténylegesen a végleges önálló helyi MP4-et, a reprodukálható forrást és az ellenőrzést. Vidd végig, a vázlat után is. […] a látványt, kreativitást és kivételes kidolgozottságot keresi. Nincs werk, magyarázat, tutorial, márka, címkártya, felirat, modell- vagy áradat. Az első másodperctől mutatós, telefonon érthető, eredeti, filmes akció és emlékezetes fordulat legyen. Eredeti kód, saját grafika és szintetizált, mozdulatokhoz illő hang, finom zene. Szánj időt a valódi részletekre és a javításra.
+
+Fotografikus termékfilm márka és felirat nélkül, tiszta mandarin-narancs és mély kobaltkék színpárral. Egy teljes, illatosan élethű mandarin már a nyitóképen milliónyi harmatgyöngyöt szór szét, narancshéja egyetlen rugózó csigavonalban letekeredik róla. A különálló gerezdek egy napkoronát rajzolnak. A kamera átszáguld a rostok és áttetsző gyümölcshús között, a levegőben függő, fénytörő cseppek látványa egyetlen tökéletesen rendezett, meglepő kompozícióban áll össze. Térbeli, valós anyagok, valószerű lendület, mikrotextúra, tökéletes fény és találó, finom hang. Csak művészi akció, semmi elkészítési lépés.
