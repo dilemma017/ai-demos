@@ -2,11 +2,11 @@
 
 Games, animations, and visual experiments I made with AI.
 
-### [2026 in 24 Seconds](demos/2026-in-24-seconds/)
+### [2026 in 35 Seconds](demos/2026-in-35-seconds/)
 
-[![A blue sports car on a wet coastal road at sunset with 2026 written in the sky](demos/2026-in-24-seconds/preview.jpg)](demos/2026-in-24-seconds/)
+[![The number 2027 built out of film clips with fireworks behind it and the words thank you for being here](demos/2026-in-35-seconds/preview.jpg)](demos/2026-in-35-seconds/)
 
-20 little films and games I made in December, in 24 seconds. Most of them are by GPT 6.3 Astra and the rest by Claude Opus 5.6. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/2026-in-24-seconds/2026-in-24-seconds.mp4) · [Find every prompt](demos/2026-in-24-seconds/) · [See the edit](demos/2026-in-24-seconds/cut.py)
+One flight through 20 little films and games I made in December. Most of them are by GPT 6.3 Astra and the rest by Claude Opus 5.6. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/2026-in-35-seconds/2026-in-35-seconds.mp4) · [Find every prompt](demos/2026-in-35-seconds/) · [Open the source](demos/2026-in-35-seconds/src/)
 
 ### [One More Look](demos/one-more-look/)
 
