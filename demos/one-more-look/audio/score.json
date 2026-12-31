@@ -1,0 +1,63 @@
+{
+  "seconds": 24.7,
+  "seed": 2530118,
+  "caption": {
+    "description": "An original instrumental chamber-orchestra cue for a tiny animated New Year's Eve fable. A fleet Viennese waltz in three, about 154 quarter notes per minute, alive with rubato. It should make you smile and then catch you by surprise emotionally. A very singable, inquisitive four-note idea on celesta and soft clarinet, buoyant plucked cello underneath, becomes a luminous legato string melody at midnight. Acoustic orchestral detail, human bow changes, golden wood tones, intimate stereo with natural concert hall air. Sweet, mischievous, a hint of vertigo, then great tenderness and wonder. Distinct short phrases with space between them. The long sudden pause and the return of the opening motif in a complete final cadence are essential. Music only, no voices, no sound effects, no countdown or real fireworks, no beat track or heavy drums. Entirely new melody.",
+    "genres": [
+      "film score",
+      "orchestral waltz"
+    ],
+    "instruments": [
+      "celesta",
+      "clarinet",
+      "pizzicato cello",
+      "string orchestra",
+      "French horn"
+    ],
+    "keywords": [
+      "New Year's Eve",
+      "whimsical",
+      "expressive",
+      "intimate",
+      "uplifting"
+    ]
+  },
+  "sections": [
+    {
+      "start": 0,
+      "end": 2.4,
+      "label": "A question",
+      "description": "Start softly on the very first beat. Three sparkling celesta notes reach up and the fourth slips down with a little shiver from a clarinet. A tiny rest, surprised."
+    },
+    {
+      "start": 2.4,
+      "end": 7.18,
+      "label": "Tiptoe",
+      "description": "Lively pizzicato waltz bass and softly bouncing strings. Staccato clarinet takes up that little tune twice, the second time comically timid. Two soft answering plucks with room between them."
+    },
+    {
+      "start": 7.18,
+      "end": 10.73,
+      "label": "Hold your breath",
+      "description": "Thin down to a suspended string harmonic, fall completely quiet for a beat around 8.7 seconds, then one small relieved descending woodwind sigh."
+    },
+    {
+      "start": 10.73,
+      "end": 16.2,
+      "label": "Off the ground",
+      "description": "A little pluck, then the melody lifts, a fluid upward rush of bowed strings with climbing harmonies, soft horn enters underneath. Pull the pulse wider, hold the last question in midair and cut off together, all instruments stopping at 16.2."
+    },
+    {
+      "start": 16.2,
+      "end": 20.84,
+      "label": "Suspended",
+      "description": "Complete silence. A long musical rest. No playing or trailing reverberation."
+    },
+    {
+      "start": 20.84,
+      "end": 24.7,
+      "label": "Midnight",
+      "description": "A separate glorious but gentle final answer, the four opening notes now singing out warmly on full, sweeping strings with rounded horn and a single glint of celesta. A radiant major add-sixth resolution by 23.35, long soft natural decay to silence before the end."
+    }
+  ]
+}

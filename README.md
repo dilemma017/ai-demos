@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [One More Look](demos/one-more-look/)
+
+[![A red firework takes off next to a small teal one that looks up with his mouth open](demos/one-more-look/preview.jpg)](demos/one-more-look/)
+
+A little firework is afraid of heights, and it's almost midnight. I made this 25-second short with GPT 6.3 Astra and Blender. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/one-more-look/one-more-look.mp4) · [Read the prompt](demos/one-more-look/prompt.txt) · [Open the source](demos/one-more-look/src/)
+
 ### [Midnight around the Earth](demos/midnight-around-the-earth/)
 
 [![Fireworks over Sydney Harbour at midnight with the bridge and the opera house reflected in the water](demos/midnight-around-the-earth/preview.jpg)](demos/midnight-around-the-earth/)

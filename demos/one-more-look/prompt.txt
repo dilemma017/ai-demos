@@ -1,0 +1,65 @@
+ONE MORE LOOK
+Production prompt for GPT 6.3 Astra
+
+Direct and produce an original 25-second cinematic 3D animated short. No dialogue, narration, music, titles, credits, UI or interactive elements. Speak to me in Hungarian.
+
+Post copy for context only. Never put it on screen or read it aloud.
+"GPT 6.3 Astra made a short film about a firework that is afraid of heights"
+
+The whole film turns on one movement. At the start he leans away from the drop. At the top he leans out for a better look. Give us time to notice that he chose to do it.
+
+THE LITTLE ROCKET
+
+A squat tube of deep teal paper, a slightly crooked copper cone, two folded fins and a narrow gold band with one loose corner. Two expressive eyes with articulated lids and a tiny mouth. A short braided fuse curls up beside his cheek. Let the eyes lead, the body follow and the paper settle last. He takes his predicament completely seriously.
+
+THE CUT
+
+0–3 s | The drop
+Open bright and clear at rocket eye level on a city rooftop just before midnight on New Year's Eve. Three proud little rockets stretch skyward beside him. Two empty glass soda bottles stand on his other side. A strand of amber bulbs lights his face. One bulb near him hangs lower than the rest.
+
+He peeks over the parapet. A brief shift in perspective reveals headlights impossibly far below. He recoils, fins gripping the brick. His pupils creep up toward the sky, then his cone follows. The loose corner of his band is trembling. Make the fear of heights unmistakable on mute by second three.
+
+3–10 s | Nothing to see here
+Three delighted launches, each closer to him. He ducks, then folds lower, then sidles into the gap between the bottles. Keep the camera still for the joke. He tucks in his fins, straightens to match their necks and turns his gold band square to camera like a label. Perfectly still. His eyes slide sideways to check how the other bottles are doing.
+
+10–15 s | It worked
+A stray spark catches his fuse. Hold his face and the burning tip in the same three-quarter close-up. He goes cross-eyed, inhales and blows one tiny, determined puff. The flame bends away from him and goes out. The hiss stops. A thread of smoke curls off the black tip. Give him a full second to go limp with relief.
+
+The loose corner of his band settles. A pinprick of orange creeps back through the braid. Fzzzt. He fills his cheeks for a second puff. Too late.
+
+15–20 s | Up
+Both eyes clamp shut before liftoff and stay visibly, tightly shut for the entire ascent. Leave the comedy on the roof. Track close beside him as the buildings fall away in layers. His fins press flat. The thrust dwindles, the last sparks fall behind and he coasts up to weightlessness. Save the full view for him.
+
+20–23 s | One more look
+At the apex, cut every sound to absolute silence. Hold on his closed eyes for half a second. One lid cracks open. A single amber light catches in his eye.
+
+Cut along his gaze. The whole city glows below. A river bends through thousands of warm lights like the strand on the roof, with one little loop hanging low. Back on his face, the tight lid softens, his fins unfold and the trembling stops. He leans forward to see more. Let a small, unguarded smile arrive before the first spark. Stay completely silent through that smile.
+
+23–25 s | The answer
+Light wells up through the paper along his gold band. He opens into one magnificent bloom of long, warm gold trails tipped with teal, curving down like strings of city lights. One deep, rounded boom. Make it feel like he just showed the city what it looks like from up there.
+
+Cut back to the opening angle while the trails are still falling. His light sweeps across the empty brick and fills both bottles with gold. Hold the glowing gap between them through the last frame. No extra gag or fade to black.
+
+PICTURE AND SOUND
+
+Build true 3D geometry with tactile paper fibers, thin cut edges, tiny seams, soft colored shadows and glass that catches moving light. Cool blue night, warm faces, readable silhouettes even on a phone. Give sparks weight, drag and fading heat. Let smoke drift with the same wind that lifts the paper. Keep bloom off the eyes. Reserve the richest color and widest view for the ending.
+
+Start quietly with rooftop wind, a distant wordless crowd, paper rustle and fuse crackle. Bring his tiny breath close. Let the rush of air build during flight. Leave no wind, rumble or reverb in the silence from 20 to 23 seconds. Let the single burst decay naturally over the roof.
+
+PRODUCTION ORDER
+
+Work locally in assets/firework-20261225/ using existing tools and cleared sounds. Verify the F: junction and use scripts\Invoke-VideoTask.ps1 for frame generation and rendering. No uploads, publishing, installs or paid services without my explicit permission. Keep the source editable.
+
+1. Before rendering any sequence, time a few real final-quality frames on this computer from the rooftop, fuse, ascent, city reveal and full burst. Weight measured seconds per frame by each shot's frame count. Include setup, compositing and encoding. If the total exceeds four hours, optimize and remeasure, comparing the same frames for quality. Preserve the look, resolution and frame rate. Tell me the measured timings, whole-film estimate and uncertainty before starting the preview. Flag any unresolved overrun for my decision at the preview.
+
+2. Render only the first 3.00 seconds, frames 0–179, at final quality with finished sound. Show me the playable local clip and wait for my explicit OK. Apart from isolated timing samples, do not render later footage or queue the rest in the background.
+
+3. After my OK, reuse the approved opening and finish the film, cover and checks without further review stops. Watch the complete encoded film with sound and again muted. Check the fuse actually goes dark, both eyes stay shut until the apex, the silence is clean, and the smile reads before the burst. Fix any misses and verify again.
+
+DELIVERY
+
+firework.mp4 — 25.00 s, native 1920×1080, 60 distinct frames per second, 1,500 frames, H.264 yuv420p with stereo AAC at 48 kHz. Under 95,000,000 bytes. Aim for −30 LUFS integrated and keep true peak strictly below −7 dBTP. Measure the encoded file.
+
+cover.png — 1920×1080, no text. Pick the clearest opening moment when everyone else is eager and he has just looked up. Keep his eyes large enough to read at thumbnail size.
+
+Give me both local links, verified export measurements, actual render time, measured build time excluding the approval wait, and estimated model API cost in USD if supported by usage and pricing data. Identify anything unavailable. Never invent a number.
