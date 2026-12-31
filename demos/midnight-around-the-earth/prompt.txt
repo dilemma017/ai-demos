@@ -1,0 +1,40 @@
+# 05 · Midnight travels around the Earth
+
+To be posted on December 30 or 31, 2026. There is time to polish, so quality comes before speed.
+
+First read `claude/00-audio-kit.md` in this project and start its setup in the background.
+
+Make a 28–32 second film: seen from space, New Year 2027 sweeps around the planet and fireworks light up city after city as midnight arrives.
+
+## Real data
+- Local midnight comes from the IANA time zone database (Python `zoneinfo`). The first big place is Kiritimati at 10:00 UTC on December 31, 2026. Include the odd half-hour and 45-minute zones.
+- Cities and coastlines from Natural Earth: `nvkelso/natural-earth-vector` on GitHub, `geojson/ne_10m_populated_places_simple.geojson`, `geojson/ne_50m_land.geojson`, `geojson/ne_10m_time_zones.geojson`.
+- City lights: `vasturiano/three-globe`, `example/img/earth-night.jpg` (4096x2048). Too soft for close shots, so add your own detail there from the city data.
+- The day and night line must be right for December 31, including the sunlit Antarctic. When midnight reaches a city it may still be daylight or dusk elsewhere on the visible side. Check at least ten cities against the data and save the check.
+- Every city lights up at its own correct moment. Brightness and number of fireworks follow population. Never invent a time.
+
+## The film
+- Frame 1: the dark Earth fills the picture, the first fireworks already bursting over the Pacific. Beautiful and clear without sound.
+- One flowing camera. It follows midnight west and dives three or four times towards a coast at night, so close that the fireworks have height, smoke and reflections on water, then pulls back up without a cut. Choose places with a recognisable shape: a harbour, a river city, an island chain. No Hungarian city as a highlight.
+- Build a rhythm: a few lonely bursts over the ocean, then Asia in waves, Europe almost at once, the dark Atlantic as a breath of silence, then the Americas.
+- Ending: the last islands light up, and the whole planet glitters for a second. Then dark.
+- On-screen text: only a small clock with the UTC time, readable on a phone, plus very short city names during the dives.
+
+## Look
+A photograph, not a data map. Thin blue atmosphere, soft clouds lit from below by fireworks, city lights with real structure, fine star field, subtle film grain. Fireworks from space are tiny, so exaggerate their size with taste and never cover a whole country. No neon rings, glowing arcs, hologram grid or dashboard look.
+
+## Sound
+Real recordings from the audio kit. Fireworks are heard from far away, delayed and muffled, and close during the dives. Crowd ambience only in the dives. Music on real strings, harp and glockenspiel, original, growing with the number of cities, silent over the Atlantic.
+
+## Delivery
+- 1920x1080, 60 fps, H.264 MP4 with AAC. You have 2 CPU cores and no GPU, so choose a renderer that finishes every frame in reasonable time.
+- Show me four finished stills first (opening, one dive, Europe, ending), then continue without waiting.
+- Send the MP4 and a zip with the source, the data check and this prompt, without raw sound files.
+
+## Working rules
+- Talk to me in Hungarian, briefly. Work alone, without extra agents.
+- If you are not Claude Opus 5.6, stop and ask me to switch the model.
+- Save a working first version early, then improve it. Compare your key frames with real photographs of Earth at night from orbit and fix the weakest thing first.
+- Verify with one contact sheet of key frames instead of separate screenshots. For later fixes, edit only the affected parts instead of rewriting the whole file.
+- No model names, logos, real brands or voiceover on screen. Do not publish or upload anything. Do not change project files.
+- At the end report: what is good, what is still weak, total time from first build to last fix, number of fix rounds, and the estimated API cost in USD only if real token usage is visible. Otherwise UNKNOWN. Never guess.

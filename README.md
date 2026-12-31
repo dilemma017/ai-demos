@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Midnight around the Earth](demos/midnight-around-the-earth/)
+
+[![Fireworks over Sydney Harbour at midnight with the bridge and the opera house reflected in the water](demos/midnight-around-the-earth/preview.jpg)](demos/midnight-around-the-earth/)
+
+New Year's Eve seen from space, with 7,308 places lighting up at their own real midnight. Claude Opus 5.6 wrote its own renderer for it. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/midnight-around-the-earth/midnight-around-the-earth.mp4) · [Read the prompt](demos/midnight-around-the-earth/prompt.txt) · [Open the source](demos/midnight-around-the-earth/src/)
+
 ### [TankJolt](demos/tankjolt/)
 
 [![A green tank fires sideways in midair above a trench while its target smokes on the bridge](demos/tankjolt/preview.jpg)](demos/tankjolt/)
