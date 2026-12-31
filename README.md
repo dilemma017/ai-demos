@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [TankJolt](demos/tankjolt/)
+
+[![A green tank fires sideways in midair above a trench while its target smokes on the bridge](demos/tankjolt/preview.jpg)](demos/tankjolt/)
+
+GPT 6.3 Astra made a browser tank game where the recoil throws you around too. Swap turrets in the garage, jump off ramps and fight six bots for the gold crate. [Download the game](https://github.com/dilemma017/ai-demos/raw/refs/heads/main/demos/tankjolt/tankjolt.html) · [Watch the gameplay](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/tankjolt/tankjolt.mp4) · [Read the prompt](demos/tankjolt/prompt.txt) · [Open the source](demos/tankjolt/game/)
+
 ### [The Last String](demos/the-last-string/)
 
 [![A tangerine with a green leaf floats in front of a nebula with rings of ice around it](demos/the-last-string/preview.jpg)](demos/the-last-string/)

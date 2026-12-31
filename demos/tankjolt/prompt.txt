@@ -1,0 +1,368 @@
+TANKJOLT
+Mind the recoil.
+Final production brief • English game and deliverables
+
+AUTHORIZATION AND SCOPE
+
+This document is a specification. Wait for explicit permission to start production. Once authorized,
+take the game through the stages below in order. Communicate with the user briefly in Hungarian.
+Keep the game, UI and shareable documentation in English.
+
+Make an original third-person 3D arcade tank game. The promise is simple. Drive a machine that feels
+heavy, turn its turret independently, take a ramp and fire sideways in midair. Let a well-timed shot
+change where both tanks land. Make that fun with plain blocks before investing in art.
+
+Build one complete single-player experience. Once loaded, the match must run entirely on the device.
+One human, six local bots, one arena, three hulls, three interchangeable turrets, nine viable
+combinations. No multiplayer, account, backend, telemetry, real-money economy or external runtime
+dependencies. Prepare a self-contained static build that can later be served from one link. Do not
+deploy it.
+
+Use original designs, names, map geometry, interface, graphics and sound. Do not reproduce an
+existing game or import its branding, characters, models, maps, music, weapon names, UI or files.
+Use only permitted resources with clear rights. Keep personal names, credentials, local filesystem
+paths and machine-specific metadata out of files and exports. Use fictional callsigns. Never upload,
+publish, install anything, start a paid service, commit or push without separate explicit
+permission. If blocked, continue independent authorized work and report what is missing.
+
+Start timing at the authorized start of production. Record elapsed time, verified milestones, failed
+checks and correction rounds as you work. Count one correction round per fix-and-retest cycle after
+a failed review. For later fixes, edit only the affected sections. Preserve working code, unrelated
+files, saves and approved outputs. Do not rewrite entire files to make local corrections.
+
+Inspect the existing project and tools first. Prefer plain Three.js with a fixed-step simulation,
+interpolated rendering, compact original 3D assets and a lightweight HTML interface if available.
+Keep game state independent of graphics and input devices. On this workstation use the existing
+shared PowerShell 7 video queue, Invoke-VideoTask.ps1, for all video test frames, renders, captures,
+encodes and exports. Follow the project lane and checkpoint rules, use TankJolt as the stable GPU
+render group, and never duplicate a queued job or bypass the queue. Do not reserve a slot for
+planning or writing. Keep all media in the designated project storage.
+
+1. PLAYABLE GREYBOX
+
+Start with two block tanks, one cannon, a wall, a ramp and a bridge. Drive, aim, fire, collide, tip
+over and recover. Test the same jump with an early, well-timed and late shot. Check the difference
+by hand. A missed shot must be understandable. If the tank feels floaty, sticky or delayed, fix that
+before expanding the arena. Then complete the playable systems below with simple shapes and
+functional UI.
+
+Round and entry
+- Four-minute free-for-all. Most kills take first place. Show standings and the time remaining. Use a
+  consistent, visible tiebreaker. Keep scoring distinct from XP and credits.
+- Open directly behind the player's tank in the arena. Show “PRESS ANY KEY TO BATTLE” with “WASD –
+  Drive / Mouse – Aim / Left Click – Fire” or the active preset's equivalent. Use a tap-to-start
+  prompt on mobile. No splash sequence, registration or forced tutorial. Start the clock and combat
+  on the first intentional input. Avoid an accidental shot.
+- Aim for playable control within one second of opening the link. Load a minimal playable scene
+  first and stream detail locally as available. Measure cold and warm starts separately. Count time
+  to actual control, not the first painted frame.
+- Start with Mastiff and Hammerfall. Restore the last equipped setup on return. Change equipment
+  only between rounds.
+- Respawn immediately at the safest of 12 points. Prefer no nearby opponent, no direct enemy
+  sightline, two exits and quick access to combat. Give two seconds of protection, ending on the
+  first shot. Apply identical rules to bots.
+
+Controls and camera
+- Modern by default. WASD drives and pivots. Mouse movement looks and aims freely. Left button
+  operates the weapon, right button brings the view closer. A small second marker shows the barrel's
+  actual aim while the turret catches up. Shots leave the muzzle and respect nearby cover.
+- Selectable classic controls. WASD drives, left and right arrows rotate the turret, down arrow
+  recenters it, Space fires. Help with elevation only on visible targets lined up horizontally. No
+  automatic sideways tracking. Expose both control presets in settings.
+- Landscape touch. Left thumb steers, right thumb aims. A large draggable fire control permits
+  aiming while firing or charging. Provide recenter and contextual recovery buttons. Avoid browser
+  gestures, obscured targets and stuck inputs.
+- Keep the entire tank readable from behind and above. Follow turret direction, allow looking and
+  firing backward while driving forward. Ease back slightly at speed, damp small bumps and keep the
+  horizon readable. Resolve walls, roofs and the underside of the bridge without clipping or sudden
+  flips.
+- R or the touch equivalent rights a tank after three seconds overturned. It remains vulnerable
+  during the wait.
+
+Handling and balance
+Treat the following numbers as first playtest values. Preserve the roles and report evidence for any
+tuning.
+
+Hull       HP     Speed     Time to top speed   Pivot 180°   Mass
+Jackal     800    62 km/h   2.0 s               1.4 s        12 t
+Mastiff   1200    46 km/h   3.0 s               2.0 s        22 t
+Bastion   1800    32 km/h   4.5 s               3.0 s        38 t
+
+Give immediate input response with inertia, independent tracks, neutral pivots, traction, slope
+effects, suspension travel, body roll, braking dive and weight transfer. Apply directional recoil
+and impacts at believable contact points. Allow ramming damage based on mass and relative impact
+speed, pushing, pinning, flips, airborne tricks and recoil-assisted jumps. Prevent repeated damage
+from resting contact. Heavy hulls resist displacement. Heavy turrets modestly affect acceleration
+and the center of mass, especially on Jackal. Keep all nine combinations controllable.
+
+Front and side hits deal 100% damage. Rear hits deal 125%. Match feedback to the actual hit face. No
+damage-related handling penalties or stat upgrades.
+
+Turrets
+- Hammerfall. 340 direct damage, 1.65 s reload, 110°/s traverse. Visible medium-speed shell, small
+  splash, strong recoil and knockback. Reward leading targets and knocking tanks off ledges. Avoid
+  double-counting direct and splash damage on one tank.
+- Cinder. 300 damage/s, 16 m reach, 155°/s traverse. Sweep multiple exposed targets. Overheat after
+  3 s of continuous fire, cool fully in 2 s. After contact ends, burn for one extra second for 60
+  total damage. Refresh that burn without stacking it every frame. Negligible recoil. No flames
+  through solid walls.
+- Longshot. 680 damage, 75°/s traverse, 1.2 s charge, release to fire, then 2.6 s reload. Hold full
+  charge for up to 3 s. Make the limit visible and resolve expiry consistently. Audible warning,
+  instant penetrating hit through aligned tanks until blocked by solid cover, huge recoil. No
+  automatic shot the moment charging finishes.
+
+Nine play styles
+- Jackal with Hammerfall jumps and redirects itself with recoil. Cinder circles and ambushes.
+  Longshot shoots and relocates at risk of tipping.
+- Mastiff with Hammerfall teaches the basics. Cinder closes under fire. Longshot peeks from cover
+  and reverses away.
+- Bastion with Hammerfall controls the bridge. Cinder pins opponents in alleys. Longshot anchors a
+  sightline but is vulnerable to flanking.
+
+Drydock 01
+Build one asymmetric, enclosed 144 × 112 m industrial shipyard. A north-south dry dock runs 4 m
+below a 30 × 12 m east-west steel bridge. Leave usable gaps in the rails, partial concrete cover and
+room to pass. Provide four dock exits, two long end ramps and two steeper side ramps. Preserve
+distinct upper and lower collision and navigation layers.
+
+Northwest container lanes are 7–10 m wide with blind corners and escape routes. The northeast crane
+and eastern quay offer 50–75 m firing lanes broken by cover every 12–16 m. Put two drive-through
+workshops, loading bays and a raised terrace to the west and southwest. Use rail tracks and a rubble
+yard to the southeast. Give each area a distinct landmark.
+
+Include a broken loading ramp across a narrow service trench, a tilted container leading to a low
+accessible roof, and a drop from the dock edge. Size jumps using measured driving physics. Every
+strong position needs two approaches. No perch sees everything. Give Bastion a normal route to each
+important fight. Let Cinder users close under cover.
+
+Supplies
+- Parachute a regular crate toward a varied landing site every 12–15 s. Descent takes about 6 s.
+  Keep at most three regular crates on the ground. Favor outer routes for repairs and exposed
+  positions for stronger boosts.
+- Repair restores 50% of maximum HP, capped at full. Double damage, double armor that halves
+  incoming damage, and a 40% top-speed boost each last 12 s. Show remaining time and prevent runaway
+  stacking.
+- Exactly once per round, announce a special gold drop with a brief radio cue, distant aircraft and
+  a large off-white parachute. A worn gold crate with black straps awards 250 credits to the
+  collector. All bots should contest it in character. Award it once, even on simultaneous contact.
+
+Progression and local saving
+- Save credits, XP, inventory, active equipment, paint, cosmetics, settings, medals, challenges,
+  rival history and personal bests in a versioned browser-local profile. Handle unavailable or
+  invalid storage gracefully. Protect real saves during tests. No account or cloud sync.
+- Pay 400 credits for active round completion, 10 per kill, 5 per assist and a placement bonus of
+  80, 50 or 30 for first, second or third. Add the gold award separately. Eight kills, four assists
+  and second place earn 550 without gold.
+- Jackal and Cinder cost 500 each. Bastion and Longshot cost 750 each. All nine builds should be
+  accessible in roughly four to five ordinary rounds. Purchases are permanent.
+- Six universal paints. Sandstorm 750, Woodland 1000, Urban 1250, Frost 1500, Veteran 2000, Black
+  Steel 2500. Keep spending useful with optional turret numbers, emblems and kill markings. Cosmetic
+  choices never change combat stats.
+- Award 100 XP per kill, 40 per assist, 300 per victory, 100 for a three-kill streak, 250 for a
+  five-kill streak and 150 for collecting gold. Pay each streak threshold once per life. Show XP
+  separately from credits.
+- Give each rank its own metal badge. Cumulative XP thresholds are Recruit 0, Private 1,000,
+  Corporal 2,500, Sergeant 5,000, Staff Sergeant 8,000, Lieutenant 12,000, Captain 18,000, Major
+  26,000, Colonel 36,000, General 50,000, Field Marshal 70,000 and Legend 100,000.
+- Track mastery separately for each hull and turret pair. Bronze requires 10 kills. Silver requires
+  30 kills and one win. Gold requires 60 kills, three wins and the matching feat below. Count earned
+  feats from the start. All nine gold medals unlock the exclusive Iron Legend dark steel and copper
+  finish. It cannot be bought.
+- Jackal feats. Hammerfall kills while airborne. Cinder earns three rear kills in one round.
+  Longshot earns a kill immediately after landing a jump.
+- Mastiff feats. Hammerfall earns five kills in one life. Cinder destroys two tanks in one
+  continuous burst. Longshot lands five consecutive shots.
+- Bastion feats. Hammerfall knocks an enemy off the bridge. Cinder finishes an enemy just after
+  ramming it. Longshot destroys two tanks with one shot.
+- Keep three achievable rotating challenges active. Replace completed ones immediately, with no
+  expiry or daily obligation. Examples include collecting five drops, winning with a light hull,
+  surviving 60 s and defeating a particular rival. Record best kills per round, streak, longest shot
+  and jump, biggest ram, consecutive wins, gold collected, rounds played, favorite build and total
+  eliminations.
+
+2. BOTS AND RIVALS
+
+Run six independent opponents. Keep three recognizable rivals across rounds and rotate the other
+three from a varied reserve. Use distinct callsigns, paint, preferences and occasional between-round
+loadout changes. Suggested permanent trio and rotating examples follow. Add reserve identities so
+the rotation is real.
+
+- Rusty, reckless Jackal and Cinder flanker.
+- Ghost, patient Mastiff and Longshot marksman.
+- Diesel, aggressive Bastion and Hammerfall rammer.
+- Ratchet, opportunistic Jackal and Hammerfall finisher.
+- Smoke, cautious Mastiff and Cinder ambusher.
+- Brick, territorial Bastion and Longshot defender.
+
+Use the same vehicle inputs, physics, cooldowns, damage, line of sight, protection and pickup rules
+as the human. Perceive visible tanks, audible engines, shots and charge cues. Remember last known
+positions briefly, predict exits and sometimes guess wrong. Never track hidden positions or
+prioritize the human by identity.
+
+Navigate both bridge levels, ramps, cover and destructible clutter. Replan when blocked, reverse out
+of jams and recover from flips. Consider health, weapon range, reload windows, cover, exposed rears,
+rival history and crate value. Retreat for repairs, dodge a charging shot, push a tank off the
+bridge, intercept a crate or wait for two enemies to weaken each other. Let mistakes arise from
+limited perception, reaction, imperfect aim and commitment. Avoid synchronized focus fire and random
+forced misses.
+
+Give each bot an individual reaction delay. Begin with one novice reacting in 500–800 ms, three
+regulars in 300–500 ms and two veterans in 180–350 ms. Adapt the mix gradually between rounds from
+several completed matches. Never alter combat stats or secretly catch up mid-match. Preserve rival
+identity, track head-to-head kills, meetings, victories and the latest result. Allow modest, fading
+grudges among bots and toward the player. A current threat still takes priority.
+
+3. VISUALS, INTERFACE AND GARAGE
+
+Art direction
+- Late afternoon after a shower in an abandoned industrial harbor. Warm low sunlight, long readable
+  shadows, soft clouds, shafts of light through brick workshops, distant hulls and cranes, wet
+  concrete, puddles, drying dust, mud and light haze. Keep the action bright and legible. Avoid
+  neon, polished plastic, strong blur and dark vignettes.
+- Give Jackal a low narrow sand-colored body with exposed suspension, Mastiff a balanced olive
+  silhouette with sloped plates, tools and tow cable, and Bastion broad dark armor, massive tracks,
+  grilles and spare links. Use convincing scale, welds, bolts, hatches, edge wear, chipped paint,
+  oil, rust and dirt. Animate track motion, wheels, suspension, exhaust and barrel recoil from
+  gameplay.
+- Hammerfall kicks up dust, flashes, vents smoke and ejects a hot casing. Cinder casts warm light,
+  distorts air and heats its nozzles. Longshot moves mechanical parts during charging, then flashes
+  white with a brief vapor trail. Keep targets visible.
+- Break small fences, barrels and wooden crates. Leave major buildings intact. Show tread marks,
+  splashes, chips, sparks and impacts. Below 75%, 50% and 25% HP progressively add scars, smoke,
+  deformation, loose exterior parts, sparks and small flames.
+- On destruction, flash and spark within 0.1 s, rupture panels by 0.4 s, throw or dislodge the
+  turret by 1 s, let debris settle over 1–3 s and fade the smoking wreck by 8 s. Vary the results.
+  Bound particle and debris costs. Wrecks must not obstruct respawns or permanently block routes.
+
+Identity and HUD
+- Write TankJolt in prose and TANKJOLT in the wordmark. Use bold slightly forward-cut industrial
+  letters, worn off-white TANK and orange JOLT. The emblem is a side-view tank lifting its nose with
+  a level barrel and two short motion marks. Prepare full, monochrome stencil and compact icon
+  versions. Use “Mind the recoil.” on a worn garage safety sign. Repeat the stencil motif on
+  workshop equipment and small armor plates.
+- Industrial orange #F28B32, steel #343D43, graphite #171D21, off-white #E9E5D9, olive #65704B, worn
+  gold #C59B49. Use restrained stencils, serial numbers, crane markings and DRYDOCK 01 signage. Keep
+  the HUD uncluttered with high contrast and distinct shapes.
+- Top left shows placement and kills, top center the clock, top right recent eliminations. Bottom
+  left shows HP and speed, bottom center boosts, bottom right weapon state. Provide a compact
+  switchable minimap showing only perceived opponents. Hide enemy names, bars and markers behind
+  cover. No wall outlines. Show hit confirmation, incoming direction, kills and XP briefly. Show XP
+  on a kill as “+100 XP” to distinguish it from credits.
+- Hammerfall uses a fine cross and closing reload ring. Cinder uses a spread arc and heat bar.
+  Longshot uses a precision mark and charge ring with a release window. Keep actual aim readable
+  during turret lag.
+
+Garage and results
+- At round end show the winning tank, standings with kills and deaths, credit and XP breakdown, rank
+  progression, personal records and rival highlights. Offer PLAY AGAIN and GARAGE immediately. Keep
+  optional mastery, challenges, rival records and customization easy to find without slowing a
+  rematch.
+- In the garage, center the actual detailed tank in a sunlit service bay with tools, hanging chains,
+  an orange overhead crane, dusty light, an oily floor and a painted wall logo. Drag to orbit and
+  scroll or pinch to zoom. Hulls on the left, turrets on the right, clear BATTLE action, balance and
+  comparative stats. Use swipeable cards on phones.
+- Preview even locked parts freely. Compare gains and tradeoffs, show price or exact shortfall,
+  distinguish owned and equipped parts, and prevent accidental charges or equipping unowned
+  previews. A purchase must be deliberate. A crane lifts and seats turrets with a heavy latch and
+  suspension compression. Hulls roll out and in. Keep swaps about one second, interruptible and
+  skippable. Do not lose selection or charge twice during rapid changes.
+
+4. SOUND
+
+Make distance, direction, surface and load audible at a comfortable level. Jackal revs quickly,
+Mastiff runs a steady diesel and Bastion has a low heavy pulse. Vary engine pitch and load with
+throttle, slopes and braking. Settle into a quiet idle. Mix track clatter on concrete, mud suction,
+loose gravel, steel bridge resonance and water splashes. Avoid fatiguing loops.
+
+Give each weapon a separate attack, body, mechanical tail and reload or cooling cue. Use spatial
+audio, wall muffling, workshop reflections, distant blasts, nearby parachute fabric and sparse wind,
+cable and gull sounds. Duck the local engine when enemy information matters. Provide mute and
+separate effects and music levels.
+
+Use quiet original music only in the garage and results. A brief first-garage signature combines a
+steel latch, loading action and low resonance. No battle music. Use the approved Sound workflow for
+original music only when available and authorized within the cost and data limits. No external
+uploads, paid generation or unapproved installation. Report any missing audio honestly.
+
+5. TEST, CORRECT AND VERIFY
+
+- Test real play before capture. Complete a four-minute round, respawn, collect drops, earn credits,
+  buy and swap parts, reload the page and play again. Check modern, classic and landscape touch
+  controls, resizing, focus loss and audio startup. Test a real phone if available. Label emulation
+  separately.
+- Exercise all nine combinations. Verify front, side and rear hits, boost expiry, heat and charge
+  boundaries, no firing through solid cover, collision damage, tipping, recovery, jumps and spawn
+  safety. An unboosted frontal Hammerfall should take 3, 4 and 6 direct hits against the three
+  full-health hulls. Longshot should take 2, 2 and 3. Test the 850-damage rear Longshot against
+  Jackal.
+- Observe bots for at least five minutes across rounds without intervening. Double back behind cover
+  to test lost sight. Review target choices, bot-versus-bot fights, gold contests, stuck time, route
+  use and outcomes across multiple seeded matches. Investigate dominant builds, unreachable medals
+  and unfair focus. Verify saves, all 27 medals, 12 ranks, six paints, exclusive reward, challenges
+  and rival continuity using isolated test data.
+- Target sustained native 1920 × 1080 at 60 fps on an RTX 4060 with Ultra quality. Supply High and a
+  lightweight Mobile preset targeting 30–60 fps with simpler shadows, reflections, textures and
+  particles. Keep handling, match rules and sightlines consistent. Measure frame times during a busy
+  gold drop with overlapping explosions, startup, memory behavior and repeated rounds. Report
+  hardware, browser, settings and measured results. Never claim an untested device passed.
+- Use one consolidated contact sheet for key visual checks, updated in place with legible labels and
+  timecodes. Include the arena, all builds, desktop and mobile UI, garage, combat and later the
+  opening, impact, climax, loop and cover. Avoid a pile of separate screenshots. Inspect actual
+  motion, control feel and audiovisual sync in playback as well. Fix issues locally, rerun affected
+  checks and preserve unrelated work.
+
+6. REAL GAMEPLAY VIDEO AND COVER
+
+Only after the playable game has passed the relevant checks, capture genuine gameplay with the
+normal player camera and readable in-game HUD. Use the actual garage interface between rounds. No
+spectator or cinematic camera, scripted impossible outcomes, fake hits, hidden stat changes,
+generated substitute footage, added titles, captions, logos, narration, model names, cost or
+build-time overlays. No music anywhere in the video, including the garage cut. Retain game effects.
+Make the action clear with sound muted.
+
+Aim for a seamless 25-second cut within 20–30 seconds. Record repeat attempts through normal
+controls. Use the strongest real take. If a desired event proves impossible, use a similarly
+readable genuine moment and disclose the substitution.
+
+- 0–3 s. Start bright and moving immediately. A muddy olive-painted Jackal climbs a ramp with an
+  enemy clearly silhouetted at the open bridge edge. Leave the ramp near 0.7 s, fire Hammerfall
+  sideways near 1.2 s, hit near 1.5 s, tip the opponent off by 2 s and land with visible suspension
+  compression near 2.7 s. Frame the cause and effect together. No black lead-in.
+- 3–6 s. A Cinder attacker bursts from the containers. Reverse through a fence while firing back.
+  Catch the destruction and flying turret without hiding the action in smoke.
+- 6–9 s. Cut between rounds to the real garage. Show the crane replacing the cannon with Longshot,
+  suspension settling and a quick change to Bastion.
+- 9–13 s. Push through a fence, shove a lighter tank and climb the bridge as the gold parachute
+  appears.
+- 13–18 s. The radio sounds. Rivals converge, jump, collide and exchange fire below. Begin charging
+  late enough to respect the real charge limit.
+- 18–23 s. Two already damaged enemies line up. Let the charge peak, leave a brief quiet beat,
+  release and capture a genuine penetrating double elimination, debris and the actual HUD
+  confirmation.
+- 23–25 s. Match a light tank's approach to the opening ramp using compatible framing, speed and
+  engine sound. Check the loop across the cut.
+
+Export one upload-ready MP4, native 1920 × 1080, 60 distinct frames per second, H.264, compatible
+stereo AAC audio, under 95,000,000 bytes. No upscaling, duplicated frames or interpolation to fake
+60 fps. Mix quietly around −30 LUFS integrated with true peak strictly below −7 dBTP. Measure the
+encoded file. Verify decode, duration, resolution, frame rate, frame count, bitrate, bytes,
+loudness, true peak, sync, first two seconds, busy action and loop. Do not create a separate master.
+
+Deliver one bright 1920 × 1080 landscape cover from the actual game, aligned with the opening jump
+and player camera. Use the airborne, scratched Jackal with visible hanging tracks, a sideways muzzle
+flash and an opponent clearly exposed at the bridge edge in warm light. Favor a real frame where the
+opponent is beginning to tip if physically possible. Never combine different moments to fake the
+shot. Include a distant gold parachute only if genuinely present and readable. Hide the HUD for the
+cover. No text, captions, added logos or watermark. Check small-size readability and protect the
+main silhouette.
+
+HANDOVER
+
+Deliver the playable static build, editable source and original assets, short launch and controls
+guide, final MP4, cover, single contact sheet and concise validation report. Keep everything local.
+Give the user a short Hungarian summary of what works, measured evidence, remaining risks,
+substitutions and checks marked NOT_RUN or UNKNOWN. Report total measured build time including
+corrections and final verification, number of correction rounds, and estimated API cost in USD.
+Estimate cost only from actual visible token usage and verified applicable rates. If either is
+missing or incomplete, write UNKNOWN. Never guess or infer cost from time. Verify every deliverable
+against the brief before calling it complete. No publication or distribution.
