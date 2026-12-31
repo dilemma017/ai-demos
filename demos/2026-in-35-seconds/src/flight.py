@@ -513,7 +513,7 @@ if __name__=='__main__':
     import subprocess
     from multiprocessing import Pool
     if sys.argv[1:2]==['still']:
-        cv2.imwrite(str(HERE/'still.jpg'),frame(round(float(sys.argv[2])*FPS)));sys.exit('still.jpg')
+        cv2.imwrite(str(HERE/'still.jpg'),frame(round(float(sys.argv[2])*FPS)));print('still.jpg');sys.exit()
     if sys.argv[1:2]!=['film']:sys.exit(__doc__)
     with Pool() as pool:names=pool.map(part,[(a,min(NF,a+60),f'part{a:04d}.mkv') for a in range(0,NF,60)],chunksize=1)
     Path('parts.txt').write_text(''.join(f"file '{n}'\n" for n in names))
