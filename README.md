@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [One Robot, Three Souls](demos/one-robot-three-souls/)
+
+[![A porcelain robot plays the cello on a dark stage with two glowing cellists made of light beside him](demos/one-robot-three-souls/preview.jpg)](demos/one-robot-three-souls/)
+
+A robot stops playing the cello, but his reflection doesn't. I made this 58-second film with GPT 6.3 Astra and Three.js. [Watch the film](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/one-robot-three-souls/one-robot-three-souls.mp4) · [Read the prompt](demos/one-robot-three-souls/prompt.txt) · [Open the source](demos/one-robot-three-souls/src/)
+
 ### [2026 in 35 Seconds](demos/2026-in-35-seconds/)
 
 [![The number 2027 built out of film clips with fireworks behind it and the words thank you for being here](demos/2026-in-35-seconds/preview.jpg)](demos/2026-in-35-seconds/)
