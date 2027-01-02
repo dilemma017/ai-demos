@@ -2,6 +2,12 @@
 
 Games, animations, and visual experiments I made with AI.
 
+### [Last Green](demos/last-green/)
+
+[![A golf ball on a grassy cliff with a tiny green island far out in the ocean](demos/last-green/preview.jpg)](demos/last-green/)
+
+GPT 6.3 Astra made a golf game with one ball and one hole in the middle of the ocean. Watch the wind, and don't celebrate before the ball stops rolling. [Download the game](https://github.com/dilemma017/ai-demos/raw/refs/heads/main/demos/last-green/last-green.html) · [Watch the gameplay](https://raw.githubusercontent.com/dilemma017/ai-demos/main/demos/last-green/last-green.mp4) · [Read the prompt](demos/last-green/prompt.txt) · [Open the source](demos/last-green/game/)
+
 ### [One Robot, Three Souls](demos/one-robot-three-souls/)
 
 [![A porcelain robot plays the cello on a dark stage with two glowing cellists made of light beside him](demos/one-robot-three-souls/preview.jpg)](demos/one-robot-three-souls/)

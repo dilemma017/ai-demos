@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#093d42">
+<title>Last Green — One shot over the ocean</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="coast.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+<script defer src="three.min.js"></script>
+<script defer src="physics.js"></script>
+<script defer src="camera.js"></script>
+<script defer src="seascape.js"></script>
+<script defer src="course.js"></script>
+<script defer src="gear.js"></script>
+<script defer src="first-view.js"></script>
+<script defer src="view.js"></script>
+<script defer src="hud.js"></script>
+<script defer src="audio-bank.js"></script>
+<script defer src="sound.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<img hidden id="coast" src="coast.webp" alt="" fetchpriority="high">
+<canvas id="play" tabindex="0" aria-label="Last Green. One swing to reach the island. Drag sideways to aim, pull down and swing up through the starting point. R to retry. M for sound."></canvas>
+<main id="hud">
+  <header id="identity">
+    <svg viewBox="0 0 64 62" class="mark" aria-hidden="true">
+      <path d="M7 39a25.5 25.5 0 1 1 50 0M16 48Q32 37 48 48M23 54q9-4 18 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M12 41Q31 24 52 41Q32 36 12 41" fill="currentColor"/>
+      <path d="M28 34V11" stroke="currentColor" stroke-width="2"/>
+      <path d="M29 11l17 5-17 5Z" fill="#ffb452"/>
+    </svg>
+    <div><h1>Last Green</h1><p id="subtitle">ONE SHOT &nbsp;·&nbsp; 155 M</p></div>
+  </header>
+  <div id="weather">
+    <div><small id="weather-label">WIND</small><span id="speed">0.0</span><em> m/s</em></div>
+    <svg viewBox="0 0 60 60" aria-hidden="true">
+      <circle r="27" cx="30" cy="30" fill="#042f3d" fill-opacity=".29" stroke="#fff" stroke-opacity=".6"/>
+      <path d="M30 3v5M3 30h5M30 52v5M52 30h5" stroke="white" stroke-width="1.5"/>
+      <path id="needle" d="M30 10L39 42L30 36L21 42Z" fill="#ffdd8c" stroke="#fff4cc" stroke-width="1"/>
+    </svg>
+  </div>
+  <div id="aim" aria-hidden="true"></div>
+  <div id="pull" hidden><div id="meter"><div id="fill"></div></div><b id="gauge">0%</b></div>
+  <section id="tips">
+    <div class="cue"><svg viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M1 12h22"/></svg>Aim</div>
+    <div class="cue"><svg viewBox="0 0 24 24"><path d="M12 2v20m-7-7 7 7 7-7"/></svg>Pull back</div>
+    <div class="cue"><svg viewBox="0 0 24 24"><path d="M12 22V2m-7 7 7-7 7 7"/></svg>Swing through</div>
+  </section>
+  <div id="readout" hidden><small id="phase">FLIGHT</small><strong id="yards"></strong></div>
+  <section id="result" aria-live="polite" hidden>
+    <small id="outcome"></small><strong id="score"></strong><p id="feedback"></p>
+    <button id="next">Try again <svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+  </section>
+</main>
+<nav aria-label="Game controls">
+  <button id="mute" aria-label="Mute sounds" title="Sound (M)">
+    <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.3 9.3 0 0 1 0 13"/><path id="cross" d="m16 9 6 6m0-6-6 6"/></svg>
+  </button>
+  <button id="again" aria-label="Retry from tee" title="Retry (R)"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .8 6M4 4v6h6"/></svg></button>
+</nav>
+<div id="problem" role="status" hidden>Graphics unavailable. Please open this game in a WebGL-enabled browser.</div>
+<noscript>Last Green needs JavaScript to play.</noscript>
+</body></html>

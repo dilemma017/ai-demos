@@ -1,0 +1,108 @@
+LAST GREEN
+Production brief for an original, single-hole browser golf game
+
+This is a specification only. Wait for a separate, explicit instruction to start production. Reading, saving or approving this prompt grants no permission to build, install, render, capture or publish anything. When the user explicitly authorizes production, carry the work through the stages below within the scope granted.
+
+WORKING LIMITS
+
+Work locally in the designated ocean-hole project. Preserve this prompt and existing work. Start a production timer with the first authorized implementation step. Keep a private record of tests, source rights, corrections and measurable usage as you go. Use existing tools and original or redistribution-cleared materials. Obtain explicit permission for each installation, paid service, upload, publication, deployment, external change, commit or push. Build authorization alone covers none of those actions. If a capability is missing, try a suitable existing local alternative and continue independent work.
+
+Follow the current shared media storage and queue rules. Keep work on the designated media volume. If unavailable, stop before writing media elsewhere. Run all local test frames, captures, renders, encodes, cover and contact sheet exports, and any separately approved npm installation through the existing PowerShell 7 Invoke-VideoTask.ps1 launcher from the project working directory. Use a stable ocean-hole render group. Keep mixed or non-resumable GPU work on Main. Offer independent software-only work to CpuOnly and short checks or audio tasks to Light. Only declare GPU memory for measured or defensibly estimated, checkpointed, safely resumable jobs. Respect existing jobs and dependencies. Each job must wait for its own children. Never nest the launcher or duplicate a queued job.
+
+THE EXPERIENCE
+
+You are standing on a sunlit cliff, 60 metres above a tropical ocean. A tiny green island sits 155 metres away across open water. There is one red flag, one club and one ball. A crosswind can make the best line point out over empty water. Take one swing. Fly with the ball. Watch the last few centimetres decide everything.
+
+Make a hole in one, or finish as close to the cup as possible. There is no fairway, safe layup, second stroke or putting phase. A ball can land beautifully and still trickle off the edge. A water finish ends the attempt without a score. One tap, click or R returns to the tee immediately without reloading the page, even during a bad flight. The player should know what to change and want another swing before the result disappears.
+
+Use Last Green as the game and course name. Design an original island, club, glove, ball, typography and interface. Keep real courses, logos, sponsorships, recognizable branded equipment and copied game interfaces out of the experience. Leave out extra holes, club selection, a full golfer, accounts, online rankings, multiplayer, shops, upgrades, music and narration.
+
+1. PROVE THE SWING FIRST
+
+Start with a playable greybox. Use a plain cliff, a blue plane, a green disc about 24 metres across, a cup, a flag, a white ball and a simple club. Use 155 metres of horizontal distance to the flag and put the green just above the water. Give it a subtle, readable slope and one edge that runs away toward the sea. Preserve the exposed approach. Spend the first effort on timing, ball flight and the view over the drop.
+
+Use a direct pull-back and swing-through gesture on mouse and touch. Let the player adjust aim sideways before drawing back. Show the club responding to the hand. A deeper backswing gives more potential power. Smooth forward speed through the address point delivers it. A small sideways error at contact changes the face angle and spin in a consistent direction. Reward rhythm and a clean line. Make a controlled swing more useful than a frantic flick.
+
+Strike on the forward crossing, exactly once. Releasing early or losing pointer capture before impact cancels safely. Holding a button does not charge a shot. Normalize travel to the playable area, use elapsed time for speed and filter finger jitter without noticeable lag. Keep enough room for a phone thumb. Separate retry and mute from the swing area. Prevent scrolling while swinging and accidental shots on resize, focus loss or a second touch.
+
+Open directly at the tee. A small first-use hint such as "Aim sideways. Pull back, then swing through." fades on input. Use a restrained aiming reference and the moving club for feedback. Keep all player-facing copy short and in English. Keep the sky clear of predicted flight paths and landing markers. Make the game understandable with sound off.
+
+2. MAKE EACH MISS EXPLAINABLE
+
+Keep the simulation independent of the camera and display frame rate. Prefer a small Three.js scene with a fixed physics step, interpolated display and repeatable input and wind sequences for tests. Use metres, seconds and consistent real-world scale. The simulation owns every outcome.
+
+- Model gravity, drag relative to moving air, spin-induced lift and curve, and gradual spin loss. Derive spin from the strike. Make backspin affect the first bounce and rollout. Give the shot a believable rise, apex and descent. Never steer the ball after contact.
+- Use one continuous, slowly evolving wind field. Grass near the tee, the distant flag and fine ripples on the water reflect the local wind that affects the ball. Let long ocean swells keep their own rhythm. Give the player time to read a gust. Avoid surprise wind rerolls at impact or retry. Include playable crosswinds where aiming slightly outside the island is the correct choice.
+- Resolve fast contacts between simulation steps. Let impact angle, surface normal, speed and spin determine the bounce, skid, grip and roll. Match the visible grass and collision surface, including the rim. A slow ball can stop on the very edge. Once unsupported, the ball falls freely. End a water shot at the actual splash.
+- Give the cup a physical lip and depth. A fast glancing shot can lip out. A slow centred ball drops and settles. Handle the flagstick consistently with what is visible. No magnets, invisible walls, snap-to-cup, scripted misses or forced wins.
+- For a resting ball on the green, show the horizontal centre-to-cup distance, switching to centimetres up close. Count a holed ball separately as a hole in one. Preserve the best valid result locally when storage is available and in memory otherwise. Show a short, useful result such as "42 cm short" or "Rolled off right". Keep replay immediate.
+
+3. MAKE FLIGHT THE HERO
+
+Frame the ball, club head, cliff edge and distant flag together from just behind the ball at address. The near grass should rush out of view as the camera clears the cliff. Let the camera trail slightly above and to one side of the ball with a stable horizon. Compose the view so the moving ball rarely hides the flag. Smooth the change of view without smoothing away the impact. Never attach the camera to the ball's rotation.
+
+At the apex, open up the view enough to feel the height. Moving foam, the receding cliff and the growing island give scale. On descent, ease lower and look ahead to the landing patch. Settle into a low oblique view where the bounce, shadow, cup and threatened edge can be judged together. Continue through a miss or splash. Avoid abrupt zooms, camera collisions, excessive shake, lost white balls and horizon flips. Use the same camera in live play and in the video.
+
+Before detailed art, test ten manual swings on the simple course. If hands-on play is unavailable, exercise ten representative gestures through the normal controls and flag the missing manual check. Check whether a player can aim, feel the strike, keep sight of the ball, understand a miss and deliberately improve the next shot. Repeat one miss with only the aim corrected under the same test wind. Compare identical inputs at 30 and 60 fps. Fix unpredictable input, unreadable flight and implausible contact here.
+
+Target roughly five or six grass landings in a beginner's first ten attempts. Count first contact on playable grass even if the ball rolls off. Record successful finishes separately. Tune input sensitivity, default aim, wind range and the usable power window. Keep a hole in one rare and genuinely possible. Never enforce a quota. Distinguish manual play, a real beginner sample and simulated inputs. If a beginner is unavailable, state that beginner calibration is unverified. A scripted run cannot establish how the swing feels.
+
+4. BUILD THE TROPICAL COURSE AND SOUND
+
+After the swing and camera work, replace the placeholders with a convincing, sunlit tropical coastline. Aim for photorealism in motion. Choose clear afternoon light, a soft sea haze, deep blue offshore water, turquoise shallows, white foam breaking on weathered dark rock and a bright island crown. Keep a clean value contrast between the island, sea and sky. At phone size the target should read instantly from the tee without a glowing outline or a giant flag.
+
+Give the ocean depth and scale with long rolling swells, smaller wind-driven detail, shifting reflections and foam that follows the rocks. Keep the surface from repeating or sparkling distractingly. Use individual blades and seed heads near the ball, patches of longer windblown grass around the rim, short cut turf on the green and grounded contact shadows. Vary roughness and colour subtly. Avoid neon, glossy plastic grass, excessive bloom and uniform saturated colours.
+
+Only show the hands and grip needed for a convincing swing. Match the wrist hinge, weight of the club head, strike and follow-through. A gloved hand, brushed metal, dimples, an unbranded alignment mark and a few displaced blades of grass should hold up in close-up. Check the club face actually meets the ball. Preserve the ball's apparent scale and spin. Use contrast, light and camera distance to keep it visible against white surf.
+
+Mix quiet wind, surf far below, a short club swish, a clean strike, softer turf contacts, a diminishing roll and distinct cup and water sounds. Shift perspective smoothly with the camera. Sync contact to the strike frame. Avoid constant roaring wind and sharp volume jumps. Unlock sound on the first user gesture, start quietly, offer one discreet mute control and prevent overlapping loops on retries. Leave the game playable if audio is unavailable.
+
+5. PACKAGE AND TEST THE GAME
+
+Deliver a self-contained static site in a separate dist folder with index.html at its root. Bundle the runtime, models, textures, fonts and sounds using relative URLs. It must run from one ordinary HTTPS link, including a subdirectory, without a backend, runtime package manager, external CDN, sign-in or API key. Verify the packaged folder locally over HTTP at the root and a nested path, with a fresh browser session and external network dependencies blocked. Check requests, console errors, reload, missing files and case-sensitive paths. Do not upload it to run this test.
+
+- Target a playable first swing within one second of opening the link. Load the complete low-detail playable course and controls first. Stream finer local detail without stalling a swing, moving the target or causing obvious pop-in. Measure navigation to actual input readiness on cold and warm loads. State the device, browser, cache and network conditions. A local load time cannot establish performance on a public link.
+- Target sustained 60 fps at native 1920 x 1080 on an RTX 4060. Measure frame times during actual swings, ocean flight, landing and repeated restarts. Report the real hardware and any hitches. Record typical and worst sustained frame times, including the busiest section, and check for memory growth. A smooth recording alone cannot verify interactive performance.
+- Provide a lighter phone mode. Reduce water reflection cost, distant grass, shadows, particles and render resolution as needed. Preserve input timing, wind, physics, visible cup, framing and scoring. Test narrow portrait and landscape screens, thumb reach, safe areas and rotation. Distinguish an emulator from a real phone.
+- Exercise straight, short, long, off-axis and corrected shots, both crosswind directions, edge stops, rolling off, direct splashes, lip-outs and a valid hole in one. Check fast crossings for tunnelling. Test retry during flight, after a splash and after a score. Verify a fresh ball, no stale result, continuous wind, no double hits and a persistent personal best. Use controlled fixtures for rare cases if necessary and label them as tests. Keep all debug tools and fixtures out of public play and footage.
+
+6. RECORD A REAL 20–30 SECOND GAMEPLAY FILM
+
+Aim for 25 seconds. Capture the finished game at native 1920 x 1080 with 60 distinct frames per second. Use live play or a faithful replay of recorded player inputs and the same wind history, physics, camera and graphics. Select two attempts that show a mistake and a visible correction. Preserve the actual outcomes and real-time flight. Trim dead time between attempts if needed. Never fabricate a trajectory, edit a score, force an ending, interpolate missing frames or use a separate cinematic scene.
+
+Opening timing in seconds
+0.0–0.7   Start bright on the first frame. Show the white ball, club, cliff edge, open blue water, small green island and red flag in one readable composition. Let the grass reveal the crosswind. No fade, intro card or loading screen.
+0.7–1.5   The club draws back. Keep the target and the drop visible.
+1.5–1.8   Swing through with a crisp, quiet impact. By two seconds the viewer has seen the entire challenge and the ball leaving the tee, even on mute.
+1.8–3.0   The camera follows the ball beyond the lip of the cliff. The foreground falls away and the full height becomes clear.
+
+Rest of the film, approximate timings
+3–8       Ride the arc above moving water. The island grows while the wind pushes the shot off line.
+8–11      The ball touches grass, bounces and rolls off into the sea.
+11–13     Immediate retry. Show the change in aim into the wind and the second swing.
+13–20     Follow the corrected shot. Let the wind carry it back toward the flag.
+20–25     Watch the bounce, check and slowing roll. Prefer a genuine close miss by centimetres. Hold the ball, cup and actual distance together long enough to read. Let the real outcome set the ending within the allowed duration.
+
+Use the game's restrained interface. Hide recording controls, desktop chrome and debug text. Leave out model, cost and timing overlays. If a pointer is visible, use the normal white Windows arrow and show natural movement matching the actual input.
+
+Export one final MP4 with H.264 video, 1920 x 1080 progressive, 60 fps, yuv420p, AAC stereo and fast start. Keep the entire file strictly below 95,000,000 bytes. Target about -30 LUFS integrated and keep the true peak strictly below -7 dBTP. Measure both on the decoded final MP4 after encoding. Check duration, dimensions, codec, frame rate, frame count, bitrate, bytes, motion cadence, audio sync and playback from start to finish.
+
+Export a separate 1920 x 1080 PNG cover from the actual game. Choose a clean tee view or the instant the ball clears the cliff, with the tiny destination unmistakable. Check it at thumbnail size. Preserve the real course and framing. No promotional text or invented scenery.
+
+7. REVIEW ON ONE SHEET, THEN REPAIR ONLY FAILURES
+
+Make one combined contact sheet with labelled samples from the actual outputs. Include frame zero, backswing, impact, the two-second view, cliff reveal, apex, first landing, roll-off, corrected aim, second flight, final roll, result, cover and mobile layout. Use timestamps for video frames. Inspect the sheet at full size and small size. Watch both flights at normal speed and listen to the finished mix. A still sheet cannot verify motion, timing or sound.
+
+Log specific defects with timestamps or reproducible inputs. Preserve passing work. Fix only the failing elements, regenerate affected material and recheck affected shots, adjoining cuts and any dependent outputs. Update the same sheet in place. If the MP4 changes, repeat the final file and audio checks. Avoid a full rebuild for an isolated edit. Count each documented fix-and-retest cycle as one correction round, including earlier implementation fixes.
+
+8. HAND OVER LOCALLY AND STOP
+
+Keep the editable source, approved prompt, upload-ready static folder, last-green.mp4, last-green-cover.png, single review sheet and private verification report clearly separated. Provide concise local run and control instructions. Include only materials permitted for redistribution in the public package. Before delivery, check public files, filenames, source maps, metadata, on-screen text and captured frames for personal names, account identifiers, local folder paths, secrets and machine details. Exclude private information and unnecessary build artifacts. Preserve mandatory license notices. Choose different assets if their terms conflict with the public-file requirements.
+
+Report what was actually tested, the measured results, remaining defects and untested conditions. Label missing measurements UNKNOWN and checks not performed NOT RUN. Finish with these three lines, substituting measured values where available.
+
+Build time — elapsed time from the first authorized implementation step through final verification, including queue waits and repairs, excluding prior planning, or UNKNOWN
+Correction rounds — number of documented fix-and-retest cycles from prototype through delivery, or UNKNOWN
+Estimated API cost (USD) — attributable usage multiplied by verified applicable rates, or UNKNOWN
+
+Never infer zero cost from missing data or subscription access. Stop after local delivery. Uploading, publishing and deployment remain separate decisions.
